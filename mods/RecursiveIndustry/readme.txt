@@ -1,5 +1,5 @@
-Recursive Industry 0.33.0a: Island Works
-========================================
+Recursive Industry 0.33.0b: Fiber Junctions
+===========================================
 
 A Captain of Industry endgame mod about building a physical AI economy, from
 accelerator racks and validated models to autonomous industry, planetary
@@ -8,11 +8,25 @@ coordination, and frontier-scale megaprojects.
 Status
 ------
 
-Unpublished new-campaign candidate. Rebuild a district while its customers
+Experimental playtest for new campaigns only. Rebuild a district while its customers
 stay supplied. The AI Electronics Cell can feed Electronics III back to
 Accelerator Works. Hardware training spends Modules; the alternative in
 Agentic Hardware and Operations doubles Datasets and Lab Equipment IV instead.
-The published 0.29.0a playtest and earlier local candidates are separate.
+Keep older saves with the version that created them. This update changes the
+Fiber Junction's saved prototype ID. It does not migrate placed junctions.
+
+Fiber Junctions
+---------------
+
+Research Fiber Infrastructure. Start a branch on a flat straight section of
+existing Fiber to split supply, or end a second supply line there to merge.
+Follow the flow arrows. Access and Backbone can meet at a four-way junction.
+Use a separate network for each Stream. Ordinary pipes cannot connect.
+
+Access carries 200 per 60 Time; Backbone carries 450. Use Backbone from a
+Gateway for its full 210 or 420 output. A split shares supply, it does not
+copy it. Two 105-rate Local Controllers also need Backbone after the merge
+to deliver all 210. A junction does not set priority or guarantee equal flow.
 
 Island Works rebuilds the 55 earlier buildings and redraws 105 icons. Look for
 the ring over the Planetary Center, the two settling pools at Water Utility,

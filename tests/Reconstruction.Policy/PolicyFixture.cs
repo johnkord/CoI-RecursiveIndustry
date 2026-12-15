@@ -230,7 +230,7 @@ namespace RecursiveIndustry
 
             passed += PlannerFixture.Run();
             passed += PlannerSnapshotFixture.Run();
-            Console.WriteLine("PASS: " + passed + " compiled reconstruction policy scenarios (native data stand-ins, not game runtime).");
+            Console.WriteLine("PASS: " + passed + " compiled reconstruction policy checks (native data stand-ins, not game runtime).");
             return 0;
         }
     }

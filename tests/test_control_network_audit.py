@@ -18,6 +18,7 @@ from audit_recursive_industry_control_network import (  # noqa: E402
     audit_catalog,
     audit_assurance_source,
     audit_data_product_source,
+    audit_fiber_junction,
     audit_forbidden_runtime,
     audit_gateway_source,
     audit_transport_source,
@@ -140,6 +141,26 @@ class ControlNetworkAuditTests(unittest.TestCase):
 
     def test_valid_transport_contract_passes(self) -> None:
         self.assertEqual(audit_transport_source(VALID_TRANSPORT), [])
+
+    def test_native_fiber_connector_is_resolvable_from_both_tiers(self) -> None:
+        source = ROOT / "mods/RecursiveIndustry/src"
+        ids = (source / "RecursiveIndustryIds.Infrastructure.cs").read_text(encoding="utf-8")
+        transport = (source / "IndustrialControlTransportData.cs").read_text(encoding="utf-8")
+        research = (source / "ReleaseResearchTree.g.cs").read_text(encoding="utf-8")
+        self.assertEqual(audit_fiber_junction(CONTROL, ids, transport, research), [])
+        old = 'new StaticEntityProto.ID("LayoutEntity_RecursiveIndustry_FiberJunction")'
+        stale = copy.deepcopy(CONTROL)
+        stale["infrastructure"]["junction"]["stable_id"] = "LayoutEntity_RecursiveIndustry_FiberJunction"
+        for label, arguments in (
+            ("obsolete catalog", (stale, ids, transport, research)),
+            ("old manual-only ID", (CONTROL, ids.replace("IdsCore.Transports.GetMiniZipperIdFor(Data)", old), transport, research)),
+            ("other shape", (CONTROL, ids.replace("GetMiniZipperIdFor(Data)", "GetMiniZipperIdFor(Other)"), transport, research)),
+            ("unregistered ID", (CONTROL, ids, transport.replace("Infrastructure.FiberJunction", "Infrastructure.Other"), research)),
+            ("one-way port", (CONTROL, ids, transport.replace("B:+", "B:>"), research)),
+            ("missing unlock", (CONTROL, ids, transport, research.replace("Infrastructure.FiberJunction", "Infrastructure.Other"))),
+        ):
+            with self.subTest(label=label):
+                self.assertTrue(audit_fiber_junction(*arguments))
 
     def test_mixed_transport_fixture_is_rejected(self) -> None:
         source = (FIXTURES / "transport_allows_mixed.cs").read_text(

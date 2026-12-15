@@ -2,9 +2,8 @@
 
 ## Current Release Candidate
 
-The unpublished 0.33.0a candidate targets 0.8.8d. It is not available at the
-public link below. Use the separately supplied candidate archive only for
-a new campaign. Current release and testing boundaries are in
+The experimental 0.33.0b playtest targets 0.8.8d. Start a new campaign.
+Current release and testing boundaries are in
 [Compatibility](COMPATIBILITY.md). Earlier UI evidence does not cover this window.
 
 The supplied author handoff identifies the remaining window/inspection interaction
@@ -22,14 +21,10 @@ author or public-preview reports.
 
 Use the exact GitHub prerelease:
 
-- version: `0.29.0a`;
-- release: https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.29.0a;
-- SHA-256: `F4098656D864052D93C13980A8D00AC317CD14E83F7DBFDFD7670E1BDF6553E8`.
+- version: `0.33.0b`;
+- release and SHA-256: https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.33.0b.
 
-Do not use GitHub's automatic source-code archives as the player package.
-
-Use only the attached player ZIP. Do not substitute a local build or GitHub's
-automatic source archive.
+Use the attached `RecursiveIndustry-0.33.0b.zip`, not the automatic source archive.
 
 ## Install
 
@@ -41,18 +36,15 @@ automatic source archive.
    `%APPDATA%/Captain of Industry/Mods/RecursiveIndustry/manifest.json`.
 5. Start a new single-player campaign with Recursive Industry enabled.
 
-The published playtest targets Captain of Industry 0.8.7a and requires Trains expansion 1.0.0 or newer.
+The playtest targets Captain of Industry 0.8.8d and requires Trains expansion 1.0.0 or newer.
 Supporter edition is optional. Adding or removing the mod from an existing normal
 save is unsupported.
 
 The published source/archive identities and offline gates are preserved. Do not
 transfer a predecessor's fresh-world or visual evidence to changed successor code.
 
-Do not load a `0.19.x`, `0.20.x`, `0.21.x`, or earlier `0.22.x` prerelease save
-with 0.22.0c.
-Testing an old placed-machine save produced continuous incompatible molten-output
-errors because legacy connections no longer match the current universal-facility
-port contract. This is an unsupported migration result, not a repair workflow.
+Keep older saves with their original playtest version. Even 0.33.0a has a
+different Fiber Junction ID and is not a supported migration source.
 
 ## Useful feedback
 
@@ -107,4 +99,4 @@ of a report.
 
 - [Current release policy](../data/release-policy.json).
 - [Verification boundaries](VERIFICATION.md).
-- [Hosted 0.28.0a playtest](https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.28.0a).
+- [Fiber Junctions playtest](https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.33.0b).

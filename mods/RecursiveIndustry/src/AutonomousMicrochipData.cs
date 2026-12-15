@@ -33,7 +33,7 @@ internal sealed class AutonomousMicrochipData : IModData
             .SetLayout(AutonomousMicrochipLayout.Create())
             .SetPrefabPath(BuildingModelPaths.AutonomousMicrochipComplex)
             .SetCustomIconPath(RecursiveIndustryIcons.AutonomousMicrochipComplex)
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.IntegrateAutonomousMicrochips)

@@ -4,13 +4,19 @@ Recursive Industry is not yet declared stable. Use this document to prepare the
 GitHub and COI Hub release after the integrated author and independent player
 gates pass.
 
-The current source is unpublished 0.28.0a. Source commits, local packaging,
+The current source targets the 0.33.0b experimental playtest. Source commits, local packaging,
 deployment, and automated native registration do not themselves authorize a
 GitHub/Hub publication or close independent acceptance.
 
 ## Current public pre-release
 
-GitHub prerelease `v0.22.0c` is the current ordinary-playtesting candidate:
+Use the [0.33.0b GitHub prerelease](https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.33.0b)
+for the exact player ZIP and SHA-256. This is an experimental Fiber fix, not
+a stable release or COI Hub publication. Start a new campaign with Trains on 0.8.8d.
+
+## Historical playtests
+
+GitHub prerelease `v0.22.0c` was an earlier ordinary-playtesting candidate:
 
 - release: `https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.22.0c`;
 - player ZIP: 1,994,306 bytes;

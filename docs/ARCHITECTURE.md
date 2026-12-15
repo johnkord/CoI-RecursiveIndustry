@@ -106,7 +106,14 @@ Access Fiber clones Pipe II movement and carries 200 units per 60 seconds.
 Backbone Fiber clones Pipe III movement and carries 450. Both disable mixed
 products, render no transported cargo, and use per-product coloring. Access is
 the lower tier and upgrades to Backbone. The Fiber Junction uses the standard
-four-way `MiniZipperProto` path.
+four-way `MiniZipperProto` path. Its ID must come from
+`IdsCore.Transports.GetMiniZipperIdFor(Data)`. A separate, manually named ID
+can be placed on a free tile but cannot be resolved when the build tool cuts
+an existing line. Both Fiber tiers and the junction share the same port shape.
+Connections determine the port directions. A junction distributes the input
+quantity; it does not broadcast, prioritize or distinguish service domains.
+Keep the two Stream products on separate networks. The mixed-product guard
+applies to an occupied span, not the entire connected graph.
 
 The Control Deployment Gateway is a standard Machine. Its local row converts one
 countable Validated Control Package into 210 Stream over 60 seconds. Federated

@@ -12,7 +12,7 @@ internal sealed class IndustrialControlGatewayData : IModData
             .Start("Control Deployment Gateway",
                 RecursiveIndustryIds.Machines.ControlDeploymentGateway)
             .Description(
-                "Deploys signed Validated Control Packages as continuous Industrial Control Stream. Local deployment serves Access networks efficiently; Backbone deployment trades additional power for a denser control plane.")
+                "Deploys signed Packages into 210 or 420 Industrial Control Stream per 60 Time. Use Backbone Fiber for full output. Access Fiber limits this single outlet to 200, even with a junction downstream.")
             .SetCost(Costs.Build
                 .CP4(640)
                 .Product(128, Ids.Products.Electronics4)
@@ -76,7 +76,7 @@ internal sealed class IndustrialControlGatewayData : IModData
             .SetLayout("   [3][3][3]   ", "A#>[3][3][3]>:X", "   [3][3][3]   ")
             .SetPrefabPath(BuildingModelPaths.LocalDeploymentController)
             .SetCustomIconPath(RecursiveIndustryIcons.LocalDeploymentController)
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.DeployLocalIndustrialControl)

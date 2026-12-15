@@ -36,14 +36,14 @@ internal sealed class IndustrialControlTransportData : IModData
         TransportProto accessFiber = CloneNativeTransport(
             RecursiveIndustryIds.Infrastructure.AccessFiber,
             "Access Fiber",
-            "A Data-only access link sized for three continuously optimized facilities.",
+            "Carries 200 Stream per 60 Time, enough for three 60-unit consumers. Branches share capacity. Keep Industrial Control and Civic Knowledge on separate lines.",
             registrator.PrototypesDb.GetOrThrow<TransportProto>(Ids.Transports.PipeT2),
             dataShape,
             RecursiveIndustryIcons.AccessFiber);
         TransportProto backboneFiber = CloneNativeTransport(
             RecursiveIndustryIds.Infrastructure.BackboneFiber,
             "Backbone Fiber",
-            "A high-capacity Data-only trunk sized for seven continuously optimized facilities.",
+            "Carries 450 Stream per 60 Time, enough for seven 60-unit consumers. Connect Access Fiber branches with Fiber Junctions.",
             registrator.PrototypesDb.GetOrThrow<TransportProto>(Ids.Transports.PipeT3),
             dataShape,
             RecursiveIndustryIcons.BackboneFiber);
@@ -95,7 +95,7 @@ internal sealed class IndustrialControlTransportData : IModData
             Proto.CreateStr(
                 RecursiveIndustryIds.Infrastructure.FiberJunction,
                 "Fiber Junction",
-                "Connects and distributes Data-only Fiber links."),
+                "Splits or merges one Stream across four directional Fiber ports. Access and Backbone can share a junction. Splitting divides supply; it does not copy it."),
             layout,
             graphics));
     }

@@ -2,7 +2,7 @@
 
 ## Current Release Candidate
 
-The unpublished 0.33.0a candidate gives each completed Project six competing
+The 0.33.0b playtest gives each completed Project six competing
 destinations. The open design questions are which [Great Works](GREAT_WORKS.md)
 players build first, which old suppliers they retain and whether the extra
 capacity leads to a new use for a real part of their island. See

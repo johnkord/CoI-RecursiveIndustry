@@ -1,6 +1,6 @@
 # Research Tree
 
-Candidate: 0.33.0a. New campaigns only.
+Candidate: 0.33.0b. New campaigns only.
 
 The shared foundation is accelerator hardware, curated Models, and validated deployment. Research and physical validation lead to Systems Integration; applications then branch independently.
 

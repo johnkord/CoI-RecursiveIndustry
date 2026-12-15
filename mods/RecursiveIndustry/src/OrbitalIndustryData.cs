@@ -69,7 +69,7 @@ internal sealed class OrbitalIndustryData : IModData
             .SetLayout(OrbitalMissionLayout.Create())
             .SetPrefabPath(BuildingModelPaths.OrbitalMissionComplex)
             .SetCustomIconPath(RecursiveIndustryIcons.OrbitalMissionComplex)
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.RunOrbitalScienceCampaign)

@@ -70,8 +70,8 @@ DLL and PDB identities.
 The packager runs the public source/artifact validator and refuses to create an
 archive while selected bundles or their exact receipts are incomplete. Do not
 bypass that gate by copying a development DLL over the published installation.
-The 0.29.0a author-test archive must also match its supplied source snapshot and
-two-location deterministic build/package receipt.
+Each release archive must match its tagged source and two-location
+deterministic build and package checks.
 
 ```powershell
 python tools/package_mod.py mods/RecursiveIndustry

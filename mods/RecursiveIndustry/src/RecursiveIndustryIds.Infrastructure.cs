@@ -1,3 +1,4 @@
+using Mafi.Core;
 using Mafi.Core.Entities.Static;
 using Mafi.Core.Ports.Io;
 
@@ -17,6 +18,6 @@ public static partial class RecursiveIndustryIds
             new StaticEntityProto.ID("Transport_RecursiveIndustry_BackboneFiber");
 
         public static readonly StaticEntityProto.ID FiberJunction =
-            new StaticEntityProto.ID("LayoutEntity_RecursiveIndustry_FiberJunction");
+            IdsCore.Transports.GetMiniZipperIdFor(Data);
     }
 }

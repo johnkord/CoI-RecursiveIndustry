@@ -1,6 +1,6 @@
 # Great Works: what should the next Project buy?
 
-The local **0.33.0a** new-campaign draft for 0.8.8d retains the Age of Abundance projects.
+The **0.33.0b** new-campaign playtest for 0.8.8d retains the Age of Abundance projects.
 After Frontier Megaprojects, research any of the six parallel choices while
 the first Expansion Project is being made. Each installation spends **one**
 completed Project. You can build several over time. There is no sequence,

@@ -48,7 +48,7 @@ internal sealed class CivicKnowledgeData : IModData
                 "   [3][3][3][3][3][3]   ")
             .SetPrefabPath(AssetRoot + "civic_model_center.prefab")
             .SetCustomIconPath(CenterIcon)
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.ProvideCivicKnowledge)

@@ -2,7 +2,7 @@
 
 ## Status
 
-This table describes the unpublished 0.33.0a candidate. The separate
+This table describes the 0.33.0b playtest. The separate
 [Great Works](GREAT_WORKS.md) table covers all six Project destinations and
 the three new settlement services. Open Integration uses
 the existing Robotic Components Fab's 2 MW process class. It adds neither a

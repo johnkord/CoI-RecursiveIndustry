@@ -19,7 +19,7 @@ def validate(policy: dict, manifest: dict) -> list[str]:
     expected_target = {"version": "0.8.8d", "steam_build": "26535502", "fresh_world_validation": "standalone_pending"}
     if policy.get("compatibility_target") != expected_target:
         errors.append("The 0.8.8d target must keep the standalone gate separate")
-    if policy.get("retained_art_versions") != {"buildings": "0.26.0a", "world": "0.27.0a"}:
+    if policy.get("retained_art_versions") != {"buildings": "0.33.0a", "world": "0.27.0a"}:
         errors.append("Release must preserve the verified building and world art lineage")
     expected_support = {"new_campaigns_only": True, "add_to_existing_saves": False, "remove_from_existing_saves": False, "pre_release_save_migration": False}
     support = policy.get("support", {})

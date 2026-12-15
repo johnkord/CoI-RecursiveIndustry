@@ -1,6 +1,17 @@
 Recursive Industry changelog
 ============================
 
+0.33.0b - Fiber Junctions (experimental, new campaigns only)
+----------------------------------------------------------
+
+- Fix "Cannot be split or merged" on straight sections of both Fiber tiers.
+- Allow Access and Backbone to meet at automatically inserted junctions.
+- Show source limits at selected tiers in the planner and group Fiber under
+  Control Infrastructure. Clarify that branches share capacity.
+- Bind native operating sounds on 17 previously unbound machines.
+- Keep all Island Works artwork, recipe rates, costs and research gates.
+- The junction ID changed. Keep previous saves on their original version.
+
 0.33.0a - Island Works (unpublished, new campaigns only)
 -------------------------------------------------------
 

@@ -381,40 +381,19 @@ internal sealed class UniversalIndustryData : IModData
                 $"Universal facility '{spec.Key}' declares {spec.PowerKw} kW, below its "
                 + $"{minimumPowerKw} kW Direct source envelope.");
         }
-        bool useChemicalPlantBasis = ports.BodyRows > 5;
         string prefabPath = BuildingModelPaths.Universal(spec.Key);
-
-        MachineProto machine;
-        if (useChemicalPlantBasis)
-        {
-            machine = registrator.MachineProtoBuilder
-                .Start(spec.Name, spec.Id)
-                .Description(
-                    "Direct rows handle four source batches at once. Port capacity can lengthen the cycle. Compare output in Reconstruction Planner.")
-                .SetCost(costs)
-                .SetElectricityConsumption(spec.PowerKw.Kw())
-                .SetComputingConsumption(Computing.FromTFlops(spec.Computing))
-                .SetCategories(Ids.ToolbarCategories.Production_General)
-                .SetLayout(new EntityLayoutParams(), ports.LayoutRows)
-                .SetPrefabPath(prefabPath)
-                .SetCustomIconPath(spec.IconPath)
-                .BuildAndAdd();
-        }
-        else
-        {
-            machine = registrator.MachineProtoBuilder
-                .Start(spec.Name, spec.Id)
-                .Description(
-                    "Direct rows handle four source batches at once. Port capacity can lengthen the cycle. Compare output in Reconstruction Planner.")
-                .SetCost(costs)
-                .SetElectricityConsumption(spec.PowerKw.Kw())
-                .SetComputingConsumption(Computing.FromTFlops(spec.Computing))
-                .SetCategories(Ids.ToolbarCategories.Production_General)
-                .SetLayout(new EntityLayoutParams(), ports.LayoutRows)
-                .SetPrefabPath(prefabPath)
-                .SetCustomIconPath(spec.IconPath)
-                .BuildAndAdd().WithAssemblerSound(registrator);
-        }
+        MachineProto machine = registrator.MachineProtoBuilder
+            .Start(spec.Name, spec.Id)
+            .Description(
+                "Direct rows handle four source batches at once. Port capacity can lengthen the cycle. Compare output in Reconstruction Planner.")
+            .SetCost(costs)
+            .SetElectricityConsumption(spec.PowerKw.Kw())
+            .SetComputingConsumption(Computing.FromTFlops(spec.Computing))
+            .SetCategories(Ids.ToolbarCategories.Production_General)
+            .SetLayout(new EntityLayoutParams(), ports.LayoutRows)
+            .SetPrefabPath(prefabPath)
+            .SetCustomIconPath(spec.IconPath)
+            .BuildAndAdd().WithAssemblerSound(registrator);
         Log.Info(
             "RecursiveIndustry: Universal facility " + spec.Key
             + " power_kw=" + spec.PowerKw

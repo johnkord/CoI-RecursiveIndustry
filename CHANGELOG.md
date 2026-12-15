@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 0.33.0b: Fiber Junctions
+
+- Fix automatic splits and merges on existing Access and Backbone Fiber,
+  including branches of the other tier. The native placement tool now resolves
+  the same four-port junction that Fiber Infrastructure unlocks.
+- Show the selected line's actual per-source limit and list Fiber under
+  Control Infrastructure in the Reconstruction Planner.
+- Supply missing native machine sound bindings for 12 large facilities and
+  five individual machines. No new audio assets, recipes or balance changes.
+- New campaigns only. The corrected junction uses a different prototype ID;
+  do not migrate earlier playtest saves.
+
 ### 0.33.0a: Island Works
 
 - Rebuild all 55 earlier buildings. Distinguish production lines by their

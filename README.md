@@ -10,16 +10,12 @@ Recursive Industry is a Captain of Industry endgame mod about building a physica
 AI economy, from accelerator racks and validated models to autonomous industry,
 planetary coordination, and frontier-scale megaprojects.
 
-> **Published playtest:** Version 0.29.0a includes the in-game Reconstruction Planner,
-> independent application research, original artwork, and selective Economy/repair choices.
-> The unpublished **0.33.0a: Island Works** candidate requires 0.8.8d and a new
-> campaign. Its planner and gameplay changes are not in the public download.
-> Standalone and independent acceptance are pending. See [Compatibility](docs/COMPATIBILITY.md).
+> **0.33.0b: Fiber Junctions** fixes automatic splitting and merging on both Fiber
+> tiers. This is an experimental playtest for 0.8.8d with Trains. Start a new
+> campaign. The junction ID changed; keep older saves with their original version.
+> See [Compatibility](docs/COMPATIBILITY.md).
 
-[Download Recursive Industry 0.29.0a Playtest](https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.29.0a)
-
-Player ZIP SHA-256:
-`F4098656D864052D93C13980A8D00AC317CD14E83F7DBFDFD7670E1BDF6553E8`
+[Download Recursive Industry 0.33.0b and verify the ZIP checksum](https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.33.0b)
 
 ## Published Features
 
@@ -87,7 +83,16 @@ The mod deliberately preserves conventional machines, material conservation,
 power demand, maintenance, logistics, validation, and selected human work. It is
 not a global speed multiplier or a free-resource automation mod.
 
-## 0.33.0a: Island Works
+## 0.33.0b: Fiber Junctions
+
+Start a branch on a flat, straight Fiber run to split supply. End a feeder
+there to merge it. Access and Backbone can join, but branches share supply.
+For example, two Local Deployment Controllers supply 210 Stream per 60 Time
+together. An Access trunk can take 200; a Backbone trunk can carry all 210.
+Keep Civic Knowledge and Industrial Control on separate networks.
+See [network examples](docs/RECONSTRUCTION.md#the-first-deployment).
+
+### Retained from 0.33.0a: Island Works
 
 Spot a fabrication line by its articulated arms, follow a row of refineries
 by the height of their columns, or find the Planetary Center by its gold ring.
@@ -161,8 +166,7 @@ actual mouse inspection and independent acceptance remain open.
 
 ## Requirements
 
-- The local 0.33.0a package requires Captain of Industry 0.8.8d. No new standalone
-  compatibility ceiling is claimed. The linked public 0.29.0a download is an older prerelease.
+- Captain of Industry 0.8.8d. No standalone compatibility ceiling is claimed.
 - Trains expansion 1.0.0 or newer.
 - Supporter edition 1.1.0 is optional and enables the Captain's locomotive variant.
 - Start a new campaign with the mod enabled. Adding or removing it from an
@@ -172,8 +176,8 @@ actual mouse inspection and independent acceptance remain open.
 
 For the currently published playtest:
 
-1. Download the player ZIP from the
-  [0.29.0a GitHub pre-release](https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.29.0a).
+1. Close the game, move any older mod folder outside Mods, and download the player ZIP from the
+  [0.33.0b GitHub prerelease](https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.33.0b).
 2. Extract it into `%APPDATA%/Captain of Industry/Mods`.
 3. Confirm the resulting path is
    `%APPDATA%/Captain of Industry/Mods/RecursiveIndustry/manifest.json`.

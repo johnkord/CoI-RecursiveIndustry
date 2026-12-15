@@ -10,9 +10,12 @@ namespace RecursiveIndustry;
 
 internal static class PlannerFixture
 {
+    private static int passed;
+
     private static void Require(bool value, string message)
     {
         if (!value) throw new InvalidOperationException(message);
+        passed++;
     }
 
     internal static PlannerProcess Process(string host, string recipe, Dictionary<string, Exact> inputs,
@@ -23,6 +26,7 @@ internal static class PlannerFixture
 
     internal static int Run()
     {
+        passed = 0;
         Require(Exact.TryParse("0.1", out Exact fraction) && fraction == new Exact(1, 10), "Decimal parsing must be exact.");
         Require(default(Exact) + new Exact(2, 3) == new Exact(2, 3), "Default exact value must be zero.");
         Require(new Exact(5, 2).Ceiling() == 3 && new Exact(-5, 2).Ceiling() == -2, "Whole hosts use mathematical ceiling.");
@@ -88,6 +92,16 @@ internal static class PlannerFixture
             "Missing unlocked countable transport cannot borrow fluid capacity.");
         Require(portProcess.SingleHostTarget("Output", new Amounts { ["Countable"] = 450, ["Fluid"] = 900 }) == "45"
             && portProcess.SingleHostTarget("Output", new Amounts()) == "", "The initial rate must respect shared ports and missing tiers.");
+        foreach (int output in new[] { 105, 210, 420 })
+        {
+            var source = new PlannerProcess("Gateway", "Stream", "Gateway", "Control Infrastructure", 60, 1, 0, 0, 4, true, "",
+                new Amounts { ["Package"] = output == 420 ? 2 : 1 }, new Amounts { ["Stream"] = output }, new Amounts(), new Amounts(),
+                ports: new[] { new PlannerPort("A", "Countable", true, new[] { "Package" }), new PlannerPort("X", "Fiber", false, new[] { "Stream" }) });
+            Require(source.SingleHostRate("Stream", new Amounts { ["Countable"] = 450, ["Fiber"] = 200 }) == Math.Min(output, 200)
+                && source.SingleHostRate("Stream", new Amounts { ["Countable"] = 450, ["Fiber"] = 450 }) == output
+                && source.SingleHostRate("Stream", new Amounts { ["Countable"] = 450, ["Fluid"] = 900 }) == 0,
+                "A Fiber fork cannot bypass the selected source port capacity or borrow ordinary pipe throughput.");
+        }
         var project = new PlannerProcess("Project", "Assemble", "Project", "Fixture", 7200, 1, 0, 0, 1, true, "",
             new Amounts(), new Amounts { ["Project"] = 1 }, new Amounts(), new Amounts());
         Require(project.SingleHostTarget("Project", new Amounts()) == "1/120" && project.SingleHostTarget("Unknown", new Amounts()) == "",
@@ -131,8 +145,8 @@ internal static class PlannerFixture
             "Temporary cooling demand and dedicated support are not steady-state quantities.");
         Require(cooling.CutoverExtraCapital["Parts"] == 1500 && cooling.CutoverExtraCapital["Rack"] == 2,
             "Extra cutover cooling capital must be counted alongside racks.");
-        Console.WriteLine("PASS: 55 exact planner process, support, and worker checks.");
-        return 55;
+        Console.WriteLine($"PASS: {passed} exact planner process, support, and worker checks.");
+        return passed;
     }
 
     private static void CheckDecisions()

@@ -221,8 +221,10 @@ def audit(root: Path = ROOT) -> list[str]:
         catalog = load_json(root / "data/building-models.json")
         manifest = load_json(root / ASSET_MANIFEST)
         current_version = load_json(root / "mods/RecursiveIndustry/manifest.json")["version"]
-        retained_version = load_json(root / "data/world-art.json")["retained_building_art_version"]
-        require(catalog["version"] in (current_version, retained_version), "Building candidate version drift")
+        policy = load_json(root / "data/release-policy.json")
+        require(current_version == policy["candidate_version"], "Building candidate version drift")
+        require(catalog["version"] == manifest["art_version"] == policy["retained_art_versions"]["buildings"],
+            "Retained building artwork version drift")
         validate_records(catalog, manifest)
         validate_source(root, catalog)
         civic, products, ui = (load_json(root / "art/RecursiveIndustry" / group / "asset-manifest.json")

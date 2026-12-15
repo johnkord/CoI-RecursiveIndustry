@@ -731,7 +731,7 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
             ReconstructionResearchPrerequisites.AddNativeOwners(registrator, captainsRail, registrator.PrototypesDb.GetOrThrow<LocomotiveProto>(IdsTrainsDlc.LocomotiveT1Captains));
         }
 
-        Log.Info("RecursiveIndustry: RELEASE_RESEARCH_REGISTERED version=0.33.0a nodes_max=59 native_recipe_locks=true");
+        Log.Info("RecursiveIndustry: RELEASE_RESEARCH_REGISTERED version=0.33.0b nodes_max=59 native_recipe_locks=true");
     }
 
     private static long CoDesignCost(long baseCost, int level)

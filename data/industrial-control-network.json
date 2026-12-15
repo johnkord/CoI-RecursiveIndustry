@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "candidate_version": "0.33.0a",
+  "candidate_version": "0.33.0b",
   "game": {
     "display_version": "0.8.7a",
     "build": 614
@@ -41,8 +41,8 @@
       }
     ],
     "junction": {
-      "registration_id": "RecursiveIndustry_FiberJunction",
-      "stable_id": "LayoutEntity_RecursiveIndustry_FiberJunction",
+      "registration_id": "IoPortShape_RecursiveIndustry_Data",
+      "stable_id": "MiniZip_IoPortShape_RecursiveIndustry_Data",
       "mechanical_source": "four-way MiniZipperProto"
     },
     "allow_mixed_products": false,

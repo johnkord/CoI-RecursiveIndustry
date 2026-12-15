@@ -25,7 +25,7 @@ Validated Control Packages are not applied uniformly:
 
 ## Selected universal economy
 
-The 0.33.0a candidate, counting one of each specialist facility, has:
+The 0.33.0b playtest, counting one of each specialist facility, has:
 
 - 27 specialist facilities and 231 Direct bindings.
 - 3,392 total universal Computing, equivalent to 14 Rack III.

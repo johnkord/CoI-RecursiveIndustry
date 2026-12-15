@@ -312,7 +312,7 @@ public sealed partial class PlannerWindow : Window
             _owner.Transports.TryGetValue(kind, out string selected);
             form.Add(new Row(2.pt())
             {
-                Text(kind.Replace("IoPortShape_", "")).Width(230.px()),
+                Text(kind == RecursiveIndustryIds.Infrastructure.Data.Value ? "Fiber" : kind.Replace("IoPortShape_", "")).Width(230.px()),
                 Choices(family.Where(row => row.Available).Select(row => row.Id), selected,
                     id => { PlannerTransport transport = catalog.Transports.First(row => row.Id == id); return transport.Name + " | " + Show(transport.Capacity) + "/60 Time"; },
                     value => { if (value == null) _owner.Transports.Remove(kind); else _owner.Transports[kind] = value; _owner.Changed(); }, "Unavailable / unselected").Width(745.px())
@@ -336,13 +336,17 @@ public sealed partial class PlannerWindow : Window
         if (loads.Length == 0) return;
         Exact demand = loads.Aggregate(Exact.Zero, (total, quote) => total + quote.Inputs[stream]);
         PlannerPort port = loads.SelectMany(quote => quote.Process.Ports).FirstOrDefault(item => item.Input && item.Products.Contains(stream));
-        string link = port != null && _owner.Capacities().TryGetValue(port.Kind, out Exact capacity) && capacity > 0
-            ? capacity + " per link | at least " + (demand / capacity).Ceiling() + " parallel links" : "link limit unknown";
+        var capacities = _owner.Capacities();
+        string link = port != null && capacities.TryGetValue(port.Kind, out Exact capacity) && capacity > 0
+            ? capacity + " per link | minimum links: " + (demand / capacity).Ceiling() : "link limit unknown";
         string supply = "external source";
         if (_owner.Sources.TryGetValue(stream, out string source) && _owner.Catalog.Processes.TryGetValue(source, out PlannerProcess producer))
-            supply = producer.Outputs[stream] * 60 / producer.Duration + " per source before transport";
+        {
+            Exact rate = producer.SingleHostRate(stream, capacities);
+            supply = rate > 0 ? Show(rate) + " per source at selected tiers" : "source capacity unavailable";
+        }
         rows.Add(Text(service + " /60: " + demand + " demand | " + supply + " | " + link)
-            .Tooltip(new LocStrFormatted("Total process demand including supplied spare. Independent capacity bounds, not a routing or priority guarantee.")));
+            .Tooltip(new LocStrFormatted("Demand includes spare supply. A junction shares the input line's capacity. Link counts are throughput bounds, not routes or source counts.")));
     }
 
     private void Conversion()
@@ -408,8 +412,9 @@ public sealed partial class PlannerWindow : Window
         }
         foreach (PlannerReference reference in _owner.Catalog.References.OrderBy(row => row.Id == _owner.Selection?.Host ? 0 : 1).ThenBy(row => row.Section))
         {
+            string footprint = reference.Area >= 0 ? reference.Area + " occupied tiles" : reference.Family == "Transport" ? "Linear" : "Mobile";
             scroll.Add(Text(reference.Name + (reference.Available ? "" : " [locked]")).IncFontSize(),
-            Text(reference.Section + " | " + reference.Family + " | " + (reference.Area < 0 ? "Mobile" : reference.Area + " occupied tiles") + " | " + reference.Workers + " staff").TinyFontSize(),
+                Text(reference.Section + " | " + reference.Family + " | " + footprint + " | " + reference.Workers + " staff").TinyFontSize(),
                 Text(reference.Description), Text("Capital: " + Products(reference.Capital)).TinyFontSize(),
                 Text("Maintenance / month: " + Products(reference.Maintenance)).TinyFontSize(),
                 Text("Research: " + reference.Unlocks).TinyFontSize());

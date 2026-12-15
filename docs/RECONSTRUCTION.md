@@ -1,6 +1,6 @@
 # Rebuilding an Industrial District
 
-These examples describe the unpublished 0.33.0a candidate at default settings.
+These examples describe the 0.33.0b playtest at default settings.
 For the research path see [Progression](PROGRESSION.md). All quoted rates are
 capacity estimates, not measured deliveries to a customer.
 
@@ -116,6 +116,13 @@ another district does not automatically require another complete support chain.
 | One standard Gateway and Backbone | 210 | 450 | 3 |
 | Two standard Gateways and Backbone | 420 | 450 | 7 |
 | One dense Gateway and Backbone | 420 | 450 | 7 |
+
+In 0.33.0b, draw away from a straight, flat Fiber run to split it, or end a
+feeder on the run to merge. Both tiers use the same four-way Fiber Junction.
+The arrows determine the inputs and outputs. The planner reports per-source
+capacity at the selected tiers. An Access link at the single outlet of a
+Gateway limits it to 200 even if a Backbone trunk follows. Start with Backbone
+to use the full 210 or 420. Keep Civic Knowledge on separate lines.
 
 The 0.29.0a Local Deployment Controller supplies 105 Stream per Package per
 60 Time. Its 3-by-3 body, 250 kW, 32 Computing, two workers, and smaller capital

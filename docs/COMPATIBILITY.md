@@ -1,12 +1,11 @@
 # Compatibility
 
-Version 0.29.0a is the published experimental playtest. **0.33.0a is an unpublished
-new-campaign candidate for 0.8.8d (Steam build 26535502).** It inherits the mixed
-recyclables, Office, train graphics and sound changes of 0.29.0d. It changes the
-research tree, Focus ownership, Fab and Alloy layouts, Nexus and planner. It adds
-the Great Works, new service and trade cargo, and a distinct Foundry. Standalone interaction,
-strict game-log review and independent acceptance remain separate. No maximum
-verified game version is declared ahead of that standalone check.
+**0.33.0b is an experimental new-campaign playtest for 0.8.8d (Steam build 26535502).**
+It fixes automatic Fiber junction placement on existing lines. The earlier
+manual-only junction and the native shape-derived junction have different
+prototype IDs. Use the original release for any existing world. Standalone
+interaction, strict game-log review and independent acceptance remain separate.
+No maximum verified game version is declared ahead of that standalone check.
 
 The 0.32.0a sandbox failed to load the new icon bundle and Foundry prefab.
 The 0.32.0b session on Build 633 registered all 127 bundles without either
@@ -33,9 +32,9 @@ rebuilding. Selected-building planner interaction and independent acceptance rem
 
 | Component | Support |
 | --- | --- |
-| Verified game ceiling (0.33.0a) | Not yet declared |
+| Verified game ceiling (0.33.0b) | Not yet declared |
 | Last standalone artwork observation | 0.32.0b on 0.8.8d, Build 633 |
-| Manifest minimum (0.33.0a) | 0.8.8d |
+| Manifest minimum (0.33.0b) | 0.8.8d |
 | Trains expansion | Required, 1.0.0 or newer |
 | Supporter edition | Optional, 1.1.0 or newer |
 | Runtime platform | Windows game build |
@@ -53,7 +52,7 @@ registration results must be bound to each candidate separately.
 
 ## Saves
 
-Start 0.33.0a in a new campaign. Do not load earlier playtest saves into it.
+Start 0.33.0b in a new campaign. Do not load earlier playtest saves into it.
 The planner's session comparisons are not serialized into the game save.
 
 Enable Recursive Industry when creating a new campaign. Adding it to or removing

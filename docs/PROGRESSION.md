@@ -119,7 +119,7 @@ the actual live Stream supply.
 Nuclear Fuel Systems no longer requires Calibration in research or construction,
 and uses ordinary research. Orbital Fabrication and Integrated Crew Provisioning belong to
 Orbital Industry, preventing their orbital technologies from delaying terrestrial
-reconstruction. The 0.33.0a specialist portfolio has twenty-seven facilities:
+reconstruction. The 0.33.0b specialist portfolio has twenty-seven facilities:
 
 - Materials and metallurgy.
 - Refining and chemistry.

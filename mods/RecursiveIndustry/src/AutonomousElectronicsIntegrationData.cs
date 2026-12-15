@@ -35,7 +35,7 @@ internal sealed class AutonomousElectronicsIntegrationData : IModData
             .SetPrefabPath(AutonomousElectronicsIntegrationLayout.PrefabPath)
             .SetCustomIconPath(
                 RecursiveIndustryIcons.AutonomousElectronicsIntegrationComplex)
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(

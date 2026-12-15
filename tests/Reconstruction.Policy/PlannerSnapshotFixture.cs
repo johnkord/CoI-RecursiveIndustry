@@ -155,13 +155,17 @@ namespace RecursiveIndustry
 {
     internal static class PlannerSnapshotFixture
     {
+        private static int passed;
+
         private static void Require(bool condition, string message)
         {
             if (!condition) throw new InvalidOperationException(message);
+            passed++;
         }
 
         internal static int Run()
         {
+            passed = 0;
             var simulation = new TestSimulation();
             var game = new TestGameLoop();
             var unlocked = new UnlockedProtosDb();
@@ -235,8 +239,8 @@ namespace RecursiveIndustry
             Require(new[] { simulation.Sync, simulation.UpdateEndForUi, simulation.IdleUpdate, simulation.BeforeSave, game.OnProjectChanged, unlocked.OnUnlockedSetChanged }
                 .All(signal => signal.Count == 0), "Disposal removes every non-saveable callback.");
             Require(snapshots.RequestCatalog(true) == 0, "Disposed coordinators reject new work.");
-            Console.WriteLine("PASS: 17 production snapshot coordinator checks with controlled native event stand-ins.");
-            return 17;
+            Console.WriteLine($"PASS: {passed} production snapshot coordinator checks with controlled native event stand-ins.");
+            return passed;
         }
     }
 }

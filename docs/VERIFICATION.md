@@ -5,7 +5,7 @@ that code and arithmetic cannot establish.
 
 ## Current Candidate
 
-The unpublished 0.33.0a candidate has 58 always-present research nodes and one
+The 0.33.0b playtest has 58 always-present research nodes and one
 optional Supporter node. It retains 231 Direct bindings and ten Precision rows.
 The 28 controlled compositions use twelve owners. The five additional Great
 Works use ordinary Machine recipes. Their capital, eight new rows, three new
@@ -15,6 +15,13 @@ icons and three cargo models introduced in the 0.32.0b artwork pass. The
 [Island Works proofs](BUILDING_ART.md) cover 55 redesigned buildings and 105
 redrawn symbols. Static checks are not standalone Unity or visual acceptance.
 See [Compatibility](COMPATIBILITY.md) for current scope.
+
+The native 0.8.8d test map reproduced the 0.33.0a side-join rejection on both
+Fiber tiers. The correction was checked with normal construction commands,
+then construction labor skipped for the fixture. Four-port input and output
+roles, mixed tiers, Stream quantity conservation, occupied-leg isolation and
+a connected upgrade were checked with game objects. This is not a standalone
+mouse, sound playback, sustained throughput or save migration test.
 
 Linked checks cover the planner's exact one-machine rates, shared-port limits,
 joint output allocation, independent lines, Model supplier split, spare

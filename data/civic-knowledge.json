@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "candidate_version": "0.33.0a",
+  "candidate_version": "0.33.0b",
   "month_seconds": 60,
   "research": {
     "catalog": "research-tree.json",

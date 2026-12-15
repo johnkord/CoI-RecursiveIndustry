@@ -63,9 +63,10 @@ internal static class PlannerNativeCatalog
         foreach (EntityProto proto in database.All<EntityProto>())
             if ((proto.Mod is RecursiveIndustry && proto is not MachineProto) || proto.Id.Value == Mafi.Base.Ids.Buildings.FarmT4.Value)
                 references.Add(new PlannerReference(proto.Id.Value, proto.Strings.Name.TranslatedString,
-                    proto.GetType().Name.Replace("Proto", ""), proto.Strings.DescShort.TranslatedString, Unlocks(proto),
+                    proto.Id.Value == RecursiveIndustryIds.Infrastructure.FiberJunction.Value ? "Junction" : proto.GetType().Name.Replace("Proto", ""),
+                    proto.Strings.DescShort.TranslatedString, Unlocks(proto),
                     Available(proto), proto.Costs.Workers, proto is LayoutEntityProto layout ? layout.Layout.TilesCount : -1,
-                    Capital(proto.Costs), Maintenance(proto.Costs), proto is LayoutEntityProto ? Section(proto.Id.Value) : "Mobility"));
+                    Capital(proto.Costs), Maintenance(proto.Costs), proto is LayoutEntityProto or TransportProto ? Section(proto.Id.Value) : "Mobility"));
         foreach (TrainCarBaseProto proto in database.All<TrainCarBaseProto>())
             if (proto.Mod is RecursiveIndustry && !references.Any(row => row.Id == proto.Id.Value))
                 references.Add(new PlannerReference(proto.Id.Value, proto.Strings.Name.TranslatedString, "Train",
@@ -140,6 +141,8 @@ internal static class PlannerNativeCatalog
     private static string Section(string id)
     {
         if (id == Mafi.Base.Ids.Buildings.FarmT4.Value) return "Native comparators";
+        if (id == RecursiveIndustryIds.Infrastructure.AccessFiber.Value || id == RecursiveIndustryIds.Infrastructure.BackboneFiber.Value
+            || id == RecursiveIndustryIds.Infrastructure.FiberJunction.Value) return "Control Infrastructure";
         if (id == RecursiveIndustryIds.Machines.InternationalIndustrialHarbor.Value || id == RecursiveIndustryIds.Machines.GrandReclamationWorks.Value
             || id == RecursiveIndustryIds.Machines.MetropolitanDevelopment.Value || id == RecursiveIndustryIds.Machines.NationalResearchCampus.Value
             || id == RecursiveIndustryIds.Machines.OrbitalManufacturingInitiative.Value || id == RecursiveIndustryIds.Machines.AutonomousConstructionNexus.Value)

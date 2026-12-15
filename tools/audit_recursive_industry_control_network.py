@@ -130,6 +130,31 @@ def audit_transport_source(text: str) -> list[str]:
     return errors
 
 
+def audit_fiber_junction(control: dict, ids: str, transport: str, research: str) -> list[str]:
+    errors = []
+    network = control["infrastructure"]
+    shape = network["port_shape"]["stable_id"]
+    junction = network["junction"]
+    if (shape != "IoPortShape_RecursiveIndustry_Data" or junction.get("registration_id") != shape
+            or junction.get("stable_id") != "MiniZip_" + shape.replace(".", "_")):
+        errors.append("Fiber Junction catalog ID must match the native Data-shape lookup")
+    compact = re.sub(r"\s+", "", ids)
+    shape_field = f'IoPortShapeProto.IDData=newIoPortShapeProto.ID("{shape}");'
+    junction_field = "StaticEntityProto.IDFiberJunction=IdsCore.Transports.GetMiniZipperIdFor(Data);"
+    if shape_field not in compact or junction_field not in compact or compact.index(shape_field) > compact.index(junction_field):
+        errors.append("Fiber Junction must derive its native connector ID after initializing the Data shape")
+    declaration = re.sub(r"\s+", "", transport)
+    if declaration.count("newMiniZipperProto(") != 1 or "newMiniZipperProto(RecursiveIndustryIds.Infrastructure.FiberJunction," not in declaration:
+        errors.append("Register the shape-derived Fiber Junction exactly once")
+    if not all(port in transport for port in ('"   B:+   "', '"+:C{1}A:+"', '"   D:+   "')):
+        errors.append("Fiber Junction needs four reversible Data ports")
+    infrastructure = research.partition('Start("Fiber Infrastructure",')[2].partition(".BuildAndAdd()")[0]
+    for member in ("FiberJunction", "AccessFiber", "BackboneFiber"):
+        if infrastructure.count("RecursiveIndustryIds.Infrastructure." + member + ")") != 1:
+            errors.append(f"Fiber Infrastructure must unlock {member} exactly once")
+    return errors
+
+
 def audit_gateway_source(text: str) -> list[str]:
     errors: list[str] = []
     require_tokens(
@@ -764,6 +789,8 @@ def audit(root: Path = ROOT) -> list[str]:
         errors.extend(audit_product_source(source_files["IndustrialControlProductData.cs"]))
     if "IndustrialControlTransportData.cs" in source_files:
         errors.extend(audit_transport_source(source_files["IndustrialControlTransportData.cs"]))
+        errors.extend(audit_fiber_junction(control, source_files.get("RecursiveIndustryIds.Infrastructure.cs", ""),
+                                         source_files["IndustrialControlTransportData.cs"], source_files.get("ReleaseResearchTree.g.cs", "")))
     if "IndustrialControlGatewayData.cs" in source_files:
         errors.extend(audit_gateway_source(source_files["IndustrialControlGatewayData.cs"]))
     if "DeploymentAssuranceData.cs" in source_files:

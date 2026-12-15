@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "candidate_version": "0.33.0a",
+  "candidate_version": "0.33.0b",
   "intended_stage": "release_candidate",
   "game": {
     "minimum": "0.8.8d",
@@ -12,7 +12,7 @@
     "fresh_world_validation": "standalone_pending"
   },
   "retained_art_versions": {
-    "buildings": "0.26.0a",
+    "buildings": "0.33.0a",
     "world": "0.27.0a"
   },
   "support": {
