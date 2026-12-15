@@ -25,9 +25,8 @@ internal sealed class SystemsIntegrationData : IModData
             .SetLayout(SystemsIntegrationLayout.Create())
             .SetPrefabPath(BuildingModelPaths.SystemsIntegrationComplex)
             .SetCustomIconPath(RecursiveIndustryIcons.SystemsIntegrationComplex)
-            .SetMachineSound(SystemsIntegrationLayout.SoundPath)
             .AddSign()
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.ProduceFrontierProgram)

@@ -51,7 +51,7 @@ internal sealed class OrbitalIndustryData : IModData
             .Start(
                 "Orbital Payload & Mission Complex",
                 RecursiveIndustryIds.Machines.OrbitalMissionComplex)
-            .Description("Packages instruments, experiments, station hardware, control systems, and propellant into long orbital science campaigns that return validated physical research dossiers.")
+            .Description("Produce twelve Dossiers with a Calibration for beamed power, or spend more Lab Equipment IV and fewer station parts for twelve Dossiers alone. A receiver needs two Calibrations to build.")
             .SetCost(
                 Costs.Build
                     .CP4(1200)
@@ -100,6 +100,27 @@ internal sealed class OrbitalIndustryData : IModData
             .WithCommonOutputPorts(
                 (RecursiveIndustryIds.Products.ValidatedResearchDossier, "X"),
                 (RecursiveIndustryIds.Products.OrbitalPowerCalibration, "Y"))
+            .BindTo(machine, durationSeconds.Seconds());
+
+        registrator.RecipeProtoBuilder
+            .Start(RecursiveIndustryIds.Recipes.RunOrbitalObservation)
+            .Description("Observation only. No Calibration is produced or credited toward beamed power research.")
+            .AddInput(8, RecursiveIndustryIds.Products.ExperimentProgram)
+            .AddInput(40, Ids.Products.LabEquipment4)
+            .AddInput(12, Ids.Products.SpaceStationParts2)
+            .AddInput(8, RecursiveIndustryIds.Products.ValidatedControlPackage)
+            .AddInput(32, Ids.Products.ChemicalFuel)
+            .AddInput(32, Ids.Products.Hydrogen)
+            .AddOutput(12, RecursiveIndustryIds.Products.ValidatedResearchDossier)
+            .BuildAndAdd()
+            .WithCommonInputPorts(
+                (RecursiveIndustryIds.Products.ExperimentProgram, "A"),
+                (Ids.Products.LabEquipment4, "F"),
+                (Ids.Products.SpaceStationParts2, "B"),
+                (RecursiveIndustryIds.Products.ValidatedControlPackage, "C"),
+                (Ids.Products.ChemicalFuel, "D"),
+                (Ids.Products.Hydrogen, "E"))
+            .WithCommonOutputPorts((RecursiveIndustryIds.Products.ValidatedResearchDossier, "X"))
             .BindTo(machine, durationSeconds.Seconds());
     }
 }

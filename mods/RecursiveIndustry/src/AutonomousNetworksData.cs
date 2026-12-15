@@ -167,8 +167,6 @@ internal sealed class AutonomousNetworksData : IModData
                 50f,
                 0.3.Tiles()))
             .AddExhaustSources(Option<VehicleExhaustParticlesSpec>.None)
-            .SetEngineSound(
-                "Assets/Base/Vehicles/ModularTruck/Audio/Engine.prefab")
             .AddAttachment(new TankAttachmentProto(
                 new Proto.ID(vehicleId + "_AttachmentTank"),
                 product => product is FluidProductProto,
@@ -196,7 +194,7 @@ internal sealed class AutonomousNetworksData : IModData
                     new Vector3f(2.6.ToFix32(), 0.2.ToFix32(), 0),
                     new Vector3f(2.6.ToFix32(), 1.9.ToFix32(), 0))))
             .SetVehicleGroup(vehicleGroup)
-            .BuildAndAdd();
+            .BuildAndAdd().WithSoundsFrom(registrator, Ids.Vehicles.TruckT2H);
 
         registrator.PrototypesDb
             .GetOrThrow<VehicleDepotProto>(Ids.Buildings.VehiclesDepotT3)
@@ -330,11 +328,10 @@ internal sealed class AutonomousNetworksData : IModData
                 50f,
                 0.2.Tiles()))
             .AddExhaustSources(Option<VehicleExhaustParticlesSpec>.None)
-            .SetEngineSound(
-                "Assets/Base/Vehicles/ModularTruckT3/Audio/Engine.prefab")
             .SetFixedProductType(productType)
             .AddAttachment(attachment)
             .SetVehicleGroup(vehicleGroup)
-            .BuildAndAdd();
+            .BuildAndAdd().WithSoundsFrom(registrator, vehicleId == RecursiveIndustryIds.Vehicles.AutonomousTankHauler
+                ? Ids.Vehicles.TruckT3FluidH : Ids.Vehicles.TruckT3LooseH);
     }
 }

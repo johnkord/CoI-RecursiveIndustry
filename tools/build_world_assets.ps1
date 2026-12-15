@@ -1,6 +1,7 @@
 param(
     [string]$UnityProject = (Join-Path $PSScriptRoot '..\..\Captain-of-industry-modding\src\ExampleMod.Unity'),
-    [string]$UnityEditor = 'C:\Program Files\Unity\Hub\Editor\6000.0.66f1\Editor\Unity.exe'
+    [string]$UnityEditor = 'C:\Program Files\Unity\Hub\Editor\6000.0.66f1\Editor\Unity.exe',
+    [switch]$FiberPortsOnly
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
@@ -17,10 +18,15 @@ if (Test-Path -LiteralPath $sources) {
 Get-ChildItem -LiteralPath $art -File -Filter '*.shader' | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $assets }
 Get-ChildItem -LiteralPath (Join-Path $art 'Editor') -File -Filter '*.cs' | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $project 'Assets\Editor\RecursiveIndustry') }
 Copy-Item -LiteralPath (Join-Path $root 'art\RecursiveIndustry\Reconstruction\Editor\ReconstructionAssets.cs') -Destination (Join-Path $project 'Assets\Editor\RecursiveIndustry\ReconstructionAssets.cs')
-$log = Join-Path $project 'Logs\world-art.log'
-& $UnityEditor -batchmode -quit -projectPath $project -executeMethod WorldAssets.Build -logFile $log | Out-Host
-if ($LASTEXITCODE -ne 0) { Get-Content -LiteralPath $log -Tail 100; throw 'World asset build failed.' }
-$completion = Select-String -LiteralPath $log -SimpleMatch 'RI_WORLD_ART_COMPLETE models='
+$log = Join-Path $project ('Logs\world-art-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff') + '.log')
+$method = if ($FiberPortsOnly) { 'WorldAssets.BuildFiberPorts' } else { 'WorldAssets.Build' }
+$marker = if ($FiberPortsOnly) { 'RI_FIBER_PORT_ROOTS_COMPLETE models=' } else { 'RI_WORLD_ART_COMPLETE models=' }
+$arguments = @('-batchmode', '-quit', '-projectPath', ('"{0}"' -f $project), '-executeMethod', $method, '-logFile', ('"{0}"' -f $log))
+$process = Start-Process -FilePath $UnityEditor -ArgumentList $arguments -PassThru
+$process.WaitForExit()
+$process.Refresh()
+if ($process.ExitCode -ne 0) { Get-Content -LiteralPath $log -Tail 100; throw 'World asset build failed.' }
+$completion = Select-String -LiteralPath $log -SimpleMatch $marker
 if (-not $completion) { throw 'Missing completed world-art marker.' }
 [IO.Directory]::CreateDirectory($sources) | Out-Null
 Get-ChildItem -LiteralPath $assets -File | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $sources }

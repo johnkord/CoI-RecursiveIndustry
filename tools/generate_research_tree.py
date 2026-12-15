@@ -154,9 +154,9 @@ def render_doc(data: dict) -> str:
               "Rack II/III and Office II/III are optional density investments. They do not gate ordinary "
               "industrial conversions, Civic Knowledge, or orbital projects. The Planetary Center and "
               "Recursive Integration Array are the explicit scale-up exceptions.", "",
-              "The Array opens after 32 lifetime Programs and costs 32 Programs to commission. Its "
-              "eight-Program recipe is available while major construction demand remains. The Nexus still "
-              "requires an Expansion Project. Beamed power is optional for Frontier Megaprojects; "
+              "The Array opens after 32 lifetime Programs but costs only 16 Programs to commission. "
+              "Research one of six Great Works during the first Project. Each installation costs one "
+              "finished Expansion Project. The choices are parallel, not a sequence. Beamed power is optional for Frontier Megaprojects; "
               "terrestrial nuclear processing requires neither Calibration nor Space Research.", "",
               "Costs below are research months before efficiency modifiers, not wall-clock waiting times. "
               "Listed parents are mod branches. Native source technologies, capital products, logistics, "

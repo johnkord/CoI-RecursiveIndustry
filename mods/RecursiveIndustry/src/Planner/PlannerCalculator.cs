@@ -83,10 +83,26 @@ internal sealed class PlannerShell
     }
 }
 
+internal sealed class PlannerSupplySplit
+{
+    internal string Product { get; }
+    internal Exact FirstLimit { get; }
+    internal string Second { get; }
+
+    internal PlannerSupplySplit(string product, Exact firstLimit, string second)
+    {
+        Product = product;
+        FirstLimit = firstLimit;
+        Second = second;
+    }
+}
+
 internal sealed class PlannerRequest
 {
     internal IReadOnlyList<PlannerProject> Projects { get; }
     internal IReadOnlyDictionary<string, string> Sources { get; }
+    internal PlannerSupplySplit Split { get; }
+    internal bool ShareOutputs { get; }
     internal IReadOnlyDictionary<string, Exact> Spare { get; }
     internal IReadOnlyDictionary<string, Exact> Transport { get; }
     internal IReadOnlyDictionary<string, Exact> Stock { get; }
@@ -105,10 +121,13 @@ internal sealed class PlannerRequest
         int installedComputing = 0, int committedComputing = 0, int reserve = 0,
         int retiredComputing = 0, int temporaryComputing = 0, int spareRackSlots = 0,
         PlannerRack rack = null, PlannerShell shell = null,
-        IDictionary<string, Exact> stock = null, IDictionary<string, Exact> capitalRates = null)
+        IDictionary<string, Exact> stock = null, IDictionary<string, Exact> capitalRates = null,
+        PlannerSupplySplit split = null, bool shareOutputs = true)
     {
         Projects = Array.AsReadOnly(projects.ToArray());
         Sources = new ReadOnlyDictionary<string, string>(new Dictionary<string, string>(sources, StringComparer.Ordinal));
+        Split = split;
+        ShareOutputs = shareOutputs;
         Spare = PlannerProcess.Freeze(spare);
         Transport = PlannerProcess.Freeze(transport);
         Stock = PlannerProcess.Freeze(stock ?? new Dictionary<string, Exact>());
@@ -139,6 +158,8 @@ internal sealed class PlannerResult
     internal readonly List<ProcessQuote> CutoverSupport = new();
     internal readonly Dictionary<string, Exact> Maintenance = new(StringComparer.Ordinal);
     internal readonly List<string> Boundaries = new();
+    internal readonly List<string[]> SupplyLoops = new();
+    internal Exact UnusedFirstLimit { get; set; }
     internal readonly List<string> CapitalBlockers = new();
     internal int PeakComputing { get; set; }
     internal int SteadyDemand { get; set; }
@@ -165,12 +186,19 @@ internal static class PlannerCalculator
     {
         internal readonly PlannerProject Selection;
         internal readonly PlannerProcess Process;
-        internal readonly Dictionary<string, Node> Children = new(StringComparer.Ordinal);
-        internal readonly HashSet<string> Cycles = new(StringComparer.Ordinal);
-        internal Exact Demand;
+        internal readonly Dictionary<string, SupplyEdge[]> Children = new(StringComparer.Ordinal);
+        internal readonly Dictionary<string, Exact> Demands = new(StringComparer.Ordinal);
         internal int Parents;
         internal bool Terminal;
         internal Node(PlannerProject selection, PlannerProcess process) { Selection = selection; Process = process; }
+    }
+
+    private sealed class SupplyEdge
+    {
+        internal readonly Node Source;
+        internal readonly string[] Loop;
+        internal SupplyEdge(Node source) { Source = source; source.Parents++; }
+        internal SupplyEdge(string[] loop) { Loop = loop; }
     }
 
     internal static PlannerResult Calculate(IReadOnlyDictionary<string, PlannerProcess> catalog, PlannerRequest request,
@@ -186,12 +214,14 @@ internal static class PlannerCalculator
                 request.Spare.ToDictionary(pair => pair.Key, pair => pair.Value), request.Transport.ToDictionary(pair => pair.Key, pair => pair.Value),
                 request.InstalledComputing, checked(request.CommittedComputing + request.TemporaryComputing), request.Reserve,
                 spareRackSlots: request.SpareRackSlots, rack: request.Rack, shell: request.Shell,
-                stock: request.Stock.ToDictionary(pair => pair.Key, pair => pair.Value), capitalRates: request.CapitalRates.ToDictionary(pair => pair.Key, pair => pair.Value));
+                stock: request.Stock.ToDictionary(pair => pair.Key, pair => pair.Value), capitalRates: request.CapitalRates.ToDictionary(pair => pair.Key, pair => pair.Value),
+                split: request.Split, shareOutputs: request.ShareOutputs);
             cutover = CalculatePhase(catalog, phase, cancellation, Math.Max(0, milliseconds - (int)clock.Elapsed.TotalMilliseconds));
             if (!cutover.Complete)
             {
                 result.Status = "Incomplete cutover: " + cutover.Status;
                 result.Boundaries.AddRange(cutover.Boundaries);
+                result.SupplyLoops.AddRange(cutover.SupplyLoops);
                 return result;
             }
             result.ExpandedNodes += cutover.ExpandedNodes;
@@ -225,6 +255,10 @@ internal static class PlannerCalculator
         {
             if (request.Projects.Count == 0) { result.Status = "Empty selection"; return result; }
             if (request.Projects.Count > 8) throw new PlannerLimitException("Too large: at most eight projects.");
+            if (request.Split is PlannerSupplySplit split && (split.FirstLimit < 0 || split.FirstLimit > 1000000000
+                || !request.Sources.TryGetValue(split.Product, out string first) || first == split.Second
+                || !catalog.TryGetValue(split.Second, out PlannerProcess second) || !second.Outputs.ContainsKey(split.Product)))
+                throw new ArgumentException("Choose two distinct suppliers and a nonnegative first limit.");
             if (new[] { request.InstalledComputing, request.CommittedComputing, request.Reserve, request.RetiredComputing,
                     request.TemporaryComputing, request.SpareRackSlots }.Any(value => value < 0 || value > 1000000000)
                 || request.RetiredComputing > request.CommittedComputing
@@ -285,30 +319,40 @@ internal static class PlannerCalculator
     {
         var result = new PlannerResult();
         var nodes = new Dictionary<string, Node>(StringComparer.Ordinal);
-        var active = new HashSet<string>(StringComparer.Ordinal);
+        var active = new List<PlannerProject>();
         var spare = request.Spare.ToDictionary(item => item.Key, item => item.Value, StringComparer.Ordinal);
+        result.UnusedFirstLimit = request.Split?.FirstLimit ?? 0;
+        string Key(PlannerProject project) => request.ShareOutputs ? project.Process : project.Key;
+
+        SupplyEdge Connect(string source, string product, int depth)
+        {
+            var next = new PlannerProject(source, product, 0);
+            int start = active.FindIndex(step => Key(step) == Key(next));
+            if (start < 0) return new SupplyEdge(Visit(next, depth + 1));
+            return new SupplyEdge(active.Skip(start).Select(step => step.Product).Concat(new[] { product }).ToArray());
+        }
 
         Node Visit(PlannerProject selection, int depth)
         {
             check();
-            if (depth > 12 || nodes.Count >= 128 && !nodes.ContainsKey(selection.Key))
+            string key = Key(selection);
+            if (depth > 12 || nodes.Count >= 128 && !nodes.ContainsKey(key))
                 throw new PlannerLimitException("Too large: graph exceeds 128 nodes or depth 12.");
-            if (nodes.TryGetValue(selection.Key, out Node previous)) return previous;
             if (!catalog.TryGetValue(selection.Process, out PlannerProcess process) || !process.Outputs.ContainsKey(selection.Product))
                 throw new ArgumentException("Unknown binding or target: " + selection.Key);
+            if (nodes.TryGetValue(key, out Node previous)) return previous;
             var node = new Node(selection, process);
-            nodes.Add(selection.Key, node);
-            active.Add(selection.Key);
+            nodes.Add(key, node);
+            active.Add(selection);
             foreach (string input in process.Inputs.Keys.OrderBy(product => product, StringComparer.Ordinal))
             {
                 if (!request.Sources.TryGetValue(input, out string source)) continue;
-                var next = new PlannerProject(source, input, 0);
-                if (active.Contains(next.Key)) { node.Cycles.Add(input); continue; }
-                Node child = Visit(next, depth + 1);
-                node.Children.Add(input, child);
-                child.Parents++;
+                SupplyEdge primary = Connect(source, input, depth);
+                node.Children.Add(input, input == request.Split?.Product
+                    ? new[] { primary, Connect(request.Split.Second, input, depth) }
+                    : new[] { primary });
             }
-            active.Remove(selection.Key);
+            active.RemoveAt(active.Count - 1);
             return node;
         }
 
@@ -317,7 +361,7 @@ internal static class PlannerCalculator
             if (selection.Rate <= 0 || selection.Rate > 1000000000) throw new ArgumentException("Output rate must be positive and bounded.");
             Node node = Visit(selection, 0);
             node.Terminal = true;
-            node.Demand += selection.Rate;
+            Add(node.Demands, selection.Product, selection.Rate);
         }
         Exact Allocate(string product, Exact amount)
         {
@@ -326,22 +370,33 @@ internal static class PlannerCalculator
             if (used > 0) Add(result.SpareUsed, product, used);
             return amount - used;
         }
+        void Supply(SupplyEdge edge, string product, Exact demand)
+        {
+            if (demand <= 0) return;
+            if (edge.Source != null) Add(edge.Source.Demands, product, demand);
+            else
+            {
+                Add(result.External, product, demand);
+                result.Status = "Incomplete: cyclic support";
+                result.SupplyLoops.Add(edge.Loop);
+            }
+        }
         if (coolingRacks > 0 && request.Rack.Coolant > 0)
         {
             string product = request.Rack.CoolantInput;
             Exact demand = Allocate(product, coolingRacks * request.Rack.Coolant);
-            if (request.Sources.TryGetValue(product, out string source)) Visit(new PlannerProject(source, product, 0), 0).Demand += demand;
+            if (request.Sources.TryGetValue(product, out string source)) Add(Visit(new PlannerProject(source, product, 0), 0).Demands, product, demand);
             else Add(result.External, product, demand);
             Add(result.Residuals, request.Rack.CoolantOutput, coolingRacks * request.Rack.CoolantReturn);
         }
-        var ready = new SortedSet<string>(nodes.Values.Where(node => node.Parents == 0).Select(node => node.Selection.Key), StringComparer.Ordinal);
+        var ready = new SortedSet<string>(nodes.Values.Where(node => node.Parents == 0).Select(node => Key(node.Selection)), StringComparer.Ordinal);
         while (ready.Count > 0)
         {
             check();
             string key = ready.Min;
             ready.Remove(key);
             Node node = nodes[key];
-            if (node.Demand > 0)
+            if (node.Demands.Count > 0)
             {
                 if (!node.Process.Available)
                 {
@@ -358,28 +413,28 @@ internal static class PlannerCalculator
                     }
                     else
                     {
-                        ProcessQuote quote = node.Process.Quote(node.Selection.Product, node.Demand, maximum);
+                        ProcessQuote quote = node.Process.QuoteTargets(node.Demands, maximum);
                         (node.Terminal ? result.Processes : result.Support).Add(quote);
                         foreach (var item in quote.Inputs)
                         {
                             Exact demand = Allocate(item.Key, item.Value);
-                            if (node.Children.TryGetValue(item.Key, out Node child)) child.Demand += demand;
+                            if (!node.Children.TryGetValue(item.Key, out SupplyEdge[] sources))
+                                Add(result.External, item.Key, demand);
+                            else if (sources.Length == 1) Supply(sources[0], item.Key, demand);
                             else
                             {
-                                Add(result.External, item.Key, demand);
-                                if (demand > 0 && node.Cycles.Contains(item.Key))
-                                {
-                                    result.Status = "Incomplete: cyclic support";
-                                    result.Boundaries.Add(node.Process.Name + " -> " + item.Key);
-                                }
+                                Exact first = Exact.Min(result.UnusedFirstLimit, demand);
+                                result.UnusedFirstLimit -= first;
+                                Supply(sources[0], item.Key, first);
+                                Supply(sources[1], item.Key, demand - first);
                             }
                         }
-                        foreach (var item in quote.Outputs.Where(item => item.Key != node.Selection.Product)) Add(result.Residuals, item.Key, item.Value);
+                        foreach (var item in quote.Outputs) Add(result.Residuals, item.Key, item.Value - Get(node.Demands, item.Key));
                     }
                 }
             }
-            foreach (Node child in node.Children.Values)
-                if (--child.Parents == 0) ready.Add(child.Selection.Key);
+            foreach (SupplyEdge edge in node.Children.Values.SelectMany(edges => edges))
+                if (edge.Source != null && --edge.Source.Parents == 0) ready.Add(Key(edge.Source.Selection));
         }
         result.ExpandedNodes = nodes.Count;
         return result;

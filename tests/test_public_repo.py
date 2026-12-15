@@ -37,20 +37,15 @@ class PublicRepositoryTests(unittest.TestCase):
             for binding in facility["direct_bindings"]
         }
         composition_only = [
-            source
+            (recipe["key"], source)
             for recipe in catalog["integrated_recipes"]
             for source in recipe["sources"]
             if source["recipe_id"] not in direct_ids
         ]
+        electronics = {"recipe_id": "Electronics2Assembly", "multiplier": 12, "source_machine_id": "AssemblyRoboticT2"}
         self.assertEqual(
             composition_only,
-            [
-                {
-                    "recipe_id": "Electronics2Assembly",
-                    "multiplier": 12,
-                    "source_machine_id": "AssemblyRoboticT2",
-                }
-            ],
+            [("integrated_electronics3", electronics), ("integrated_electronics_side_draw", electronics)],
         )
         runtime = (
             ROOT

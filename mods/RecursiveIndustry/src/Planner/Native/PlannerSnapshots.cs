@@ -33,8 +33,9 @@ public sealed class PlannerSnapshots : IDisposable
         internal readonly PlannerCatalog Catalog;
         internal readonly PlannerSnapshot Selection;
         internal readonly string Status;
-        internal Response(int generation, PlannerCatalog catalog, PlannerSnapshot selection, string status)
-        { Generation = generation; Catalog = catalog; Selection = selection; Status = status; }
+        internal readonly int? HarborReputation;
+        internal Response(int generation, PlannerCatalog catalog, PlannerSnapshot selection, string status, int? reputation = null)
+        { Generation = generation; Catalog = catalog; Selection = selection; Status = status; HarborReputation = reputation; }
     }
 
     private readonly object _gate = new();
@@ -54,6 +55,7 @@ public sealed class PlannerSnapshots : IDisposable
     private int _epoch;
     private bool _disposed;
     internal int Epoch => Volatile.Read(ref _epoch);
+    internal int? HarborReputation { get { lock (_gate) return _visible?.HarborReputation; } }
 
     public PlannerSnapshots(ProtosDb prototypes, UnlockedProtosDb unlocked, EntitiesManager entities,
         InspectorsManager inspectors, ISimLoopEvents simulation, IGameLoopEvents game)
@@ -72,9 +74,11 @@ public sealed class PlannerSnapshots : IDisposable
         _unlocked.OnUnlockedSetChanged.AddNonSaveable(this, Invalidate);
     }
 
-    internal int RequestCatalog(bool inspect)
+    internal int RequestCatalog(bool inspect) => RequestForEntity(inspect,
+        inspect ? _inspectors.GetFirstActiveEntityOrNull()?.Id ?? default : default);
+
+    private int RequestForEntity(bool inspect, EntityId entity)
     {
-        EntityId entity = inspect ? _inspectors.GetFirstActiveEntityOrNull()?.Id ?? default : default;
         lock (_gate)
         {
             if (_disposed) return 0;
@@ -181,7 +185,8 @@ public sealed class PlannerSnapshots : IDisposable
                     status = catalog.References.Any(row => row.Id == snapshot.Host) ? "Reference selected" : "Unsupported content: external supplier";
                 }
             }
-            response = new Response(request.Generation, catalog, snapshot, status);
+            int? reputation = request.Inspect ? null : PlannerNativeCatalog.HarborReputation(_entities);
+            response = new Response(request.Generation, catalog, snapshot, status, reputation);
             Log.Info("RecursiveIndustry: PLANNER_SNAPSHOT generation=" + request.Generation + " entity=" + request.Entity
                 + " status=" + status + " milliseconds=" + clock.Elapsed.TotalMilliseconds + " commands=0");
         }

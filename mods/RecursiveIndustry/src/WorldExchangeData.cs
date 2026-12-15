@@ -30,6 +30,10 @@ internal sealed class WorldExchangeData : IModData
             1,
             Ids.Products.Recyclables,
             12);
+        RegisterContract(registrator, RecursiveIndustryIds.Contracts.HarborSteelRecovery, Ids.World.Settlement4,
+            RecursiveIndustryIds.Products.HarborConsignment, 1, Ids.Products.IronScrap, 6, minReputation: 2);
+        RegisterContract(registrator, RecursiveIndustryIds.Contracts.HarborGridRecovery, Ids.World.Settlement4,
+            RecursiveIndustryIds.Products.HarborConsignment, 1, Ids.Products.CopperScrap, 4, minReputation: 4);
     }
 
     private static void RegisterContract(
@@ -39,14 +43,15 @@ internal sealed class WorldExchangeData : IModData
         ProductProto.ID productToPayWithId,
         int quantityToPayWith,
         ProductProto.ID productToBuyId,
-        int quantityToBuy)
+        int quantityToBuy,
+        int minReputation = 3)
     {
         WorldMapVillageProto village = registrator.PrototypesDb
             .GetOrThrow<WorldMapVillageProto>(villageId);
-        if (village.MaxReputation < 3)
+        if (village.MaxReputation < minReputation)
         {
             throw new System.InvalidOperationException(
-                $"Village '{village.Id}' cannot expose reputation-3 contract '{contractId}'.");
+                $"Village '{village.Id}' cannot expose reputation-{minReputation} contract '{contractId}'.");
         }
         foreach (ContractProto existing in village.Contracts)
         {
@@ -67,7 +72,7 @@ internal sealed class WorldExchangeData : IModData
             new ProductQuantity(productToPayWith, quantityToPayWith.Quantity()),
             0.2.Upoints(),
             0.12.Upoints(),
-            minReputationRequired: 3));
+            minReputationRequired: minReputation));
         village.Contracts = village.Contracts.Add(contract);
         Log.Info(
             "RecursiveIndustry: World Exchange registered: "
@@ -75,6 +80,6 @@ internal sealed class WorldExchangeData : IModData
             + ", village=" + village.Id.Value
             + ", pay=" + quantityToPayWith + " " + productToPayWith.Id.Value
             + ", buy=" + quantityToBuy + " " + productToBuy.Id.Value
-            + ", reputation=3");
+            + ", reputation=" + minReputation);
     }
 }

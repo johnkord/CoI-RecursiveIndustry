@@ -85,14 +85,55 @@ class ReleaseResearchTests(unittest.TestCase):
         self.assertNotIn("orbitalBreakthrough", ancestors(self.nodes, "recursiveEpochV"))
         self.assertNotIn("recursiveEpochV", ancestors(self.nodes, "recursiveSystems"))
         self.assertEqual(self.nodes["recursiveSystems"]["lifetime"], [["FrontierProgram", 32]])
+        self.assertEqual(self.nodes["recursiveEpochIV"]["lifetime"], [["FrontierProgram", 64]])
+        for key, parent in (("recursiveEpochV", "recursiveEpochIV"), ("recursiveProjectEfficiency", "recursiveEpochV")):
+            self.assertNotIn("lifetime", self.nodes[key])
+            self.assertTrue(self.nodes[key]["space"])
+            self.assertEqual(self.nodes[key]["parents"], [parent])
+
+    def test_great_works_are_independent_siblings(self):
+        choices = {key for key, node in self.nodes.items() if node["lane"] == "great works"}
+        self.assertEqual(choices, {"recursiveProjectEfficiency", "harborCompact", "reclamation", "nationalResearch",
+                                   "metropolis", "orbitalOptics"})
+        for key in choices:
+            node = self.nodes[key]
+            self.assertIn("recursiveEpochV", node["parents"])
+            self.assertTrue(choices.isdisjoint(ancestors(self.nodes, key)))
+            self.assertNotIn("lifetime", node)
+            self.assertEqual(len(node["unlock"]["machines"]), 1)
+        self.assertIn("civic", self.nodes["metropolis"]["parents"])
+        self.assertIn("Settlements.PublicGardens", self.nodes["civic"]["unlock"]["buildings"])
+        self.assertNotIn("recursiveEpochV", ancestors(self.nodes, "civic"))
+
+    def test_operations_and_extraction_have_independent_decisions(self):
+        planning = self.nodes["operationsPlanning"]
+        freight = self.nodes["recursiveEpochI"]
+        self.assertEqual(planning["parents"], ["validatedOperations"])
+        self.assertEqual(planning["lifetime"], [["ValidatedControlPackage", 8]])
+        self.assertEqual(planning["unlock"], {"focuses": ["FleetOptimization", "PredictiveMaintenance"]})
+        self.assertFalse(planning.get("native_sources") or planning.get("native_parents"))
+        self.assertEqual(freight["parents"], ["operationsPlanning"])
+        self.assertEqual(planning["cost_months"] + freight["cost_months"], 216)
+        self.assertEqual(len(freight["native_sources"]), 2)
+        self.assertEqual(self.nodes["recursiveEpochIII"]["unlock"]["focuses"],
+                         ["GeologicalInference", "PlanetaryExtraction", "ContractCoordination"])
+        source = (SOURCE / "PlanetaryCoordinationData.cs").read_text(encoding="utf-8")
+        local, remote = source.split("private static void RegisterPlanetaryExtraction", 1)
+        self.assertIn("IdsCore.PropertyIds.MiningMultiplier", local)
+        self.assertNotIn("IdsCore.PropertyIds.MiningMultiplier", remote)
+        self.assertIn("yieldPerStep = 5.Percent()", local)
+        self.assertIn("WorldMinesEfficiency", remote)
+        self.assertIn("WorldMinesReserveMultiplier", remote)
 
     def test_array_capital_is_available_before_expansion_projects(self):
         source = (SOURCE / "RecursiveFrontierData.cs").read_text(encoding="utf-8")
-        array = source.split("var integrationArray =", 1)[1].split(".BuildAndAdd();", 1)[0]
-        self.assertRegex(array, r"\.Product\(\s*32,\s*RecursiveIndustryIds.Products.FrontierProgram\)")
+        array = source.split("var integrationArray =", 1)[1].split(".BuildAndAdd()", 1)[0]
+        self.assertRegex(array, r"\.Product\(\s*16,\s*RecursiveIndustryIds.Products.FrontierProgram\)")
         self.assertNotIn("FrontierExpansionProject", array)
-        nexus = source.split("var constructionNexus =", 1)[1].split(".BuildAndAdd();", 1)[0]
+        nexus = source.split("var constructionNexus =", 1)[1].split(".BuildAndAdd()", 1)[0]
         self.assertRegex(nexus, r"\.Product\(\s*1,\s*RecursiveIndustryIds.Products.FrontierExpansionProject\)")
+        self.assertRegex(source, r"\.Product\(\s*64,\s*RecursiveIndustryIds.Products.FrontierProgram\)")
+        self.assertRegex(source, r"\.AddInput\(\s*64,\s*RecursiveIndustryIds.Products.FrontierProgram\)")
 
     def test_terrestrial_nuclear_capital_has_no_orbital_item(self):
         facilities = {facility["key"]: facility for facility in load_catalog()["facilities"]}

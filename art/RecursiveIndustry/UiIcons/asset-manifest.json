@@ -1,13 +1,12 @@
 {
   "schema_version": 1,
-  "generator": "Deterministic System.Drawing flat-symbol generator",
-  "generator_path": "tools/generate_recursive_industry_ui_icons.ps1",
-  "generator_sha256": "235ABAD816A86A1E0F211055A3AE150C5700419C235D30B3BAD8DC4600B9C39D",
-  "generated_date": "2026-09-27",
+  "generator": "Island Works original symbols, 1024 px RGBA masters and 512 px exports",
+  "generator_path": "tools/island_icons.py",
+  "generator_sha256": "3828E0C98F80C1B36A5C423DEF3D4A9D95FF4E7DBD440DB24061540786AE4A81",
   "unity_version": "6000.0.66f1",
   "visual_review": {
     "status": "PASS_STATIC_PROOF_REVIEW",
-    "runtime_status": "OPEN_SUCCESSOR_0.29.0A",
+    "runtime_status": "OPEN_SUCCESSOR_0.33.0A",
     "tested_sizes_px": [
       24,
       32,
@@ -19,24 +18,22 @@
     ],
     "size_proof": {
       "path": "art/RecursiveIndustry/UiIcons/proofs/all-ui-icons-size-proof.png",
-      "size_bytes": 596939,
-      "sha256": "105709C6509A2009C1D19B0976BAB43DC60B081D9907D4BAE4DA6785140620AA"
+      "size_bytes": 959129,
+      "sha256": "C5DEFF933E21D3868ADC3AD095D096379F2522B011C80D9F48C058E5DBFE353A"
     },
     "grayscale_proof": {
       "path": "art/RecursiveIndustry/UiIcons/proofs/all-ui-icons-grayscale-proof.png",
-      "size_bytes": 561221,
-      "sha256": "4DD099EC7BC1F5E9FFDB294EBDEA8F74C971036E5A18BC2EA5CC41F142116AC3"
-    }
+      "size_bytes": 876409,
+      "sha256": "0C8B39300BECC710346F8FE2B81AC2FD4D76193D73FAD44929CF7622512BBFA1"
+    },
+    "scope": "All 105 Island Works symbols on light and dark backgrounds, offline only"
   },
   "bundle": {
     "name": "uiicons_5287",
     "path": "mods/RecursiveIndustry/AssetBundles/uiicons_5287",
-    "size_bytes": 2642487,
-    "sha256": "94C50FC5FD91D8C9F9ECF31621DB799CD2686442DF2552BB926F963848E58386",
-    "crc": 387490795,
-    "dependencies": [],
-    "unity_manifest": "art/RecursiveIndustry/UiIcons/unity/uiicons_5287.manifest",
-    "unity_manifest_sha256": "2FB1E5B079C9A577AA79BDF2FF876341B6E6A573ADCECDC0C4F02516863574EC"
+    "size_bytes": 3915089,
+    "sha256": "F759D1D5B05AD9E8213CB955D87D2B4A9A144E41FD8FD1B8FC458A18A4CDD07A",
+    "dependencies": []
   },
   "icons": [
     {
@@ -45,13 +42,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/experiment_program.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/experiment_program-master.png",
-        "size_bytes": 28036,
-        "sha256": "5A8C0C9B14525ECC3F0C5A1C2245C2FDE5DC1142026B3C8625FEC277E229C63F"
+        "size_bytes": 16824,
+        "sha256": "F4FF6516977D4E6784C76A7D6479E155BD61A99853B4A2FE6F01BE7DF14889F5"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/experiment_program.png",
-        "size_bytes": 16084,
-        "sha256": "F77E8049526078FF3373B589881DD3A54C1749F87C57BB1EC3ED4C4DEE0211E5"
+        "size_bytes": 24642,
+        "sha256": "6B7EBB6F18C28FC03379DF415E3920DC4F4AC750EA37573CC040F5D6713EA11F"
       }
     },
     {
@@ -60,13 +57,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/validated_research_dossier.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/validated_research_dossier-master.png",
-        "size_bytes": 29173,
-        "sha256": "C56F8EF93771CF38593FFBC7B3DFA85C196B10310A8667B1D4C2EF916D75F2D2"
+        "size_bytes": 21139,
+        "sha256": "0E67FCCDF81340AFE8EDC02FE2B6E8FCCDFDCD1905E53C9BCEE7EA7A61E7BCCB"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/validated_research_dossier.png",
-        "size_bytes": 18001,
-        "sha256": "58D0F4124DA2C0EF2B4CD2D3234ADD4C42861CD950A8D06DB6FCD93DD2E7FCE0"
+        "size_bytes": 31504,
+        "sha256": "963F5E5EF4DD4CE7067BA7E45B05A2BCDBA9D970031313884B8784143F84EEB3"
       }
     },
     {
@@ -75,13 +72,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/frontier_program.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/frontier_program-master.png",
-        "size_bytes": 41771,
-        "sha256": "8280C7A2F356C48EA0117CB17F8200FDF4DBD5963ABD6EF133FAA770A46E45AB"
+        "size_bytes": 15384,
+        "sha256": "9215275FCABF3EB66F854BBA400FFA1CFC32164057445C6473F6959AE9FF945C"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/frontier_program.png",
-        "size_bytes": 27828,
-        "sha256": "52BC128FEC3A28E2498A5A7130A1A23A92B57EBF012CA554498867D18133F79A"
+        "size_bytes": 19113,
+        "sha256": "48466D9D3B8EF14C4A1EEF1075F1E6491F27D0220D80CC9E3DDAEC20521F827F"
       }
     },
     {
@@ -90,13 +87,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/frontier_expansion_project.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/frontier_expansion_project-master.png",
-        "size_bytes": 31996,
-        "sha256": "3435B47735A0F268F69729C58FEA6241433763CBE8E8BB4C264FA0371717534A"
+        "size_bytes": 59845,
+        "sha256": "6B4F6AFAD9730CBA21352145E22F371AECCB9B493871B214DF752C830041519C"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/frontier_expansion_project.png",
-        "size_bytes": 22361,
-        "sha256": "323965153645B6F3BA2AC1CCA2924FD8995CBD4E64C1A525D041E8E8AE7F1D73"
+        "size_bytes": 68676,
+        "sha256": "1548D3C16B8BCFA9B9B4C6D0D0C9E974E6A4341322464F3F3FA21B74989D824F"
       }
     },
     {
@@ -105,13 +102,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/orbital_power_calibration.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/orbital_power_calibration-master.png",
-        "size_bytes": 44198,
-        "sha256": "79B5CAFC09FBB6BAAE49434D234ED6F5EA0A273C667FD0B7E1ED4EC1031905C8"
+        "size_bytes": 46067,
+        "sha256": "BFA8F5612E370DE09F88B58E727B9E2D5BE15B9BE952A1BFFDD5A383F13BC48C"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/orbital_power_calibration.png",
-        "size_bytes": 34431,
-        "sha256": "2D8CD6BCBD9C1298F72685B41CD2BFA24D7BA028BFE9241F3EF287F13D552908"
+        "size_bytes": 71794,
+        "sha256": "812317F1A1D326FBE18D3744BABBE59057C886ADA7B887D485B65B5ADD7AE460"
       }
     },
     {
@@ -120,13 +117,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/industrial_control_stream.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/industrial_control_stream-master.png",
-        "size_bytes": 25043,
-        "sha256": "3C6661496C387906A6D0D7DE147941F8E7C725403A59853D4311891AE4484605"
+        "size_bytes": 44473,
+        "sha256": "0EA45193D3D532F65188504D1CBFDC7C4A3DF635C2A6C0E996F33B17AA9ECDAD"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/industrial_control_stream.png",
-        "size_bytes": 19115,
-        "sha256": "9A70286F76539D2D7B177101A5A771442A0D74DA789A2A050DA6AF5335B3C055"
+        "size_bytes": 50060,
+        "sha256": "EA63D170623DBE3FF017E22BCB79A82895D4B748816E57B578DD9641438B1EA9"
       }
     },
     {
@@ -135,13 +132,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/control_deployment_gateway.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/control_deployment_gateway-master.png",
-        "size_bytes": 38174,
-        "sha256": "019A625520AC12B5EC8D48CD10F2717E92AD5C0BDD588B5ABBE8C92EBCEEB7EF"
+        "size_bytes": 10558,
+        "sha256": "03C1E1FE58A84561065D103C200E786216461BE35D8CBC2EB9959109D17FDE87"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/control_deployment_gateway.png",
-        "size_bytes": 25312,
-        "sha256": "77AE2DED194080080A70BBEF5EACBA50F7FFD2FD7B217406E3A252B4FC6C1858"
+        "size_bytes": 9515,
+        "sha256": "F300ABEDBEAA32A6B654D3D1B7B5732C62EF43B0B1AE4A2AC2347FD57C39E9A3"
       }
     },
     {
@@ -150,13 +147,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/local_deployment_controller.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/local_deployment_controller-master.png",
-        "size_bytes": 28090,
-        "sha256": "60449805364D4F47509953320B0C1C3D742D199BF39AE6292BFFD326F8EBD348"
+        "size_bytes": 33065,
+        "sha256": "9E5BCC0E708275FF1335E68D0FBE0F4CF1AA6D96A00DB0654A2A297999D75022"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/local_deployment_controller.png",
-        "size_bytes": 19807,
-        "sha256": "827FEFF6BD2E7F46A1CF2564D192CDFE72AC39963BD88E70592D59D9ECFEBBDB"
+        "size_bytes": 46954,
+        "sha256": "F797A3442C01C45B5B72132E2511A989B5AE889DADAF8DD5BC069C53FA496CB5"
       }
     },
     {
@@ -165,13 +162,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/deployment_assurance_campus.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/deployment_assurance_campus-master.png",
-        "size_bytes": 37804,
-        "sha256": "64B78472F2706A11F50F8A50C07FC3B256A913F9E857E13CC32DB32D6E666143"
+        "size_bytes": 27387,
+        "sha256": "F85F9E76C2D0AB272D3ED9FE6C59D35C2BCDA38091B43672A5FF7CD54D0E4E6C"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/deployment_assurance_campus.png",
-        "size_bytes": 24405,
-        "sha256": "2F449D005ED16153A6CD498D31D88AE159EC849D979AB04F31F1D28260D66F66"
+        "size_bytes": 42220,
+        "sha256": "E048F7537CA4103365EF89DDCDA7020CC8BEDF7050733EA1DD7DC10FE7625673"
       }
     },
     {
@@ -180,13 +177,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/access_fiber.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/access_fiber-master.png",
-        "size_bytes": 19783,
-        "sha256": "77500AA8EA9648C525F78B6CFB30DE41BC07BB61AAF8403DB1F3A65266D317FA"
+        "size_bytes": 33443,
+        "sha256": "008A17956CF0400765DAFF158A6A504083638099F527655FAE75BDF6386519CB"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/access_fiber.png",
-        "size_bytes": 13208,
-        "sha256": "8843F72A7582F9E8F6DF323B17942E6CF18E5C07C3AAC4E9CD67C8E3979C4C2F"
+        "size_bytes": 43575,
+        "sha256": "2B27E8219004F92449D2399E001780D84852576653BBBB7F5A864E4AE7F47D0B"
       }
     },
     {
@@ -195,13 +192,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/backbone_fiber.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/backbone_fiber-master.png",
-        "size_bytes": 23276,
-        "sha256": "82353C0E1F6F0125B88D90353EBE7D9725491FF859D3E39426A5967119B4960B"
+        "size_bytes": 36704,
+        "sha256": "483CAFECCD281E59DC81FF477BCE507F77699D0441CC5E2C96F15EC0FCCC2E4D"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/backbone_fiber.png",
-        "size_bytes": 16990,
-        "sha256": "758231112492E959BB4D0EA677288C6ED67A123FE1E5F9B4C760917CDB57DEAD"
+        "size_bytes": 48733,
+        "sha256": "760DEFA28B904D8D690F00876896B4F25D1192E94636C9D60D8719CA3FC56BDB"
       }
     },
     {
@@ -210,13 +207,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/fiber_junction.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/fiber_junction-master.png",
-        "size_bytes": 32177,
-        "sha256": "D2EC82736DEAA58C50A815A2A62A9015EE3F67B9E448F6F59C6FCD35210BF0E7"
+        "size_bytes": 32514,
+        "sha256": "E29C03862EC5C882C45BBA6FED3900B3D630B435FB28A8D158037FBA9FA6EA23"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/fiber_junction.png",
-        "size_bytes": 24795,
-        "sha256": "D04D9BDB429AA6FD2CBC872D58E3ED9669FFD5B5BBD2353B43FCBF16491C6CB6"
+        "size_bytes": 40095,
+        "sha256": "F3B7561E9AE99546D085FA2A3B9C8FDBE5A6267AD9D8B0796B7F6FECB68C4DB5"
       }
     },
     {
@@ -225,13 +222,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/precision_irrigation.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/precision_irrigation-master.png",
-        "size_bytes": 45146,
-        "sha256": "90A4078D0451051EFCAA22393500FBF5F2683294011922633C7399759C18BB5D"
+        "size_bytes": 45076,
+        "sha256": "0E6E3FC241DC5B7544FCB853C2E27A3489F899476C46A3BAABA9A9F996C6ACE1"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/precision_irrigation.png",
-        "size_bytes": 38018,
-        "sha256": "107CA8088A037BD0FFCD6A288EE4D7A0071EE783283C7A786E4AFF726E4D389E"
+        "size_bytes": 56852,
+        "sha256": "C164487C99BC8AE6C492ADF6BA46A7C578C4A751667CFB91E145EB75BA15E566"
       }
     },
     {
@@ -240,13 +237,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/sensor_guided_greenhouse.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/sensor_guided_greenhouse-master.png",
-        "size_bytes": 43664,
-        "sha256": "344D7B58AB55EBC5CC20E174C46D46AAB6BAC581941E4FB13ACCFB5BAC73C8D4"
+        "size_bytes": 26288,
+        "sha256": "F346FDE8C47E69B8EDF1AE41C43EA6F78136F59EE2C1ADB216D563397E61BEB7"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/sensor_guided_greenhouse.png",
-        "size_bytes": 29820,
-        "sha256": "EAB4E99EDA21A86A2C3EABC8DA0C85BF8C9A708FB96EFD8AC30EBD1A0F60A7C0"
+        "size_bytes": 29544,
+        "sha256": "9DE356534F0D2CF4F7C647A4DC26D04C5E411224661F7A4EA5BC4C9019F9D0C4"
       }
     },
     {
@@ -255,13 +252,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/monitored_poultry_farm.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/monitored_poultry_farm-master.png",
-        "size_bytes": 42834,
-        "sha256": "F4520153EF3A35E56E16AC3CC3857A01592222267F2EE4265EBBACB2C6675722"
+        "size_bytes": 23071,
+        "sha256": "838933FDF77EC34FCE6B288E4779C98F6D311A5B8E89982FDF565B51EAFC00C6"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/monitored_poultry_farm.png",
-        "size_bytes": 33772,
-        "sha256": "3D1FD34CDB96062BEBFCB623CBC0FB5E40B06A4A0D09F5927900B5D0583B7459"
+        "size_bytes": 40348,
+        "sha256": "70DC40856AAFE2F05735A9A33369D4C3411E2E369EE6316FE2EF9C0690DF8120"
       }
     },
     {
@@ -270,13 +267,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/companion_provisions.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/companion_provisions-master.png",
-        "size_bytes": 38794,
-        "sha256": "B1FF88F662A7228DF04FFDBBF716CFB796E1AD947E440185BBB8A9F245AE3E67"
+        "size_bytes": 33757,
+        "sha256": "50DDFE5122F888273BB0FFF7F2C6685DF05F03BB16F014503B59941AD5C7C233"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/companion_provisions.png",
-        "size_bytes": 21711,
-        "sha256": "E55052E46B6E1B6943888D0523A82D137C5B3DE04B8ECFA2055214C3ABB4391C"
+        "size_bytes": 48524,
+        "sha256": "DD405AE49E30AC93DD3B2D22A3AA19B5BE6D944BEAB81C03BB1799730BEC4B8B"
       }
     },
     {
@@ -285,13 +282,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/companion_animal_center.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/companion_animal_center-master.png",
-        "size_bytes": 43271,
-        "sha256": "DD5B243276FB4E05C4649969E3AA6282FBBCDF7708506710911C996D8E207A81"
+        "size_bytes": 36189,
+        "sha256": "933DEB2274CED85FE2156C4CB3B14D43D669AF832920464D52CB1D740CF8FDB7"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/companion_animal_center.png",
-        "size_bytes": 34177,
-        "sha256": "B139B998BE3528C19B30FF33371F3C49DBF794E31CB980A4890B43E6293CC502"
+        "size_bytes": 39935,
+        "sha256": "E41F5A2DCE846D4936D2BFA63A93C4E2711A75A65EAB73042C20EBF611FA75E3"
       }
     },
     {
@@ -300,13 +297,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/accelerator_works.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/accelerator_works-master.png",
-        "size_bytes": 26394,
-        "sha256": "22D29D49A7BB40C368424140E3923852EBE0C7231764D8879A21169A81BD7595"
+        "size_bytes": 18698,
+        "sha256": "18AC74D729513D533F46B58928979A510BABA4B86146FFC8A7D4A1B2FF2A5D3F"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/accelerator_works.png",
-        "size_bytes": 14749,
-        "sha256": "C71FAD5C18F521BFDE57CFC3CCA4E6B6CA3FDDDBE5BB83956F4C036AF1285D88"
+        "size_bytes": 23171,
+        "sha256": "EAD5AB77F7B7845B2B05E0098E09D5CABEE7D2CDAC87D2E0421E3ECCB8130AC2"
       }
     },
     {
@@ -315,13 +312,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/curation_office.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/curation_office-master.png",
-        "size_bytes": 27729,
-        "sha256": "99180D4D6E5AEADE1845F6B286DB0E4B207F25011B1D8EE070626AE347351A9C"
+        "size_bytes": 14010,
+        "sha256": "B5E01425504523F85DF9068241162A380906AC91352FD3B1BDE3388CB4D4C6D9"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/curation_office.png",
-        "size_bytes": 14842,
-        "sha256": "E568FCFD7680489DA0B03F28560C6CD6F06CA23DCA23A105C0E11B33AAAD73F2"
+        "size_bytes": 18689,
+        "sha256": "A15E87EBCA2C164BDAA6ED6115F99AE29057A99938F8C1A440246B48EEB14A91"
       }
     },
     {
@@ -330,13 +327,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/model_development_center.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/model_development_center-master.png",
-        "size_bytes": 33519,
-        "sha256": "DF25B86688B8DD49E9646FA3A6D236CD9CFB6631D71FCF2A4FEE24271839128B"
+        "size_bytes": 29966,
+        "sha256": "4090CE718DB644B421E96575C9EE21D3ADB2521D195F8030583162BB1C2D760A"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/model_development_center.png",
-        "size_bytes": 22668,
-        "sha256": "5FCDBC98487D505E5C1D460EA676D41F9A4A335204C193C7E5D171B1F1D96671"
+        "size_bytes": 47355,
+        "sha256": "7040267276D137B6FCCB22E039E140CD135BAF2D753EE6E0AAB7D7A32B2A7A02"
       }
     },
     {
@@ -345,13 +342,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/ai_electronics_cell.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/ai_electronics_cell-master.png",
-        "size_bytes": 30986,
-        "sha256": "63DE5E05D7385779B1292EFAB747434759F87C28D39E434D02811A7F667E932F"
+        "size_bytes": 39450,
+        "sha256": "14D1B8AE737BF226AC61BAFAEDF8178E3A731E8A9C27043E975C92F97117DA39"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/ai_electronics_cell.png",
-        "size_bytes": 20756,
-        "sha256": "B8043ECF4B1D238DB057469E31747239708F8214E8D41005B491FA9035BC99BD"
+        "size_bytes": 49244,
+        "sha256": "86E1E641E65B953E944AF2785155070B91388B975C485E1F39E39584EC999558"
       }
     },
     {
@@ -360,13 +357,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/electronics_reclaimer.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/electronics_reclaimer-master.png",
-        "size_bytes": 37865,
-        "sha256": "EE554F130ED9794EFDF300E0EECD288E9353A733C175E21DFF3E01458CEFA760"
+        "size_bytes": 41555,
+        "sha256": "6233A16499C7C0EF38218AA0C506B15CB9F46F691289249AA85F108976AFFCDB"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/electronics_reclaimer.png",
-        "size_bytes": 24718,
-        "sha256": "D2520CBD55E59E446842593E53B27350C83ADCE2866B8AA2136698E155240F24"
+        "size_bytes": 59153,
+        "sha256": "E5DE95D494843DD75FE987932AB1BEBED8759E271FB7BA0BDA219F03B7118755"
       }
     },
     {
@@ -375,13 +372,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/ai_science_institute.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/ai_science_institute-master.png",
-        "size_bytes": 38547,
-        "sha256": "C92427DEAC4BA44EB8C4BEAB4AA9D5A1B2F958940CBC0A6F85F9FC3674266F34"
+        "size_bytes": 32798,
+        "sha256": "29FE1C84A257B9344EFCDFA292E65395EC252B8BEAA50E13E55D2F5129A4FB1E"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/ai_science_institute.png",
-        "size_bytes": 26907,
-        "sha256": "98657ED9776305BB4BCAA3EAD58F05AFF9B6F1630569A35F15DC5196D142F4A0"
+        "size_bytes": 49423,
+        "sha256": "A33B6F1A554C366DE5A2306A27DE2F47072F44285A449762C0CFE2C4ADD347B6"
       }
     },
     {
@@ -390,13 +387,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/pilot_science_complex.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/pilot_science_complex-master.png",
-        "size_bytes": 30488,
-        "sha256": "87EEE224D91FC477B39446BDDCE4C8116D549884FCDF91CE629125F739115937"
+        "size_bytes": 25941,
+        "sha256": "C203A91F9394A04F45515F4F46E8DED2867964677A3C14E2D3B1E8CCFE93293E"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/pilot_science_complex.png",
-        "size_bytes": 19504,
-        "sha256": "6FC35191F08F6A8A24751098A98CFEDCCDF57A89760C5CB5C5C81AAFEF0D687B"
+        "size_bytes": 32011,
+        "sha256": "78A56B7823D15EF0ADE64D24DD6D8278C9CE4937BF0417BA5D82D996AAB52DAC"
       }
     },
     {
@@ -405,13 +402,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/systems_integration_complex.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/systems_integration_complex-master.png",
-        "size_bytes": 38788,
-        "sha256": "B6CE36ACCBD8BF9882D3911488AE0B40E9D5AE80075B2E8C433E66981B9DB24F"
+        "size_bytes": 18769,
+        "sha256": "5B72FF2CFB0093457473596F4E352719D0BC459CA82932A65093022A0DCFC475"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/systems_integration_complex.png",
-        "size_bytes": 28924,
-        "sha256": "AFE8E87082B28A296F54C6C14E9AB4680556486F94AA6E767E8A5DF0F205C21C"
+        "size_bytes": 30038,
+        "sha256": "14579DFF77E0B5939F275C19AC6E59875F4653F3AE38B5BF97F0904C8F0E3301"
       }
     },
     {
@@ -420,13 +417,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_microchip_complex.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_microchip_complex-master.png",
-        "size_bytes": 35138,
-        "sha256": "C8C837733935AF7B9C3935038A97FD872D78E0522E92FDAB9043E5E8E70995BA"
+        "size_bytes": 27790,
+        "sha256": "9CBA3BE193F4CCAD88A527D53A9C58A7C36BC7C881CE8935EEAD6B00393F9ACF"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_microchip_complex.png",
-        "size_bytes": 19459,
-        "sha256": "2B2E4D73FCD0D6C2E17F3506FAA3ED74A16078490B836972326894F959DF7715"
+        "size_bytes": 56093,
+        "sha256": "ADDE2E54EA182A0225179DA8E7E200AFE44B59EAF783735562C7914E984C74C5"
       }
     },
     {
@@ -435,13 +432,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_electronics_integration_complex.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_electronics_integration_complex-master.png",
-        "size_bytes": 38084,
-        "sha256": "5BBC55F55387963E1B2BDD26D233358A982327EA5D0F4C87C94425D3EA5876D8"
+        "size_bytes": 13083,
+        "sha256": "A4FF5D58B4FE6C81DE26F24F9E7D4427964EBE52C397C16C67341E65E934A5CD"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_electronics_integration_complex.png",
-        "size_bytes": 23472,
-        "sha256": "C788DF7850BE9B3C23AD5E82CACF3F1D0A78283DC99534810D00ECAD7AB05BBC"
+        "size_bytes": 15919,
+        "sha256": "DF5534866FC20BAFAF201C127D9DB0466B56134C89EB055A4FDB14AFDB75A14B"
       }
     },
     {
@@ -450,13 +447,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_capital_fabrication_matrix.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_capital_fabrication_matrix-master.png",
-        "size_bytes": 33585,
-        "sha256": "F837105B97935085E5832F9CEC8EE4284D5E68FDD05102E3908942D92C751F2E"
+        "size_bytes": 20124,
+        "sha256": "8F2BF1700CD5E1BCCE4273F14EBA5F3968DF0521C1C2C4821993F95C57B26A00"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_capital_fabrication_matrix.png",
-        "size_bytes": 19625,
-        "sha256": "328F2F9EB4E12E0DAFEE8B8B69013F7FC6D4F7659DE48E33D7690B653CE70D8F"
+        "size_bytes": 23099,
+        "sha256": "6A9EAC7326124F5293BB7A96572D44A28DB38537F9D5FC9BE91C2DBF647A4B61"
       }
     },
     {
@@ -465,13 +462,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/orbital_mission_complex.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/orbital_mission_complex-master.png",
-        "size_bytes": 38762,
-        "sha256": "3B9444BE19BD1CFCDC459B8C57A0AC7E7543AB4319E026AF6A8E5A6769030076"
+        "size_bytes": 44223,
+        "sha256": "07B04F65A024CFA9EA000ED0FB6900C441F94F7816B466F7CEC6B2F48118EC9F"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/orbital_mission_complex.png",
-        "size_bytes": 29354,
-        "sha256": "3DF57136356D417D90F086D68E8DD15336036FBC7C7CC6F348CDAE9D34731A11"
+        "size_bytes": 52170,
+        "sha256": "9DA7C7AAC504BB636B69CD2DB665F02658D80EB7DAD44737A4A88F014FBFF33D"
       }
     },
     {
@@ -480,13 +477,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/frontier_project_complex.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/frontier_project_complex-master.png",
-        "size_bytes": 33390,
-        "sha256": "A7500904292B09D2CE2320DC6737853133CDADD46C13F3B2116ECA4870A41492"
+        "size_bytes": 22359,
+        "sha256": "7850AC29BCDEC228754A54A1D1C6F956AC9868E73BA80D189255910D82F55BC4"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/frontier_project_complex.png",
-        "size_bytes": 18704,
-        "sha256": "335FE74F326689D5AA143BF15E7A3EF30943EE690F79775B9F4B2257867EF441"
+        "size_bytes": 23534,
+        "sha256": "A472D4D81DFB6309816E703F31EB951FAD379748FDF37DD3A272782B2B63A540"
       }
     },
     {
@@ -495,13 +492,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/recursive_integration_array.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/recursive_integration_array-master.png",
-        "size_bytes": 40028,
-        "sha256": "26CA8EAB7B06C4CB83D79E706852CC5D8DFD921797AF95601AD98902F8EA9433"
+        "size_bytes": 43590,
+        "sha256": "348812E65D196E759795854E4E0460B01FDD6A01F173442B91A4CBF736BB7F95"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/recursive_integration_array.png",
-        "size_bytes": 29083,
-        "sha256": "70B509A8C17BB021C93C951D458BB3C02176D069648405432149EF601FB0E9A9"
+        "size_bytes": 70488,
+        "sha256": "5283034F0E0533F6C9D6AFA34C7CB5DB615D64A92973FE54247BDBFF1FB0AFB2"
       }
     },
     {
@@ -510,13 +507,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_construction_nexus.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_construction_nexus-master.png",
-        "size_bytes": 28499,
-        "sha256": "76C9546CC21E716395F7BEBF4F9FE785987CB8ADB882E0B65CA7C139999DD84B"
+        "size_bytes": 46556,
+        "sha256": "9C855771652B39891F4C7F8F36C9A2C984F656343B4998A68B137990775784F9"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_construction_nexus.png",
-        "size_bytes": 15596,
-        "sha256": "41C490B78E99B6647D9C2D10EAE806AE6991DE8178755BEB651566EEEE446BE3"
+        "size_bytes": 52648,
+        "sha256": "23B2C40CC5BAC031481055D478157339F84C50FF0D0E821DEE7A1DA6501CAFA6"
       }
     },
     {
@@ -525,13 +522,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/ai_operations_i.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/ai_operations_i-master.png",
-        "size_bytes": 23993,
-        "sha256": "AC3BA54236C39CD0FD54F3E52F14D87340333CC280824F5C29874A65E52126BD"
+        "size_bytes": 13135,
+        "sha256": "08E905A24160D263C0B585934AF033810CA79CCEB4B649EBA661657FD9253964"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/ai_operations_i.png",
-        "size_bytes": 13221,
-        "sha256": "80002CD5C9B00762E832E424D320B538AAF90842B9C38559CAE6A109FE4820CB"
+        "size_bytes": 15094,
+        "sha256": "CDC9E96559344DB471EF89B2350C501C743C999281CA15912674C1729C074830"
       }
     },
     {
@@ -540,13 +537,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/ai_operations_ii.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/ai_operations_ii-master.png",
-        "size_bytes": 25829,
-        "sha256": "A17E1C5349CA65371F6909679DAD020613E4E3B5D20D2CAD2D2EDFD79594269E"
+        "size_bytes": 13607,
+        "sha256": "054DF74CFDE099DC09D7C96061BE127B00FAC3DB8559EAB92961C75FCC073429"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/ai_operations_ii.png",
-        "size_bytes": 15350,
-        "sha256": "74538E4C32808BE4C2C97B9159763C98209E312A64C807C1A7E645E66C882B3E"
+        "size_bytes": 18070,
+        "sha256": "A983F1A7CE62AFF3CD1749B81B50154DB59BA6DEE62FD42E96554176B1047AAD"
       }
     },
     {
@@ -555,13 +552,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/ai_operations_iii.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/ai_operations_iii-master.png",
-        "size_bytes": 30636,
-        "sha256": "A64E05A10C581201A9D85E274CE3BBE1C3E6ADE8CC1FD4ED18A8844D8284543B"
+        "size_bytes": 15072,
+        "sha256": "33681F54C5DB4264DC0EC0257FAE84349CF874A4668FFA1F4BBB36241E641C71"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/ai_operations_iii.png",
-        "size_bytes": 18729,
-        "sha256": "9B3F6C9CEACF8008FF99E46D9AB6E8AAFDB0E1FD3CD896F9B41A892F32150BD5"
+        "size_bytes": 21581,
+        "sha256": "C2DEF194F01C782776BFB70F4E51509427B21B976301F80D918A493942A9A36B"
       }
     },
     {
@@ -570,13 +567,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/planetary_coordination_center.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/planetary_coordination_center-master.png",
-        "size_bytes": 43491,
-        "sha256": "58ADDDEFDCEEDAB607CA4E4DF26D30142B9E3C2010CA72406152873571234751"
+        "size_bytes": 40681,
+        "sha256": "F5F929EAB55E51E982F174D5887039DE9C247636249B1AB17C1583619F3713EC"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/planetary_coordination_center.png",
-        "size_bytes": 38132,
-        "sha256": "80F154416A3BB2673D6A6E17BF557B6702050818BC89C41F5D2098AF1BE24C64"
+        "size_bytes": 60722,
+        "sha256": "8966C238D48334F8D34B56C5677CE39B3BF3D03EB80531D8AD306063F915616A"
       }
     },
     {
@@ -585,13 +582,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/orbital_power_relay.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/orbital_power_relay-master.png",
-        "size_bytes": 27254,
-        "sha256": "E600B8A3E3E61014720BE156146838FE67146EDAF9413ED8016618E5F4686A46"
+        "size_bytes": 58050,
+        "sha256": "D513E3FCDA845687604E4692EE13027C61AD6C0FB1C5B44AE9879F6F7948FAD7"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/orbital_power_relay.png",
-        "size_bytes": 22253,
-        "sha256": "6C59090220F150611AD733EC091A906875028142F5DB06AA8887373CBAAE9C34"
+        "size_bytes": 74752,
+        "sha256": "58D0677F8F824976B4DD5BD9E661E5A6A33101DFC4AE266E5A5BD7EE4264AFBE"
       }
     },
     {
@@ -600,13 +597,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_hauler.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_hauler-master.png",
-        "size_bytes": 23209,
-        "sha256": "508AC93B674FB9370620EAEEF67983370D79DAC487088746A63EDBAD2F22F067"
+        "size_bytes": 26499,
+        "sha256": "28DBA960D9ECBE824A0F5E7138BB21B52D0FCB47A9C13F8FBBF20CFCB8ECA08C"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_hauler.png",
-        "size_bytes": 14996,
-        "sha256": "5EB124307EA703BB43A658AA26116592793783ACFC83C6CCC976076ED0439B66"
+        "size_bytes": 38947,
+        "sha256": "573BDB42F68E29047E02672D8B0FF2731C6C2884D542A8806F4479DE069E36F6"
       }
     },
     {
@@ -615,13 +612,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_dump_hauler.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_dump_hauler-master.png",
-        "size_bytes": 24274,
-        "sha256": "3358F6DF5056458CB2144D7D318E52AE1819611378DC118E981ACD6AA1F7D4C8"
+        "size_bytes": 34070,
+        "sha256": "22FDD30F4490232325FBED8766F171F86BBC95EF109F084D8F4492CD8B60F087"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_dump_hauler.png",
-        "size_bytes": 16961,
-        "sha256": "535B1275F3DCAE53847ABD3043E73A0C26FB50F63B10C9364B7690580A337B00"
+        "size_bytes": 44608,
+        "sha256": "2645C01B9B85CB7E73C55A6526665492DF36A26AB5A420DA0B743849FEFF4DBB"
       }
     },
     {
@@ -630,13 +627,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_tank_hauler.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_tank_hauler-master.png",
-        "size_bytes": 27424,
-        "sha256": "2D6BB56C8B07C98FB1B2178335A7605AAFC9378A2A9F95539F39921C8F7ADB78"
+        "size_bytes": 30430,
+        "sha256": "1F75294B3DD40FC7CCCE04D12A01FE5F7EDBF502B37ED9411EF87442C5C1022A"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_tank_hauler.png",
-        "size_bytes": 21162,
-        "sha256": "07810E158CE4EB8CB7FF2F8C4A6B2147608128F9866C526E628467227097E350"
+        "size_bytes": 48861,
+        "sha256": "CCA32BD10F30A53A28364C7984F508CCE99F473FACFB07D45E23C465535F8FB5"
       }
     },
     {
@@ -645,13 +642,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_amphibious_hauler.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_amphibious_hauler-master.png",
-        "size_bytes": 22864,
-        "sha256": "E1D10DDC82B6CD4A365B1196778639457F93C0E47E779D67CFA97010AC4D5B5D"
+        "size_bytes": 33823,
+        "sha256": "1077D326709243DBF247E31CA86F13BC7F932C610E796023005A7BCF57541B5D"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_amphibious_hauler.png",
-        "size_bytes": 16092,
-        "sha256": "66F2FC5006279EC300C819996E4858427A0D25F4A2DFB8E87D8AA0AA8050D426"
+        "size_bytes": 47433,
+        "sha256": "58C60427A7FE825B795CB8E4BF75A30B21165FF2CFE9E1A9892B8F5719B593E1"
       }
     },
     {
@@ -660,13 +657,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_amphibious_excavator.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_amphibious_excavator-master.png",
-        "size_bytes": 35795,
-        "sha256": "F99C53267EB26C9E3444804CB1C5B32FE873D98CEE715A4CB9C1417C298ACFA8"
+        "size_bytes": 51614,
+        "sha256": "68724836BBFAF6BA128B6072FB560BD83794ABB465C4DE01F884AB6CA613324E"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_amphibious_excavator.png",
-        "size_bytes": 30504,
-        "sha256": "D0E16AAB8DE9F2A9D2B950DD3D63736552208DD286D7563090DA2B9C76B53900"
+        "size_bytes": 65977,
+        "sha256": "DFFE17D171BF11E18E61914F3E9C4F153C535F861AA2B2DC32FC9BF07AF2AA75"
       }
     },
     {
@@ -675,13 +672,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_mega_excavator.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_mega_excavator-master.png",
-        "size_bytes": 33080,
-        "sha256": "637EBD3229CBA00092E507D9CE1EC35FF255F7ECB314E3394C3317C8FC96CE48"
+        "size_bytes": 44100,
+        "sha256": "ADB1EE2A5932A91DD724E4CB57836FB27DDCCAEB5BF3B6E043576346958C5398"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_mega_excavator.png",
-        "size_bytes": 26613,
-        "sha256": "7AF0FE1C3ED9A8CDD5418B9C395069C7F35AFA47E86B3E160DF2E99000F0861B"
+        "size_bytes": 60985,
+        "sha256": "CD4F73946D857AD5AC5D0EB1A06301ABEB881FED16032B8849C7DA0C1C96316A"
       }
     },
     {
@@ -690,13 +687,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_large_tree_harvester.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_large_tree_harvester-master.png",
-        "size_bytes": 34412,
-        "sha256": "8908D2CDEE1B6B07F35B41244FA991291AF083E0F38503207DB9F688DDC4FA45"
+        "size_bytes": 38922,
+        "sha256": "37E9ECFBC21B7ADA530ADE711F3D6A36B2DCA252899DF1DCFEF12D10E0932952"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_large_tree_harvester.png",
-        "size_bytes": 27565,
-        "sha256": "A0117DC20880B0E893D8465936C8B88775DE451BF9DDAE282C04191FE90A1226"
+        "size_bytes": 58488,
+        "sha256": "0709DC6790A4724797F938FF43C97D8288DD69E8685241C8E440F3BB4DC0CBE6"
       }
     },
     {
@@ -705,13 +702,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_tree_planter.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_tree_planter-master.png",
-        "size_bytes": 31075,
-        "sha256": "95C48AE55EE1179246C186B37EA317C4FDDFA84E83ABCF8A4D612358C051E698"
+        "size_bytes": 34240,
+        "sha256": "73E1B16C7DD3ED914E0614072A58FF1A8FFB921C36B06911F5AEDE2848FEEEFB"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_tree_planter.png",
-        "size_bytes": 20130,
-        "sha256": "D9B21359B2AA929EF843AB6EF714AF286A8F459EB7BADA824C8C21FC6A9C51C7"
+        "size_bytes": 48737,
+        "sha256": "422317482D32E30869EF2D6910038495F309D6F9B2CA169D6E3DE694469A02D8"
       }
     },
     {
@@ -720,13 +717,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_steam_locomotive_i.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_steam_locomotive_i-master.png",
-        "size_bytes": 31341,
-        "sha256": "DD8FD905061FEDF7B0B8F6A150C6365C2FD1ABEDF2806DF33F6628FD74B67966"
+        "size_bytes": 30054,
+        "sha256": "3F444922EC4E87BAEFB3C2F6C82ACCF795A956BE5DD18E8166699965B3182E60"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_steam_locomotive_i.png",
-        "size_bytes": 23550,
-        "sha256": "604D2D4394EE5DCD3BB25DE560D0DC756D0D3CA76EE43A4E739CB34018F6A4C3"
+        "size_bytes": 48952,
+        "sha256": "22DCB4679992A0AE7E80D004B3DE836FFAC7F8703D342F13DE6A679B57E2531F"
       }
     },
     {
@@ -735,13 +732,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_steam_locomotive_ii.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_steam_locomotive_ii-master.png",
-        "size_bytes": 32344,
-        "sha256": "4D12BED033ABC2FD92DD1BFBF709FC3AA91D6F9A118160664A5A809FD12C8575"
+        "size_bytes": 31529,
+        "sha256": "25C41A75998438D35DC29126D585A3FAE8463B3328443BD44ED02C16795655CA"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_steam_locomotive_ii.png",
-        "size_bytes": 24981,
-        "sha256": "10AD52E5231D2FD44F70849153FD92C2FBA917510C800CCD9E0B324C13EE15FB"
+        "size_bytes": 55638,
+        "sha256": "9D7E89385FE3B2B6A2B2D5BE416741CCE24170C7B182C9D3FE854213A7008F00"
       }
     },
     {
@@ -750,13 +747,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_diesel_locomotive_i.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_diesel_locomotive_i-master.png",
-        "size_bytes": 29204,
-        "sha256": "5EED3B20096D70ECF78BB50AF4C392EF07A1826A7AAE4F63014C68DBE66C03F7"
+        "size_bytes": 26303,
+        "sha256": "6022F097FB51A886FF6E84FC95971955DB872F2006F63C10D03F0247EBC4052F"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_diesel_locomotive_i.png",
-        "size_bytes": 21152,
-        "sha256": "1703EC76FDA26966F2732DC01ACBCE99D6EAC152398E191DFB28FD6C595E039E"
+        "size_bytes": 34706,
+        "sha256": "20AAA30096CB524D3F69D3E833DE0C317D8CB2926426C70E15F6DA57F0C6DADA"
       }
     },
     {
@@ -765,13 +762,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_diesel_locomotive_ii.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_diesel_locomotive_ii-master.png",
-        "size_bytes": 30216,
-        "sha256": "39C88A106852A08ED4531C85405766A9854A257B49C212FB702EF6956330F681"
+        "size_bytes": 31481,
+        "sha256": "C6CBCBF67A5A72CF6FBB2F452DCA299B96E6922463C65A587D512A1C847E0357"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_diesel_locomotive_ii.png",
-        "size_bytes": 22606,
-        "sha256": "645F7726623FDA0D85FD29CE358E48BA19C50DF29E4A848F5928B0E1BB5796C4"
+        "size_bytes": 43350,
+        "sha256": "2016B6AD4D25DBE16349CE6E48007EEA2382535C67F989358A3CA18B7041D206"
       }
     },
     {
@@ -780,13 +777,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_hydrogen_locomotive_i.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_hydrogen_locomotive_i-master.png",
-        "size_bytes": 31391,
-        "sha256": "BCDE16327EDA3F9D4AF06233CB1D4FAF164A0E8B60557F23AB2B0144D243D06D"
+        "size_bytes": 28268,
+        "sha256": "B36BE791EB0ACAA21AECE589C414E66DB681C59323AB9BA7FC180A8106A886F7"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_hydrogen_locomotive_i.png",
-        "size_bytes": 24340,
-        "sha256": "726A2986B431B98C6ACD4FB719D963F10B7A7B2D87FCF4DFBFE03E4AFEE6C191"
+        "size_bytes": 44532,
+        "sha256": "E6FB979241464E1C1D731CB9F2873C355AF44AE7CA11F9E3F3F02C74432EC2A9"
       }
     },
     {
@@ -795,13 +792,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_hydrogen_locomotive_ii.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_hydrogen_locomotive_ii-master.png",
-        "size_bytes": 32391,
-        "sha256": "2C711A271F053440BEC7B35DF9F718CB1F35B51513105FD72EC7165F88E44157"
+        "size_bytes": 32896,
+        "sha256": "8CE194DB9147C1E1C8B6E6353BFC4CE5B488936F3D8F7DC3B54F4D78CD5007E4"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_hydrogen_locomotive_ii.png",
-        "size_bytes": 25757,
-        "sha256": "599402F593D36DE797A554632F27C514DD0C687B65CA66FF7FC5E2542AC058EF"
+        "size_bytes": 52288,
+        "sha256": "52A0DFE69D918FB37389DD2E79F96E49B027677E4C375381983C86628C1AB0ED"
       }
     },
     {
@@ -810,13 +807,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_steam_tender_i.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_steam_tender_i-master.png",
-        "size_bytes": 24931,
-        "sha256": "810BF7AAD132D623E1888E887646579E1AC3B0BD22533750960BC8E6864ABBD9"
+        "size_bytes": 32140,
+        "sha256": "E4DA199E0A2FE2405D137D6280EF1FF94A715BFADC7139A079897403B5E1C66B"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_steam_tender_i.png",
-        "size_bytes": 20594,
-        "sha256": "EC725CF5D5495A4EAF7240AD87ED20AED4FA32F1C6C21F8ECC53DFA3C742286D"
+        "size_bytes": 35700,
+        "sha256": "2FD14F1B9C7F00B1CCEA44CDC789BA8283CABE310752C1153C1B8E74467BC5FF"
       }
     },
     {
@@ -825,13 +822,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_steam_tender_ii.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_steam_tender_ii-master.png",
-        "size_bytes": 25778,
-        "sha256": "38BFF1E7232E9B33908EF04AB7070CC618989437EF1A507191DC33638516E622"
+        "size_bytes": 26821,
+        "sha256": "DD586E8A232BE91E3AEDA3AF5481A46F1F7F8F3D5CCD525E23788F83561CE59A"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_steam_tender_ii.png",
-        "size_bytes": 22079,
-        "sha256": "B9DE4524AFD26691633AC8B80CEC1C0656C2B0CC8DE72B7ED21A2E25F664C2C5"
+        "size_bytes": 37090,
+        "sha256": "12CFCEC2340030D8C8679226D8DED1AE4E834947ECCA8AE9DEC038FE3C7043FB"
       }
     },
     {
@@ -840,13 +837,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_electric_locomotive_i.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_electric_locomotive_i-master.png",
-        "size_bytes": 31319,
-        "sha256": "7A1EC52716DB5BDDB24F6160285EAEE971FBE492B4C1F61526058CD7DF066797"
+        "size_bytes": 35333,
+        "sha256": "761A8FC4F6869DE4EBD1C5C5FA083F2E013AC9697F4FFF59117510FB662A7A92"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_electric_locomotive_i.png",
-        "size_bytes": 23112,
-        "sha256": "E95CC804E3D20BC1156F68C344E4E63A9A507754F22FB57B8DE90D9833D4D9B4"
+        "size_bytes": 50065,
+        "sha256": "D711B1BA9D3E3350F33D6F0937BB78F2FAE364BEB540F500DCA94C90EB38D5E0"
       }
     },
     {
@@ -855,13 +852,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_electric_locomotive_ii.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_electric_locomotive_ii-master.png",
-        "size_bytes": 32321,
-        "sha256": "6433ADFD069679538B0A4CE8182515A6A54F994AAEDCBA8F3585ABFF061EBFAD"
+        "size_bytes": 36387,
+        "sha256": "B474E76253707A1867A16B1C449AC59A8DC934EB215C787C94A2A2CA98E503AF"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_electric_locomotive_ii.png",
-        "size_bytes": 24551,
-        "sha256": "34A85BD97E8B51DCF1C55F660024599DE7041775CE74AF9F14958268E7AB08EB"
+        "size_bytes": 55476,
+        "sha256": "EB3931662D3735CE391CC270A068AA9C3553EE4A0E8537F48309E015AEA91FDB"
       }
     },
     {
@@ -870,13 +867,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_fireless_steam_locomotive.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_fireless_steam_locomotive-master.png",
-        "size_bytes": 33362,
-        "sha256": "4052B2A47E8F7BE8415DA81042DC8E981C12A6F1BAAE108AA37DE5B36116D965"
+        "size_bytes": 28347,
+        "sha256": "3A5FE4304DAB14098654C9DAF523BF20ABC27E6F78FD9BA1A83BBB4FFBEFC875"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_fireless_steam_locomotive.png",
-        "size_bytes": 26641,
-        "sha256": "BBC9DA5B40DAA7739302DF73A5831CA2EEB48EBC0F74F6533DE891D4E73ED2CB"
+        "size_bytes": 43348,
+        "sha256": "B7F5D3B85DB569C2FB47666F68DACDEAFF59C62B961B73E515222DF0B1611845"
       }
     },
     {
@@ -885,13 +882,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_turbine_locomotive.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_turbine_locomotive-master.png",
-        "size_bytes": 35360,
-        "sha256": "0E73206F886F8D05BACA348A97EEB1EED80E5A95436BA4A537AFCC1DD2EA9747"
+        "size_bytes": 30783,
+        "sha256": "3F0B572C66FCCC2CA3E626DE25B7B3FE02877E972C9B1F93055104663A5BD9DC"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_turbine_locomotive.png",
-        "size_bytes": 28171,
-        "sha256": "DE059BD9D6FE1FE52FC29CC37FC08F8B67A22EE5CA9F45D083D6CF718118931D"
+        "size_bytes": 47930,
+        "sha256": "12D21A635AB336635CA146BDBFC57CCBA452FC24CCFC4A416A379619AD6788B3"
       }
     },
     {
@@ -900,13 +897,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_turbine_tender.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_turbine_tender-master.png",
-        "size_bytes": 25531,
-        "sha256": "20236CFA81C23768A43DDB3B9BC9C2C36B8FADA51B36FCB49CCC132CB9BFE1B1"
+        "size_bytes": 27307,
+        "sha256": "E5AFE5C77DF32B19C8F2117A354434CB6ACFE166736A5A5186C4FBC1F248F484"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_turbine_tender.png",
-        "size_bytes": 21428,
-        "sha256": "D22840B731F9F7DBA965E937F84406199E480C0ABCAEB549A17A55BEBC1B843F"
+        "size_bytes": 44333,
+        "sha256": "FF9DBAC60A643CE9B2FAB62E869E783F46E125027E08FBBEB7770EDCDFCC9B66"
       }
     },
     {
@@ -915,13 +912,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_nuclear_locomotive_cab.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_nuclear_locomotive_cab-master.png",
-        "size_bytes": 25459,
-        "sha256": "D0FBC64329EC083550BC4A9B7AD02C36451B1BFFCDF5B2E0FC66B618DB747391"
+        "size_bytes": 28945,
+        "sha256": "5BF5155E0EF05E096984BC1F2EDF9EC8BEEFAC3580DD2EC22EB52A16B7FD6827"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_nuclear_locomotive_cab.png",
-        "size_bytes": 17514,
-        "sha256": "A1E212B4C734461A12C0893B6708551B8D4CE37C81C7A1A2EB79DF8A2F90A1A3"
+        "size_bytes": 45806,
+        "sha256": "08F23222B377AF22DDDFB82613942101D717A4BF042050FE5B44603D5C323FEF"
       }
     },
     {
@@ -930,13 +927,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_nuclear_locomotive_reactor.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_nuclear_locomotive_reactor-master.png",
-        "size_bytes": 31484,
-        "sha256": "B359AC796C6F57B083B8CB4D35CC6490CC08D57E0B99405B4E898A2096DA6763"
+        "size_bytes": 35666,
+        "sha256": "B5E2B21461743E987F74A0CEDAB89F81E666751BB3F60C1909E1B142EB409ECF"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_nuclear_locomotive_reactor.png",
-        "size_bytes": 25190,
-        "sha256": "AF5E1801B4DAA29CAA35DD02287B4B70210495CA793346685452DD7ED8BE4F38"
+        "size_bytes": 59412,
+        "sha256": "0C0DDC66D71B5A865106BD12A3DD4BDDCCC039FA0E93BD38CA0386191BE4C265"
       }
     },
     {
@@ -945,13 +942,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_nuclear_locomotive_condenser.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_nuclear_locomotive_condenser-master.png",
-        "size_bytes": 25026,
-        "sha256": "755260ECC1D1DA123562A7C0CC582BA44DA37CC6D48DDCA4A4B95C399B3F2BF3"
+        "size_bytes": 23391,
+        "sha256": "B121DCA27F3A0D322E48606355A7245F1AD2ED90E5E3688B39295DF8A559A761"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_nuclear_locomotive_condenser.png",
-        "size_bytes": 13349,
-        "sha256": "D9D01A25506BE333097FD255424C5E4B5A6908B1684055B90CCF05343B2E01C9"
+        "size_bytes": 35719,
+        "sha256": "C1DBF6617630A5293535BD9FDFE4746FA7A7FEC79ECAAB24BAC981DB11DAEC90"
       }
     },
     {
@@ -960,13 +957,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/autonomous_captains_locomotive.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/autonomous_captains_locomotive-master.png",
-        "size_bytes": 30534,
-        "sha256": "C5AD7B05C8ED622F228BFCE0E275550EC3BB6FDA9A1C8A5AC3ED51B273CAA0B6"
+        "size_bytes": 32591,
+        "sha256": "3326D5DF07075D3BA121345E0BABBF0B700E3C8138743F39B5241215AADEC41B"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/autonomous_captains_locomotive.png",
-        "size_bytes": 22482,
-        "sha256": "AD84234AFA6714F8AE1F47556C78849A28EF385D712B377416698752B2E6C82A"
+        "size_bytes": 56678,
+        "sha256": "BB4FBC30532F7E759CB405B0BDF81941483673D2C32FB11B7563F7F28E4207DF"
       }
     },
     {
@@ -975,13 +972,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/fleet_optimization.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/fleet_optimization-master.png",
-        "size_bytes": 25192,
-        "sha256": "F200ADAE021F5D2851DA6187C2D1B76E5CFAF3A6C886E5081DB0F68281659D21"
+        "size_bytes": 30557,
+        "sha256": "C07A1131AC571AD47BA0F2E3C531EC7A93F7DAA5F8D607B624910A189CFDF0E6"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/fleet_optimization.png",
-        "size_bytes": 19307,
-        "sha256": "90DDC3EC5AA09FB505ED235F47E3077179EDAA4A516F8ABC5042244BF90D7EC8"
+        "size_bytes": 33355,
+        "sha256": "1BEFD80C48CE5EB6A68F2CAF06374C968B8E68DB319B872BEC9E8B065DCF5D70"
       }
     },
     {
@@ -990,13 +987,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/predictive_maintenance.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/predictive_maintenance-master.png",
-        "size_bytes": 23318,
-        "sha256": "91B74D2BAF03BD12122CA35B5A41C166EA48925FDD3D1AA0053AB998B0BFF3CC"
+        "size_bytes": 44942,
+        "sha256": "300AFCE55C95ED6DC253D3519EBE5CAD7A5ACB75E18874B9D4B604001EB7BF11"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/predictive_maintenance.png",
-        "size_bytes": 15512,
-        "sha256": "BD40D33F25860D5B5C14C99FB7934263D6C7960E2F829D8063E3B288A88863BE"
+        "size_bytes": 56305,
+        "sha256": "97DF0337A80C23BD1F6221271D44B6BC751E3104B01A5C2E3083B3DAEEDE3C7D"
       }
     },
     {
@@ -1005,13 +1002,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/planetary_extraction.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/planetary_extraction-master.png",
-        "size_bytes": 42006,
-        "sha256": "FD26D92355FBD14BCD5771F76015D4FF0DB961879801A118BCE5B68CC9029338"
+        "size_bytes": 28367,
+        "sha256": "6FDE50D7B5C7BA30FD4FF3FD4D10040C55ECE42D1E966CF2BCF1D5217B7E4070"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/planetary_extraction.png",
-        "size_bytes": 42200,
-        "sha256": "01066F4661173A2B62F90ACAE3A995B3B9CEF24FF267790CADB99E9EA26C9DC3"
+        "size_bytes": 32688,
+        "sha256": "DDB15B684E05C7BDC051CD62ECE104687355EAA61A8D16323FEA710A29259FC8"
       }
     },
     {
@@ -1020,13 +1017,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/contract_coordination.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/contract_coordination-master.png",
-        "size_bytes": 28872,
-        "sha256": "24C53CD0B689402177BF4427BC10970A9F04CBB693A79A7C604A89ACCD89AE7A"
+        "size_bytes": 29678,
+        "sha256": "5C9F586B5FE9DE3F5BD352EC3B29FB9689EF37FF220A74B576B7169D6DD19CC4"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/contract_coordination.png",
-        "size_bytes": 15650,
-        "sha256": "2D2FBD7EA0B365A19D769AF13FAA561CBC6E7CE2FDCC615D19165A2E6D6C7A91"
+        "size_bytes": 40931,
+        "sha256": "29E0689BE306C9E89E19134178CE63C01C64850E7B407A11ABC9173617D4C6E7"
       }
     },
     {
@@ -1035,13 +1032,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/orbital_lift_coordination.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/orbital_lift_coordination-master.png",
-        "size_bytes": 36790,
-        "sha256": "9640CB00B64941ABC3200BCFC19819F7344B2BCE93D76E02DC8D389178859892"
+        "size_bytes": 40027,
+        "sha256": "8146C6135733C6C57FAF5F3243DA09A03395832CE48C14D8E404037E9F8AA553"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/orbital_lift_coordination.png",
-        "size_bytes": 27256,
-        "sha256": "928739AA717F8A7F54A926CD3E3A833308DC3A57867127EE5AE218FAFDA10477"
+        "size_bytes": 51269,
+        "sha256": "41763A18981BCB152EE00FAB72D44A27745D410E9610D1DF1E2DB5EFF88D0B5F"
       }
     },
     {
@@ -1050,13 +1047,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/comminution_hub.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/comminution_hub-master.png",
-        "size_bytes": 26266,
-        "sha256": "18147D4C3A6744788517D60774C4A6524DAAF1D78B1B4CB9F827D9973FC228EA"
+        "size_bytes": 36477,
+        "sha256": "85B822D7561A8DB0E067CC8DEC3E2AEF478F00FE2EBBB21F6C9A9174A3554150"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/comminution_hub.png",
-        "size_bytes": 14986,
-        "sha256": "CCCBE2926ACA331AC66735F5E1529F4E4EF97E286B12A1C8B41BF9FB2FAB3265"
+        "size_bytes": 45062,
+        "sha256": "FBD614913F25E1F0504F60A230511081BA3E90329F2C2CEA4AED6E96569B2A49"
       }
     },
     {
@@ -1065,13 +1062,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/mineral_products_works.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/mineral_products_works-master.png",
-        "size_bytes": 24912,
-        "sha256": "504E80FEF488E8AA70E61F11F9DBCCD7D77FFABA6496D82BE88FB17426A9AF98"
+        "size_bytes": 21864,
+        "sha256": "E9A3030C818E16B5B87662FEBF0354B6F03E6DF433411BADB7637716C079383E"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/mineral_products_works.png",
-        "size_bytes": 20292,
-        "sha256": "DE74EAA11FB0E6EF74A660EA4061B1A7E25662A63C82AFABF0028D3F395566D4"
+        "size_bytes": 33336,
+        "sha256": "FFD403D1347EB50576F242072630606BF68F5E918129ED37DD519CDBA0E58C29"
       }
     },
     {
@@ -1080,13 +1077,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/primary_smelter.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/primary_smelter-master.png",
-        "size_bytes": 26005,
-        "sha256": "C055148BF6E5E027E24D64618934595FE2544603CAB8B2B50F75D1D618CFEF6C"
+        "size_bytes": 30347,
+        "sha256": "D01A0B8977076428418BB791CF1838CA7C61ED05152579CCBA24C2C223B45DA4"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/primary_smelter.png",
-        "size_bytes": 20228,
-        "sha256": "24565AA9AB554A16BA2573FF17B6C6EC8919360B09B25057C1B43081B9A2F29C"
+        "size_bytes": 43766,
+        "sha256": "163762D9C8C52679483DED47C3F4963AF1D7F40648D9D4BE7AB2568DB0DCE571"
       }
     },
     {
@@ -1095,13 +1092,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/fuel_smelter.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/fuel_smelter-master.png",
-        "size_bytes": 27363,
-        "sha256": "11D9EE9B05E12A7C3DE6FAE0D51016AFD83D5664C6B8B294BC54F52AD09AB13B"
+        "size_bytes": 16166,
+        "sha256": "D2B5562AD6FAF585CEE9CAB5838D102B1E42245EE1C27D0E85CFD7B1C3F3388F"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/fuel_smelter.png",
-        "size_bytes": 20346,
-        "sha256": "B4003892455EB6496FF838D0A5D16ADB6D2CBB9FB4DE6494441CFB14C8EBA289"
+        "size_bytes": 18631,
+        "sha256": "FBF084C0FEAFACF6AA0A1B9202CC1ADC2FF53A9A72FDE5E0E364BF0F6F2D21CA"
       }
     },
     {
@@ -1110,13 +1107,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/precision_metals_works.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/precision_metals_works-master.png",
-        "size_bytes": 26961,
-        "sha256": "46DE909F3F4845A66F7D1C0AB93DBF8F157012C9F9D8FBC4ED79AACB60F27DF5"
+        "size_bytes": 19503,
+        "sha256": "E1B3690E2C2973160C23C27A64C77236CFE013D698AF7D02AE46F650A9510658"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/precision_metals_works.png",
-        "size_bytes": 21517,
-        "sha256": "90B54E7DC2FF072499A968BCD4EF843B5106529EC0B7DD53822C98A00AEAB6E6"
+        "size_bytes": 25421,
+        "sha256": "9E9DE333DA55AD435AABFE59E153ADCF1B0ED058EC7B23D6F29E2397E14ACCBC"
       }
     },
     {
@@ -1125,13 +1122,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/alloy_glass_works.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/alloy_glass_works-master.png",
-        "size_bytes": 33435,
-        "sha256": "01D98E471572EA342906FA1817EA7606C9A54A2C25AFF233D5D3BB977A7382BF"
+        "size_bytes": 29404,
+        "sha256": "BC39A53EB4BAD1FB2B8981CEB435F71AA4683A0BD1F7F1FA4FE8A11EB170AAEB"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/alloy_glass_works.png",
-        "size_bytes": 19914,
-        "sha256": "5972D4BA1250CDF20A8B4E56B4506FF9A019D8204F9C9F6092F3AFD91C07393B"
+        "size_bytes": 44501,
+        "sha256": "F4D7BAC1F8A77B25B42D8BC3EAEF402F0981DB9827AAAA93400A271F0AB787C1"
       }
     },
     {
@@ -1140,13 +1137,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/casting_finishing_works.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/casting_finishing_works-master.png",
-        "size_bytes": 21385,
-        "sha256": "4DD68AC2B056DDB6ADA46C2626AB25FE0B6F317139C5BD7DA83E7ADAC527820F"
+        "size_bytes": 19714,
+        "sha256": "86E4A7610D02FB0DBF06065B7AC05D8B7CE222AE17CAC2BBEC87C07E9904A5AA"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/casting_finishing_works.png",
-        "size_bytes": 15627,
-        "sha256": "92E2E4408A20EC268B87E0DBFA316D28B8DA7B923CFAEE95AD4F813F99F23F65"
+        "size_bytes": 23375,
+        "sha256": "EAF06E83122E260F0DE24E428A33731834860B18D9236479A757A799D2253CA4"
       }
     },
     {
@@ -1155,13 +1152,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/refinery_complex.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/refinery_complex-master.png",
-        "size_bytes": 25378,
-        "sha256": "9E8B4C49D414A6254CC07DE3F2349856AE2F2490270D81F00E8EC4DA0B64E903"
+        "size_bytes": 26144,
+        "sha256": "273DAB8EE977E6A4685AF53CF1E581F2BB898EA1EB59A17AD7BE68126DCA1B8F"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/refinery_complex.png",
-        "size_bytes": 15937,
-        "sha256": "E60CFB2E4804F1EB94179DB8D3673519795C8CD50B79D0950F1374B94F6ADE7B"
+        "size_bytes": 43618,
+        "sha256": "FC4A2F385090B9271F4408959CE8AD8650BBB87618F1B6F83C13ED5A1030003B"
       }
     },
     {
@@ -1170,13 +1167,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/gas_fertilizer_complex.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/gas_fertilizer_complex-master.png",
-        "size_bytes": 28282,
-        "sha256": "26B92E18140948EF87203582C617BF54F405D54B66609A6B539500CFDB015127"
+        "size_bytes": 21560,
+        "sha256": "FD6E6A3A68B70E891DC689CEC9A710AADE1412F257DCF55B10BB047E33FEC3B6"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/gas_fertilizer_complex.png",
-        "size_bytes": 23119,
-        "sha256": "2687DA1E8A9BE84BA93ADC0D87EA6A3486AE13DBD7A900352F2EEB19F8F389E6"
+        "size_bytes": 32599,
+        "sha256": "4F0623C8129401A2BAA7E26479C63A06A866E658E581A07521419FD0E1BE3C38"
       }
     },
     {
@@ -1185,13 +1182,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/materials_chemistry_complex.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/materials_chemistry_complex-master.png",
-        "size_bytes": 22928,
-        "sha256": "8CE97288196F211323C00D95BA69998BC17234FDFAC58A7125F1ADAAAF70159C"
+        "size_bytes": 43964,
+        "sha256": "8B665DC07E85AA06BC9BB860AA9F0E84D2B37CCF90EDF63416CE061DA06C26C1"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/materials_chemistry_complex.png",
-        "size_bytes": 16660,
-        "sha256": "7B69621EA5AF22BCA3B70BFC4D5963D70BCA1325FFB4E957F798A971330DCF53"
+        "size_bytes": 60184,
+        "sha256": "6DE2E8DDEA7FF720BAC3635D537E7E6A93897F56DA4DD143479379B9C085D794"
       }
     },
     {
@@ -1200,13 +1197,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/medical_chemistry_complex.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/medical_chemistry_complex-master.png",
-        "size_bytes": 21255,
-        "sha256": "D35E2B0190696D1191845DA6B46789C9C363C16ED754C555F8F1D140B66CA9BF"
+        "size_bytes": 34718,
+        "sha256": "6D9A1B7A0CD6292EA9E49B041337ECB93F80534A5EC93DC523B169BAB608FC9E"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/medical_chemistry_complex.png",
-        "size_bytes": 14521,
-        "sha256": "DCCE8830BA627C67383B309AFEE49D6E0D041AFC7879D3C20DD9E9B7DDB12D0E"
+        "size_bytes": 49569,
+        "sha256": "5EB74B9AA527B98F8156CCC3271CA6787BFC7A01373A8DBC9AE5ABB56093B783"
       }
     },
     {
@@ -1215,13 +1212,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/food_processing_campus.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/food_processing_campus-master.png",
-        "size_bytes": 28279,
-        "sha256": "49684FF37C72F7DF3559C3A77484369A41F3A9D019D73D1A5437572910B6AFD4"
+        "size_bytes": 28406,
+        "sha256": "E19760B885C2503EF2AEE19F32212301EC3422EFFDF2390E622E4C94743FEEE6"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/food_processing_campus.png",
-        "size_bytes": 21667,
-        "sha256": "1E7A7DFAABE10531C33C44CF110AE4E8F421905A1DBA4F258E41F07E49A3310F"
+        "size_bytes": 38497,
+        "sha256": "33BED8B8920DC6E1F59E376FB802CA4A7E234F03ED3F829B25732EFF360A3983"
       }
     },
     {
@@ -1230,13 +1227,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/food_pack_campus.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/food_pack_campus-master.png",
-        "size_bytes": 22974,
-        "sha256": "DA28F93F3A297B6080DF91E88A2B669875F6C46F37F274343C6D04BDD9B103DA"
+        "size_bytes": 18366,
+        "sha256": "A97CB44B4E7DE30184C9CE6152F9AEA509541E16CA33FA7C49E8CCB97F155CCC"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/food_pack_campus.png",
-        "size_bytes": 16755,
-        "sha256": "A36D4E40024F188D557E8B63321B9506C37408520578408E1E94E7F9524240CC"
+        "size_bytes": 18561,
+        "sha256": "A8BBBBEE0B2DE4FC7D58BA2BB8F45D75D68CB938A8247F303D41D5439E5C5FBC"
       }
     },
     {
@@ -1245,13 +1242,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/crop_soil_bioprocessing.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/crop_soil_bioprocessing-master.png",
-        "size_bytes": 26707,
-        "sha256": "1CB685FC7A11624ED98EABF51731BF0D9A569ABB78E704EAD1E57382BDF68E61"
+        "size_bytes": 36155,
+        "sha256": "7BAF7A970E69A6435881194FD5249009E58E2E09D77F72CE0823429CAEB66BE7"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/crop_soil_bioprocessing.png",
-        "size_bytes": 19001,
-        "sha256": "E5517BFBA5A4FD0B4F752F4AD1FC6D702D925E64022BD20C258BA94358A34757"
+        "size_bytes": 46780,
+        "sha256": "47710E744D6CC3C3F43B657025F1349311D6055A5CFE41BD18AD63D1668BEAD0"
       }
     },
     {
@@ -1260,13 +1257,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/bioenergy_center.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/bioenergy_center-master.png",
-        "size_bytes": 25523,
-        "sha256": "12AA9080A9B1EEC2B263018AF7E7293417E0B90D0213F92893901D6C4CDED368"
+        "size_bytes": 30598,
+        "sha256": "349C7A7554B71C63E43FFC80FEB2B55D86BA61DB87C7C22211526D32A2A09B9B"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/bioenergy_center.png",
-        "size_bytes": 19595,
-        "sha256": "5A5EEE87EB07EEE95C14725CBC919A25083CA06E7CC4F81E858CE49964D16856"
+        "size_bytes": 46199,
+        "sha256": "152D4556B89BCEDDE1EF56CCFC20516D18BB7783C57E8FE725294065AD0A9D3E"
       }
     },
     {
@@ -1275,13 +1272,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/water_utility.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/water_utility-master.png",
-        "size_bytes": 23452,
-        "sha256": "23ABD9BF93E807F3DED1B9C642C831A8AC501111F316827C83A4AD7416D0FA1F"
+        "size_bytes": 39959,
+        "sha256": "6633DFBFBE5944952FCA2FDC5897C18F66FA13B7FAEA76FAB1E6909FC23BEF7A"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/water_utility.png",
-        "size_bytes": 16996,
-        "sha256": "4C8DBA112789059BEE25E86ADEDB168EB3E80BBE86A02ED3C45F638ED6CFE7E4"
+        "size_bytes": 51131,
+        "sha256": "99A66EA457AADAD8F0A84C8F87A921F9FDCED61E0E11DB1AF4433A5641CF807A"
       }
     },
     {
@@ -1290,13 +1287,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/process_water_chiller.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/process_water_chiller-master.png",
-        "size_bytes": 37473,
-        "sha256": "83B78C32C06447A354D456CEECE9B6FDA361DBA8E753B011BAD295C5CBFDC8DA"
+        "size_bytes": 27348,
+        "sha256": "1890C3B559337C9DF33C7E7DEB095EA0F9A29403E73592C271C8857D2FF3BD03"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/process_water_chiller.png",
-        "size_bytes": 24743,
-        "sha256": "E4E577F33B6BB0F13962F73B638B84778C3FA8AA6086050E3A26223CC2DDAAF6"
+        "size_bytes": 49433,
+        "sha256": "239B63E2CCCBA9CA1803A9B9452FE0BA69883E4601BD1137C5D1329D28DE942B"
       }
     },
     {
@@ -1305,13 +1302,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/thermal_desalination_works.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/thermal_desalination_works-master.png",
-        "size_bytes": 25998,
-        "sha256": "768FB7D036A5BFC5C5802F379FE5F23C17071A0909F8D8D62A26CEF262463122"
+        "size_bytes": 24068,
+        "sha256": "FE4D3DCDD0AC45887AAAF5BCA746637B119937A6D4580B0E4A7DB54A0E98DFDA"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/thermal_desalination_works.png",
-        "size_bytes": 20220,
-        "sha256": "9D9F758A831CE788EF29FFD791A20AF75D9E2A73124ED71CCEAD8F51481173A7"
+        "size_bytes": 34259,
+        "sha256": "F10B6E5BFC81D218BDFC20397B1C1A47B69C268E7DA16C59CF3BB084FAF8BF03"
       }
     },
     {
@@ -1320,13 +1317,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/thermal_emissions_utility.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/thermal_emissions_utility-master.png",
-        "size_bytes": 22669,
-        "sha256": "BE659541940895BBC8EB7434E210C0C9201629AF9EC4D743DF033BC30CDC6DA5"
+        "size_bytes": 19713,
+        "sha256": "93FEC939EE2032BF5339A701A1BF829DC69E37F7D4736F2A80D2F273766C1488"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/thermal_emissions_utility.png",
-        "size_bytes": 14615,
-        "sha256": "F1DBC6318C87505AB2EAA215A88FA9F5D8BDE112CF39A75645ED50E0C6C3FB60"
+        "size_bytes": 24411,
+        "sha256": "6355EFDC1C4DC437E792DB64B32E96B5E3B43D4F9F7ED232D0AC0DDBFFA904C7"
       }
     },
     {
@@ -1335,13 +1332,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/materials_recovery_center.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/materials_recovery_center-master.png",
-        "size_bytes": 26314,
-        "sha256": "5F1C5B9203E2766639E8AA2B7ABA5B511DC5C81891EE9E5119C60D77D02DA241"
+        "size_bytes": 23068,
+        "sha256": "7095849917890C263711987529CBBE374EEB5A095D2040FA0288D506C4F5D9AF"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/materials_recovery_center.png",
-        "size_bytes": 19030,
-        "sha256": "8CB6037A254AE8C38FA7E731234A87E947A10E1420318236A0EEDFB667216300"
+        "size_bytes": 36831,
+        "sha256": "27BCDC4D10D74FB1F472A5584F1C8F394FB2631304004F7EA54A7ADDB4D4C092"
       }
     },
     {
@@ -1350,13 +1347,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/nuclear_fuel_complex.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/nuclear_fuel_complex-master.png",
-        "size_bytes": 28235,
-        "sha256": "262B64ED7976ACCCB22AFE3E177FB0BF4891ED56B79E5793EA5B1C08B308945E"
+        "size_bytes": 44678,
+        "sha256": "35206BE75DA0C283DCAFCB4CF81B09A6F774172551366F5AACD989686799AD21"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/nuclear_fuel_complex.png",
-        "size_bytes": 24223,
-        "sha256": "CEA81221CD3009898A8BF73C3DF5CEB87C6CBDAF4B6D04D88C677F36D65832F2"
+        "size_bytes": 71585,
+        "sha256": "BFE623CE370CDC343CAF2C3C3269AF2F0325BF153E657E7467774DA2EFCEFA81"
       }
     },
     {
@@ -1365,13 +1362,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/nuclear_reprocessing_center.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/nuclear_reprocessing_center-master.png",
-        "size_bytes": 29792,
-        "sha256": "A415388951B00350203427B3F1D897A9197BAFF5487C3740CEBB076DB9C0DBEC"
+        "size_bytes": 20187,
+        "sha256": "EB85AEE91D62C0BF7C642BE98E993E38617B020C81E6EF8C44FFD61C210228E4"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/nuclear_reprocessing_center.png",
-        "size_bytes": 24842,
-        "sha256": "CBA2D3A1539B25B174397F100D25894032D53079FDB7F1BB18B75972B1B78B39"
+        "size_bytes": 25620,
+        "sha256": "6EDD347C29B6243ADA58B3DE93CB0B7A5CB34AAC1B7DE4E3710B53A42A1831E5"
       }
     },
     {
@@ -1380,13 +1377,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/nuclear_fuel_fabrication_cell.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/nuclear_fuel_fabrication_cell-master.png",
-        "size_bytes": 28855,
-        "sha256": "23E1A1A7C2FA667DC0A1393432672563E49A64CF8E77C085197440E34F676753"
+        "size_bytes": 19346,
+        "sha256": "0C43A49DF784D010C84FEA706ACF4C93D59679BD0C6FBD08FE2BFB0CBBC08FF3"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/nuclear_fuel_fabrication_cell.png",
-        "size_bytes": 15629,
-        "sha256": "58F5773276362D0664BA6237FC9A4C3F9A804E636A3B334D0A9BC381CD9043B7"
+        "size_bytes": 20808,
+        "sha256": "2DAD02819457DE8497673F1574B9710F041BEBC3860F2EB6CBE480E74D9E2337"
       }
     },
     {
@@ -1395,13 +1392,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/precision_components_fab.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/precision_components_fab-master.png",
-        "size_bytes": 22255,
-        "sha256": "29779FCCDB84471B78F25FDDB947563986BAFF78D7658B43B9890AFC8858F49D"
+        "size_bytes": 31873,
+        "sha256": "F66E16F1CF7E16BCB66B92D576F82DF3416FC959B92A2DD0AFAEEEB42178773A"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/precision_components_fab.png",
-        "size_bytes": 14366,
-        "sha256": "80A46785F05164E0B48B8507D19FC5C93860B2AA23A4311731EE544DC8DEAE32"
+        "size_bytes": 43606,
+        "sha256": "CBC0D2F9B87F4A0C264C0FEBFDB75A9DC5E120B1DBD7A0AEECF1DBA710D3685A"
       }
     },
     {
@@ -1410,13 +1407,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/robotic_components_fab.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/robotic_components_fab-master.png",
-        "size_bytes": 26466,
-        "sha256": "634FD3B4684D3FC6C314CCBFE354BF3933CC387C9CDA88228965449E6C454547"
+        "size_bytes": 53143,
+        "sha256": "28C4478A01B91990D64E263705FF5745B8434F626A1A0AB3FA0948C4942B49DF"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/robotic_components_fab.png",
-        "size_bytes": 20103,
-        "sha256": "976992605D2DD522763497B70278686D58F8371E8DDDDAC3F7356A4B1D2700AD"
+        "size_bytes": 69668,
+        "sha256": "738D17FA84E049F8B6CC03D285FBBA0BAA984BC9F5465F77AD8DCF84A90DF025"
       }
     },
     {
@@ -1425,13 +1422,13 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/general_manufacturing_fab.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/general_manufacturing_fab-master.png",
-        "size_bytes": 28415,
-        "sha256": "2FD704CF5C082FD289CC294CC8A510AC388F51F78095396AECEC97553CAC2632"
+        "size_bytes": 18791,
+        "sha256": "BA05E4EBDEF1256E5EDDF7932E623C551CE2EC10C7FD021D6F2986B96337F151"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/general_manufacturing_fab.png",
-        "size_bytes": 23359,
-        "sha256": "F7CAD67B0F247AD6BAC40D63BEE68A3FECC6F77A66B2ABDD5915F8F6EE7D9FDC"
+        "size_bytes": 15794,
+        "sha256": "3159690235BFA18F5D1BD728B787FD8AE180333562BF768533BD929FF3AF7638"
       }
     },
     {
@@ -1440,14 +1437,20 @@
       "unity_path": "Assets/RecursiveIndustry/UiIcons/orbital_fabrication_fab.png",
       "master": {
         "path": "art/RecursiveIndustry/UiIcons/masters/orbital_fabrication_fab-master.png",
-        "size_bytes": 26498,
-        "sha256": "B6246FA99F64979AD8CDB11D1D8A5090AF83E7B40C10F7FA491CF6B38C574FDF"
+        "size_bytes": 25079,
+        "sha256": "6697EF9969B23DACF50FE4CAC5258385D15347C46DDA2D157EFA76BCDC662CCF"
       },
       "export": {
         "path": "art/RecursiveIndustry/UiIcons/exports/orbital_fabrication_fab.png",
-        "size_bytes": 19057,
-        "sha256": "3D9D77A4BAA79995AE86200F507F5A4C0B3877C339B2B27E8CA919C547F30780"
+        "size_bytes": 26757,
+        "sha256": "C7BD76A469F8AB7F5F40E75B504CE82A4E5A9E0457D932D3698A915B4489D3FC"
       }
     }
-  ]
+  ],
+  "editor_template": {
+    "unity_manifest": "art/RecursiveIndustry/UiIcons/unity/uiicons_5287.manifest",
+    "unity_manifest_sha256": "2FB1E5B079C9A577AA79BDF2FF876341B6E6A573ADCECDC0C4F02516863574EC",
+    "crc": 387490795
+  },
+  "art_version": "0.33.0a"
 }

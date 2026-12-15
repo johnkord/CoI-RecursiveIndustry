@@ -22,7 +22,7 @@ class CircularAgrifoodTests(unittest.TestCase):
         contract = load_json(ROOT / "data" / "circular-agrifood.json")
         counts = contract["catalog_contract"]
         self.assertEqual(counts["direct_bindings"], 231)
-        self.assertEqual(counts["integrated_recipes"], 21)
+        self.assertEqual(counts["integrated_recipes"], 25)
         self.assertEqual(counts["precision_recipes"], 10)
         self.assertEqual(counts["authored_recipes"], 4)
         self.assertTrue(counts["all_authored_recipes_are_stream_free"])

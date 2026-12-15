@@ -60,11 +60,9 @@ One public commit owns one candidate package. Build and package from a clean
 checkout of that commit, then record its DLL and ZIP hashes in private release
 evidence. Do not rebuild or overwrite an archive after testers receive it.
 
-The hosted playtest is `v0.22.0c`; preserve its exact archive and tag. The current
-source candidate is `0.28.0a`, with complete original art, independent research,
-and bounded conversion decision support. Earlier 0.24 through 0.27 candidate
-archives and evidence are immutable. Do not rebuild a tested candidate or rewrite
-its original evidence to fit a successor.
+See [Compatibility](COMPATIBILITY.md) for the current candidate and published
+playtest. Preserve earlier archives, tags and evidence. Do not rebuild a tested
+candidate or rewrite its original evidence to fit a successor.
 
 Builds do not deploy by default. A release requires a committed source identity,
 clean-checkout reproducibility, exact archive/deployment parity, and the acceptance

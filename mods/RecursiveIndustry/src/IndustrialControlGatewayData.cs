@@ -31,8 +31,7 @@ internal sealed class IndustrialControlGatewayData : IModData
                 "   [4][4][4][4]   ")
             .SetPrefabPath(BuildingModelPaths.ControlDeploymentGateway)
             .SetCustomIconPath(RecursiveIndustryIcons.ControlDeploymentGateway)
-            .SetMachineSound(SystemsIntegrationLayout.SoundPath)
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.DeployIndustrialControl)

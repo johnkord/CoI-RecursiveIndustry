@@ -10,17 +10,16 @@ Recursive Industry is a Captain of Industry endgame mod about building a physica
 AI economy, from accelerator racks and validated models to autonomous industry,
 planetary coordination, and frontier-scale megaprojects.
 
-> **Published playtest:** Version 0.28.0a includes independent application research,
-> complete original artwork, earlier Program reinvestment, and an offline conversion
-> worksheet. Start a new campaign and report feedback through GitHub Issues.
-> The unpublished 0.29.0a author-test candidate has completed gameplay, artwork,
-> and offline planner checks. Use only its separately supplied, hash-verified
-> candidate archive for testing. Source builds are not the published archive.
+> **Published playtest:** Version 0.29.0a includes the in-game Reconstruction Planner,
+> independent application research, original artwork, and selective Economy/repair choices.
+> The unpublished **0.33.0a: Island Works** candidate requires 0.8.8d and a new
+> campaign. Its planner and gameplay changes are not in the public download.
+> Standalone and independent acceptance are pending. See [Compatibility](docs/COMPATIBILITY.md).
 
-[Download Recursive Industry 0.28.0a Playtest](https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.28.0a)
+[Download Recursive Industry 0.29.0a Playtest](https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.29.0a)
 
 Player ZIP SHA-256:
-`A8727D152CE87386FB239638C3E668AD5140B54CE0E6D5567F7D348840744D5E`
+`F4098656D864052D93C13980A8D00AC317CD14E83F7DBFDFD7670E1BDF6553E8`
 
 ## Published Features
 
@@ -37,9 +36,9 @@ Player ZIP SHA-256:
 - Optional staffed Civic Knowledge: a Model Center supplies a Knowledge Commons
   through dedicated Fiber, creating a population-scaled Unity service without a
   Health or worker-productivity bonus.
-- Original world models for all 52 mod-owned buildings, including process-specific
+- Original world models for all 55 mod-owned buildings, including process-specific
   industrial equipment, three office tiers, farms, services, and orbital receivers.
-  The 48 new models have three detail levels and retain native visual hooks.
+  The 51 generated models have three detail levels and retain native visual hooks.
 - Original Fiber profiles/hardware, six later cargo models, three installed rack
   cabinets, eight autonomous vehicles, eight cargo attachments, and seventeen
   locomotive/tender models. Native controls and gameplay values are retained.
@@ -49,7 +48,7 @@ Player ZIP SHA-256:
   attachments, including native Fuel Station assignment for fuel distribution.
 - Planetary coordination, bounded world contracts, orbital science, and
   Dossier-fed orbital power.
-- Twenty-five process-scaled specialist facilities covering materials, refining,
+- Twenty-seven process-scaled specialist facilities covering materials, refining,
   chemistry, food, utilities, nuclear fuel, and advanced manufacturing.
 - Direct, Integrated, and Precision production choices. Precision preserves
   throughput while reducing feedstock by 12.5% at twice the energy per output.
@@ -88,23 +87,82 @@ The mod deliberately preserves conventional machines, material conservation,
 power demand, maintenance, logistics, validation, and selected human work. It is
 not a global speed multiplier or a free-resource automation mod.
 
-## 0.29.0a Development
+## 0.33.0a: Island Works
 
-The unpublished successor adds an in-game read-only Reconstruction Planner,
+Spot a fabrication line by its articulated arms, follow a row of refineries
+by the height of their columns, or find the Planetary Center by its gold ring.
+Island Works rebuilds [55 buildings](art/RecursiveIndustry/Buildings/gallery.png)
+and redraws [105 icons](art/RecursiveIndustry/UiIcons/proofs/all-ui-icons-size-proof.png).
+The nine recent sites, twelve symbols and three cargo models below are unchanged.
+No building footprint, port or production rule changes in this art revision.
+
+### Retained from 0.32.0b: The Age of Abundance
+
+What will you do with the land, people and materials that automation frees?
+Spend one completed Frontier Expansion Project to build a construction Nexus,
+an export Harbor, Reclamation Works, Metropolitan Development, a Research
+Campus or an orbital optics plant. The six choices are independent. Public
+Gardens are available earlier without a Project.
+
+![Nine landmarks, twelve icons and three cargo models, software preview](art/RecursiveIndustry/Abundance/gallery.png)
+
+The Reconstruction Planner compares what each conversion gains and loses,
+including co-products another customer might need. Its Great Works view prices
+the science shared by industry and town. See [Great Works](docs/GREAT_WORKS.md)
+for the projects, their costs and the Harbor Compact.
+
+### Retained from 0.31.0a
+
+Feed crushed Slag from two ore-based steel lines into one integrated concrete
+line. Switching to Iron Scrap saves ore and power but stops that Slag supply.
+At Alloy and Glass Works, connect live control to cast Titanium Alloy without
+an intermediate molten-alloy channel. All three options keep their physical
+inputs, delivered outputs and residuals.
+
+The planner now shares simultaneous outputs of the same recipe in a combined
+project. It compares Direct rates with their native machines at the selected
+transport tiers. The Nexus uses 256 Computing and can deliver twice its former
+Surge rate, while one Dossier covers 216 parts in Precision. Optional Industrial
+Trials unlocks a staffed Research Foundry prototype that runs twelve physical
+trials in two Pilot cycles. See [Balance](docs/BALANCE.md) for costs and
+[Reconstruction](docs/RECONSTRUCTION.md) for an example district.
+
+### Retained from 0.30.0a
+
+Keep a customer supplied while rebuilding the plant next door. Open Integration
+adds a Robotic Components Fab row with 16 Electronics III and 16 Electronics II
+on separate belts. A full outlet can stop both. The planner starts at one
+machine's capacity and compares the same product at equal output. It can share
+Model demand between two suppliers and show loops in the selected support chain.
+See [Reconstruction](docs/RECONSTRUCTION.md) for examples.
+
+Operations Planning separates fleet and maintenance policies from truck research.
+Local mining now competes with remote extraction for Focus. Spend 16 of your
+first 32 Programs on another project and still have the Program stock for the
+Integration Array. Research the Mandate while a Project is being made, and choose
+orbital observations when you want Dossiers without further Calibrations.
+See [Progression](docs/PROGRESSION.md).
+
+### Earlier releases
+
+The published 0.29.0a added an in-game read-only Reconstruction Planner,
 a compact Local Deployment Controller, separate aluminum/alloy and water/chilling
 power classes, two slower Economy water-treatment rows, accelerator repair,
 and two substantial Co-design purchases. The Array and 625,000-Focus Center
 retain their earned advantages. See [Reconstruction](docs/RECONSTRUCTION.md).
 
-The candidate contains three new original building identities and revised footprints.
-Native registration, exact arithmetic, final bundles, and isolated native UI checks
-pass. A fresh-world integrated observation and independent acceptance remain open;
-this is not stable publication or a save-migration promise.
+The 0.29.0b candidate moved only the four Fiber port LOD-0 mesh/material pairs
+onto their prefab roots, as required by the native asset loader. Its clean Build
+619 startup passes with both mods enabled. Version 0.29.0c retains that exact DLL
+and artwork and raises only the verified game ceiling and version metadata.
+The 0.29.0d port uses the new office and recipe APIs and preserves native sound roles.
+The selected Reclaimer snapshot and its repair quotes pass in a simulation fixture;
+actual mouse inspection and independent acceptance remain open.
 
 ## Requirements
 
-- Published 0.28.0a: Captain of Industry 0.8.7a, Build 614. The 0.29.0a worktree
-  has scoped offline checks on 0.8.7d; that is not a fresh-world compatibility pass.
+- The local 0.33.0a package requires Captain of Industry 0.8.8d. No new standalone
+  compatibility ceiling is claimed. The linked public 0.29.0a download is an older prerelease.
 - Trains expansion 1.0.0 or newer.
 - Supporter edition 1.1.0 is optional and enables the Captain's locomotive variant.
 - Start a new campaign with the mod enabled. Adding or removing it from an
@@ -115,7 +173,7 @@ this is not stable publication or a save-migration promise.
 For the currently published playtest:
 
 1. Download the player ZIP from the
-  [0.28.0a GitHub pre-release](https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.28.0a).
+  [0.29.0a GitHub pre-release](https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.29.0a).
 2. Extract it into `%APPDATA%/Captain of Industry/Mods`.
 3. Confirm the resulting path is
    `%APPDATA%/Captain of Industry/Mods/RecursiveIndustry/manifest.json`.

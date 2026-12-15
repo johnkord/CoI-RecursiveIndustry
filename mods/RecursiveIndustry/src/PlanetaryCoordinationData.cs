@@ -14,23 +14,39 @@ internal sealed class PlanetaryCoordinationData : IModData
 {
     public void RegisterData(ProtoRegistrator registrator)
     {
+        RegisterGeologicalInference(registrator);
         RegisterPlanetaryExtraction(registrator);
         RegisterContractCoordination(registrator);
         RegisterCoordinationCenter(registrator);
     }
 
+    private static void RegisterGeologicalInference(ProtoRegistrator registrator)
+    {
+        Percent yieldPerStep = 5.Percent();
+        LocStr1 description = Loc.Str1(
+            RecursiveIndustryIds.Focuses.GeologicalInference + "__desc",
+            "+{0} local mined yield",
+            "Local resource yield only; the value is a percentage.");
+        registrator.PrototypesDb.Add(new OfficeFocusWithPropertiesProto(
+            RecursiveIndustryIds.Focuses.GeologicalInference,
+            maxStep: 10,
+            ImmutableArray.Create(Make.Kvp(IdsCore.PropertyIds.MiningMultiplier, yieldPerStep)),
+            step => description.Format((step * yieldPerStep).ToStringRounded(0)),
+            baseCost: 8000,
+            costIncrement: 4000,
+            new OfficeFocusProto.Gfx(RecursiveIndustryIcons.AutonomousMegaExcavator)));
+    }
+
     private static void RegisterPlanetaryExtraction(ProtoRegistrator registrator)
     {
-        Percent localPerStep = 10.Percent();
         Percent outputPerStep = 10.Percent();
         Percent reservePerStep = 20.Percent();
-        LocStr3 description = Loc.Str3(
+        LocStr2 description = Loc.Str2(
             RecursiveIndustryIds.Focuses.PlanetaryExtraction + "__desc",
-            "+{0} local mined yield, +{1} world-mine output, and +{2} finite world-mine reserves",
+            "+{0} world-mine output and +{1} finite world-mine reserves",
             "Post-native planetary extraction Focus; values are percentages.");
 
         LocStrFormatted Describe(int step) => description.Format(
-            (step * localPerStep).ToStringRounded(0),
             (step * outputPerStep).ToStringRounded(0),
             (step * reservePerStep).ToStringRounded(0));
 
@@ -38,9 +54,6 @@ internal sealed class PlanetaryCoordinationData : IModData
             RecursiveIndustryIds.Focuses.PlanetaryExtraction,
             maxStep: 10,
             ImmutableArray.Create(
-                Make.Kvp(
-                    IdsCore.PropertyIds.MiningMultiplier,
-                    localPerStep),
                 Make.Kvp(
                     IdsCore.PropertyIds.WorldMinesEfficiency,
                     outputPerStep),

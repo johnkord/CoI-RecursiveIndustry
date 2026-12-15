@@ -49,16 +49,17 @@ animal care, hygiene, maintenance, and exceptions.
 
 ## Circular Agrifood Systems
 
-Circular Agrifood Systems is an optional child of Adaptive Agrifood Systems. It
+Circular Agrifood and Companion Care follows Food and Bioprocessing. Neither
+farm monitoring upgrade is required. This optional branch
 does not replace poultry or turn Animal Feed into a universal biomass currency.
 It adds four explicit, Fiber-free choices to the existing autonomous campuses:
 
 | Recipe | Inputs | Outputs | Time | Process power |
 | --- | --- | --- | ---: | ---: |
-| Adaptive Egg Fermentation | 32 Animal Feed, 8 Cooking Oil, 24 Oxygen, 16 Water | 28 Eggs, 16 Carbon Dioxide, 12 Waste Water | 60s | 30 MW |
-| Serum-Free Cultured Meat | 40 Animal Feed, 8 Sugar, 32 Oxygen, 24 Water, 4 Salt | 20 Meat, 8 Meat Trimmings, 16 Carbon Dioxide, 16 Waste Water | 60s | 36 MW |
-| Mycoprotein Trimmings | 32 Animal Feed, 8 Cooking Oil, 24 Oxygen, 16 Water | 36 Meat Trimmings, 16 Carbon Dioxide, 12 Waste Water | 60s | 30 MW |
-| Companion Provisions | 60 Animal Feed, 12 Meat Trimmings, 4 Cooking Oil, 8 Water, 4 Plastic | 80 Companion Provisions, 4 Waste Water | 60s | 18 MW |
+| Adaptive Egg Fermentation | 32 Animal Feed, 8 Cooking Oil, 24 Oxygen, 16 Water | 28 Eggs, 16 Carbon Dioxide, 12 Waste Water | 60s | 2.5 MW |
+| Serum-Free Cultured Meat | 40 Animal Feed, 8 Sugar, 32 Oxygen, 24 Water, 4 Salt | 20 Meat, 8 Meat Trimmings, 16 Carbon Dioxide, 16 Waste Water | 60s | 3 MW |
+| Mycoprotein Trimmings | 32 Animal Feed, 8 Cooking Oil, 24 Oxygen, 16 Water | 36 Meat Trimmings, 16 Carbon Dioxide, 12 Waste Water | 60s | 2.5 MW |
+| Companion Provisions | 60 Animal Feed, 12 Meat Trimmings, 4 Cooking Oil, 8 Water, 4 Plastic | 80 Companion Provisions, 4 Waste Water | 60s | 1.5 MW |
 
 The synthetic rows represent internal grinding, enzymatic hydrolysis,
 sterilization, controlled fermentation or cell culture, separation, and final
@@ -67,10 +68,10 @@ fermented protein and an oil phase, not a shell egg. `Meat` is cultured mince,
 not a structured whole cut. `Meat Trimmings` is the easiest processed biomass
 and fat blend, useful for Sausage or digestion.
 
-The Food Processing Campus retains 24 workers and 128 Computing. That is an
+The Food Processing Campus retains 8 workers and 128 Computing. That is an
 intentional operating cost for media characterization, contamination control,
 adaptive feeding, separation, and quality assurance. The Crop and Soil Center
-retains 16 workers and 96 Computing. No recipe consumes Industrial Control
+retains 4 workers and 96 Computing. None of these four recipes consumes Industrial Control
 Stream, Packages, Programs, or Dossiers per batch.
 
 ### Why poultry remains useful

@@ -2,9 +2,11 @@
 
 ## Status
 
-This table describes the unpublished 0.29.0a source successor. Native registration
-and exact-value tests pass. Final artwork and isolated native UI checks also pass;
-integrated fresh-world judgment remains open. Published 0.28.0a is unchanged.
+This table describes the unpublished 0.33.0a candidate. The separate
+[Great Works](GREAT_WORKS.md) table covers all six Project destinations and
+the three new settlement services. Open Integration uses
+the existing Robotic Components Fab's 2 MW process class. It adds neither a
+new building nor a simultaneous control consumer. See [Reconstruction](RECONSTRUCTION.md).
 
 ## Design rule
 
@@ -36,7 +38,7 @@ workload. Tier follows repair technology, not workers or hazard alone.
 | Arc Smelter | 10 | 26.5 | 26.5 | 192 | 0 | II:28 |
 | Fuel Smelter | 7 | 1 | 1 | 64 | 0 | I:21 |
 | Aluminum Works | 1 | 35.5 | 35.5 | 96 | 4 | II:28 |
-| Alloy and Glass Works | 6 | 4.5 | 4.5 | 32 | 0 | II:13 |
+| Alloy and Glass Works | 6 | 4.5 | 12.15 | 32 | 0 | II:13 |
 | Casting and Finishing | 11 | 4 | 8 | 64 | 4 | I:7 |
 | Refinery Complex | 17 | 2 | 8 | 256 | 0 | I:21 |
 | Gas and Fertilizer | 15 | 5 | 10 | 192 | 4 | II:21 |
@@ -60,7 +62,7 @@ workload. Tier follows repair technology, not workers or hazard alone.
 | Orbital Fabrication | 8 | 2.5 | 2.5 | 256 | 8 | III:14 |
 
 The portfolio totals 27 facilities, 231 Direct bindings, 149.5 MW Direct,
-333.5 MW with every custom owner on its most expensive mode, 3,392 Computing,
+341.15 MW with every custom owner on its most expensive mode, 3,392 Computing,
 88 workers, 203 Maintenance I, 111 Maintenance II, and 168 Maintenance III.
 Fourteen Rack III add 21 MW and 168 Maintenance III.
 
@@ -75,6 +77,11 @@ separate simultaneously usable hosts, not a universal output-rate increase.
 Economy treatment uses 0.75 MW with twice the Direct duration. Integrated water
 remains 4.5 MW; Precision uses 5 MW. Economy is not a low-power mode on every owner.
 
+The 144 Slag Crushed concrete row runs at 2 MW. The 192 Iron Scrap steel row
+uses 18.55 MW and has no Slag outlet demand. Mixing and casting in one step
+costs 12.15 MW for 135 finished Titanium Alloy per 60 Time. The 4.5 MW Direct
+mixer still needs downstream casting and can move 120 molten alloy per 60.
+
 Four steam-condensation Direct bindings return to native Large Cooling Towers.
 Those source machines already use zero workers, electricity, and maintenance.
 
@@ -86,7 +93,9 @@ Those source machines already use zero workers, electricity, and maintenance.
 - Autonomous Microchip Complex: 8 MW, 0 workers, 96 Maintenance III.
 - Autonomous Electronics Integration: 2 MW, 0 workers, 16 Maintenance III.
 - Autonomous Capital Fabrication: 2 MW, 0 workers, 16 Maintenance III.
-- Autonomous Construction Nexus: 2 MW, 0 workers, 16 Maintenance III.
+- Autonomous Construction Nexus: 4 MW Surge or 2 MW Precision and Recovery,
+  256 Computing, 0 workers, 16 Maintenance III.
+- Industrial Research Foundry: 12 MW, 256 Computing, 180 workers, 32 Maintenance III.
 - Companion Animal Center: 250 kW, 8 workers, 4 Maintenance II.
 - Orbital Power Array: unchanged at 240 MW output, 80 workers, and
   80 Maintenance III.

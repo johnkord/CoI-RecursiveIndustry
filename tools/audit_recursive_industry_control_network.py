@@ -264,14 +264,14 @@ def audit_catalog(
     }
     if actual_custom != expected_custom:
         errors.append("controlled recipe keys or owners drift from the control contract")
-    if len(controlled) != 24 or len(controlled_by_key) != 24:
-        errors.append("control contract must contain 24 unique Stream recipes")
-    if control["consumer_contract"].get("universal_catalog_recipe_count") != 21:
-        errors.append("control contract must declare 21 universal compositions")
+    if len(controlled) != 28 or len(controlled_by_key) != 28:
+        errors.append("control contract must contain 28 unique Stream recipes")
+    if control["consumer_contract"].get("universal_catalog_recipe_count") != 25:
+        errors.append("control contract must declare 25 universal compositions")
     if control["consumer_contract"].get("authored_legacy_recipe_count") != 3:
         errors.append("control contract must declare three authored legacy compositions")
-    if len(catalog_integrated) != 21:
-        errors.append("universal catalog must contain exactly 21 Integrated recipes")
+    if len(catalog_integrated) != 25:
+        errors.append("universal catalog must contain exactly 25 Integrated recipes")
     legacy_keys = set(controlled_by_key) - catalog_keys
     if legacy_keys != {
         "integrated_electronics2",
@@ -298,14 +298,14 @@ def audit_catalog(
     owners = {row.get("key"): row for row in control.get("owners", [])}
     if owners.get("robotic_components_fab") != {
         "key": "robotic_components_fab",
-        "material_input_ports": 8,
-        "input_ports_with_data": 9,
-        "output_ports": 1,
+        "material_input_ports": 7,
+        "input_ports_with_data": 8,
+        "output_ports": 2,
         "physical_layout_rows": 7,
-        "right_side_input_ports": 2,
+        "right_side_input_ports": 1,
         "top_side_input_ports": 0,
     }:
-        errors.append("Precision Components runtime-observed port union drift")
+        errors.append("Robotic Components side-draw port union drift")
     if owners.get("general_manufacturing_fab") != {
         "key": "general_manufacturing_fab",
         "material_input_ports": 10,
@@ -365,6 +365,11 @@ def audit_catalog(
             ],
         },
     }
+    reference = expected_advanced["integrated_electronics3"]
+    expected_advanced["integrated_electronics_side_draw"] = {
+        **reference,
+        "sources": [*reference["sources"][:-1], {"recipe_id": "Electronics3Assembly", "multiplier": 8}],
+    }
     catalog_by_key = {recipe["key"]: recipe for recipe in catalog_integrated}
     for key, expected in expected_advanced.items():
         actual = catalog_by_key.get(key)
@@ -421,27 +426,26 @@ def audit_catalog(
 
     expected_owners = {owner["key"] for owner in control["owners"]}
     actual_controlled_owners = {recipe.get("owner_key") for recipe in controlled}
-    if len(expected_owners) != 11 or actual_controlled_owners != expected_owners:
-        errors.append("exactly the eleven contracted facilities must own Stream modes")
+    if len(expected_owners) != 12 or actual_controlled_owners != expected_owners:
+        errors.append("exactly the twelve contracted facilities must own Stream modes")
     actual_catalog_owners = {recipe.get("machine") for recipe in catalog_integrated}
     expected_catalog_owners = {
         owner["key"]
         for owner in control["owners"]
         if owner.get("catalog_facility", True)
     }
-    if len(actual_catalog_owners) != 9 or actual_catalog_owners != expected_catalog_owners:
-        errors.append("exactly nine universal facilities must own catalog compositions")
-    if len({facility.get("key") for facility in facilities} - actual_catalog_owners) != 18:
-        errors.append("exactly eighteen facilities must remain without a Data port")
+    if len(actual_catalog_owners) != 10 or actual_catalog_owners != expected_catalog_owners:
+        errors.append("exactly ten universal facilities must own catalog compositions")
+    if len({facility.get("key") for facility in facilities} - actual_catalog_owners) != 17:
+        errors.append("exactly seventeen facilities must remain without a Data port")
     right_side_owners = {
         owner["key"]
         for owner in control["owners"]
         if owner.get("right_side_input_ports", 0) > 0
     }
     if right_side_owners != {
-        "primary_smelter",
+        "alloy_glass_works",
         "food_pack_campus",
-        "nuclear_fuel_complex",
         "robotic_components_fab",
         "general_manufacturing_fab",
     }:
@@ -468,13 +472,17 @@ def audit_catalog(
             continue
         if inputs != material + 1:
             errors.append(f"{owner['key']} must add exactly one Data input")
+        if owner["key"] == "autonomous_electronics_integration_complex":
+            if (inputs, outputs, physical_rows, right_inputs, top_inputs) != (6, 1, 4, 0, 5):
+                errors.append("Electronics Integration top and left inlet inventory drift")
+            continue
         overflow_inputs = max(0, inputs - physical_rows)
         expected_right_inputs = min(
             overflow_inputs,
             physical_rows - outputs,
         )
         if (
-            physical_rows > 7
+            physical_rows > (8 if owner["key"] in {"refinery_complex", "nuclear_fuel_complex"} else 7)
             or right_inputs != expected_right_inputs
             or top_inputs != overflow_inputs - expected_right_inputs
         ):
@@ -495,12 +503,12 @@ def audit_capacity(control: dict[str, Any]) -> list[str]:
     if consumer.get("concurrent_demand_basis") != "one active recipe per owner":
         errors.append("Stream demand must be based on one active recipe per owner")
     if (
-        owner_count != 11
+        owner_count != 12
         or closure.get("optimized_owner_count") != owner_count
         or closure.get("all_owner_demand_per_minute") != demand
-        or demand != 660
+        or demand != 720
     ):
-        errors.append("eleven-owner Stream demand must equal 660/minute")
+        errors.append("twelve-owner Stream demand must equal 720/minute")
     gateway = control["gateway"]
     stream_per_package = Fraction(
         gateway["recipe"]["output"]["quantity"],
@@ -510,20 +518,20 @@ def audit_capacity(control: dict[str, Any]) -> list[str]:
     if (
         stream_per_package != 210
         or Fraction(closure.get("steady_state_packages_per_hour")) != package_demand
-        or package_demand != Fraction(1320, 7)
+        or package_demand != Fraction(1440, 7)
     ):
-        errors.append("control network must consume 1320/7 Packages/hour")
+        errors.append("control network must consume 1440/7 Packages/hour")
     federated = closure.get("federated_topology", {})
     local = closure.get("local_only_topology", {})
     if federated != {
         "backbone_gateway_count": 2,
         "local_gateway_count": 0,
-        "backbone_consumers": 11,
+        "backbone_consumers": 12,
         "local_consumers": 0,
         "output_capacity_per_minute": 840,
         "transport_capacity_per_minute": 900,
         "packages_per_hour_at_full_output": 240,
-        "steady_state_packages_per_hour": "1320/7",
+        "steady_state_packages_per_hour": "1440/7",
         "power_mw": 5,
         "computing": 512,
         "workers": 8,
@@ -704,7 +712,7 @@ def audit_registration_source(text: str) -> list[str]:
         "RegisterData<IndustrialControlGatewayData>()",
         "RegisterData<DeploymentAssuranceData>()",
         "RegisterData<UniversalIndustryData>()",
-        "RegisterDataWithInterface<IResearchNodesData>()",
+        "RegisterData<ReleaseResearchTree>()",
     )
     positions = [text.find(token) for token in ordered]
     if any(position < 0 for position in positions):
@@ -797,8 +805,8 @@ def main() -> int:
         return 1
     print(
         "Recursive Industry Industrial Control network: PASS "
-        "(231 Direct, 21 universal plus 3 legacy compositions, "
-        "10 Fiber-free Precision, 11 Data owners, two-Backbone deployment, "
+        "(231 Direct, 25 universal plus 3 legacy compositions, "
+        "10 Fiber-free Precision, 12 Data owners, two-Backbone deployment, "
         "640/h assurance)"
     )
     return 0

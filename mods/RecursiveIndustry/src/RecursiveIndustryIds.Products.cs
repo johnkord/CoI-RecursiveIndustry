@@ -7,6 +7,15 @@ public static partial class RecursiveIndustryIds
 {
     public static partial class Products
     {
+        public static readonly ProductID HarborConsignment =
+            Ids.Products.CreateId("RecursiveIndustry_HarborConsignment");
+
+        public static readonly ProductID PreventiveCareParcel =
+            Ids.Products.CreateId("RecursiveIndustry_PreventiveCareParcel");
+
+        public static readonly ProductID PublicCollection =
+            Ids.Products.CreateId("RecursiveIndustry_PublicCollection");
+
         public static readonly ProductID AcceleratorModule =
             Ids.Products.CreateId("RecursiveIndustry_AcceleratorModule");
 

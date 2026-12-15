@@ -5,11 +5,24 @@ that code and arithmetic cannot establish.
 
 ## Current Candidate
 
-The unpublished 0.29.0a author-test candidate implements the selected power splits,
-local controller, Economy treatment, accelerator repair, two-step Co-design, and
-full read-only planner. The research catalog has 50 always-present nodes and one
-optional Supporter node. All 231 Direct bindings and the 24 controlled compositions
-on eleven owners remain, alongside ten Precision modes.
+The unpublished 0.33.0a candidate has 58 always-present research nodes and one
+optional Supporter node. It retains 231 Direct bindings and ten Precision rows.
+The 28 controlled compositions use twelve owners. The five additional Great
+Works use ordinary Machine recipes. Their capital, eight new rows, three new
+settlement services, two Harbor offers and optional research are separate from
+the universal facilities. The 127 bundles retain the nine landmarks, twelve
+icons and three cargo models introduced in the 0.32.0b artwork pass. The
+[Island Works proofs](BUILDING_ART.md) cover 55 redesigned buildings and 105
+redrawn symbols. Static checks are not standalone Unity or visual acceptance.
+See [Compatibility](COMPATIBILITY.md) for current scope.
+
+Linked checks cover the planner's exact one-machine rates, shared-port limits,
+joint output allocation, independent lines, Model supplier split, spare
+allocation, cutover and dependency loops. Variable
+Recyclables do not contribute a guaranteed rate. No prior UI test proves that
+the new controls are legible or usable in a live game.
+
+## Previous 0.29.0a Evidence
 
 Native Core, Base, Trains, optional Supporter, and player registration/initialization
 pass offline. The real Co-design purchase path is exercised with native percentage
@@ -70,8 +83,8 @@ research ownership, cycle guards, excluded automatic behavior, and both new UI
 identities.
 
 `python tools/audit_recursive_industry_control_network.py` independently checks
-231 Direct bindings, 21 generated plus 3 authored controlled compositions, 10
-Fiber-free Precision modes, eleven Data-port owners, both Gateway rows, the
+231 Direct bindings, 25 generated plus 3 authored controlled compositions, 10
+Fiber-free Precision modes, twelve Data-port owners, both Gateway rows, the
 separate Assurance Campus, Package-free physical manufacturing, Fiber
 declarations, registration order, research parenting, exact yield parity, and
 excluded runtime surfaces.

@@ -43,6 +43,17 @@ class EconomyTests(unittest.TestCase):
         self.assertEqual(bank.curation_offices, 2)
         self.assertEqual(bank.capacity_per_hour, 20)
 
+    def test_foundry_consolidates_only_physical_trials(self) -> None:
+        pilots = dossier_bank(Fraction(60))
+        dense = dossier_bank(Fraction(60), foundries=1)
+        self.assertEqual((pilots.pilots, dense.pilots, dense.foundries), (6, 0, 1))
+        for field in ("capacity_per_hour", "science_institutes", "model_centers", "curation_offices"):
+            self.assertEqual(getattr(pilots, field), getattr(dense, field))
+        self.assertEqual(pilots.workers - dense.workers, 300)
+        self.assertEqual(dense.power_mw - pilots.power_mw, Fraction(12, 5))
+        self.assertEqual(dense.computing - pilots.computing, 208)
+        self.assertEqual(dossier_bank(Fraction(70), foundries=1).pilots, 1)
+
     def test_selected_candidate_retires_rack_explosion(self) -> None:
         baseline = {result.scenario: result for result in scenarios(CURRENT)}
         selected = {result.scenario: result for result in scenarios(SELECTED)}
@@ -63,7 +74,7 @@ class EconomyTests(unittest.TestCase):
 
     def test_selected_stress_case_remains_large(self) -> None:
         selected = {result.scenario: result for result in scenarios(SELECTED)}
-        self.assertEqual(selected["release_stress_direct"].rack_iii, 34)
+        self.assertEqual(selected["release_stress_direct"].rack_iii, 31)
         self.assertEqual(selected["release_stress_direct"].orbital_arrays, 2)
         self.assertEqual(selected["release_stress_optimized"].orbital_arrays, 2)
         self.assertGreater(
@@ -84,7 +95,7 @@ class EconomyTests(unittest.TestCase):
         self.assertEqual(universal.rack_iii, 14)
         self.assertEqual(universal.rack_coolant, 140)
         self.assertEqual(universal.gross_power_mw, Fraction(341, 2))
-        self.assertEqual(optimized.gross_power_mw, Fraction(709, 2))
+        self.assertEqual(optimized.gross_power_mw, Fraction(7243, 20))
 
     def test_composed_modes_set_exact_power_ceiling(self) -> None:
         direct = {
@@ -94,7 +105,7 @@ class EconomyTests(unittest.TestCase):
         self.assertEqual(
             direct["all_universal_optimized"].gross_power_mw
             - direct["all_universal_direct"].gross_power_mw,
-            184,
+            Fraction(3833, 20),
         )
 
     def test_control_topologies_have_exact_capacity_and_package_closure(self) -> None:
@@ -103,8 +114,8 @@ class EconomyTests(unittest.TestCase):
         access = control["three_facility_access"]
         backbone = control["seven_facility_backbone"]
         federated_backbone = control["seven_facility_federated"]
-        all_eleven = control["all_eleven_optimized"]
-        federated_all_eleven = control["all_eleven_federated"]
+        standard = control["all_owners_optimized"]
+        dense = control["all_owners_federated"]
 
         self.assertEqual(direct.gateway_count, 0)
         self.assertEqual(direct.stream_demand_per_minute, 0)
@@ -119,50 +130,42 @@ class EconomyTests(unittest.TestCase):
         self.assertEqual(federated_backbone.local_gateway_count, 0)
         self.assertEqual(federated_backbone.backbone_gateway_count, 1)
         self.assertEqual(federated_backbone.stream_supply_per_minute, 420)
-        self.assertEqual(all_eleven.optimized_owner_count, 11)
-        self.assertEqual(all_eleven.gateway_count, 4)
-        self.assertEqual(all_eleven.stream_demand_per_minute, 660)
-        self.assertEqual(all_eleven.stream_supply_per_minute, 840)
-        self.assertEqual(all_eleven.transport_capacity_per_minute, 900)
-        self.assertEqual(all_eleven.transport_headroom_per_minute, 240)
-        self.assertEqual(all_eleven.steady_state_packages_per_hour, Fraction(1320, 7))
-        self.assertEqual(all_eleven.unconstrained_packages_per_hour, 240)
-        self.assertEqual(all_eleven.support.package_validators, 2)
-        self.assertEqual(all_eleven.support.package_model_centers, 2)
-        self.assertEqual(all_eleven.support.package_curation_offices, 2)
-        self.assertEqual(all_eleven.support.computing, 5280)
-        self.assertEqual(all_eleven.support.rack_iii, 21)
-        self.assertEqual(all_eleven.support.rack_coolant, 210)
-        self.assertEqual(all_eleven.support.workers, 360)
-        self.assertEqual(all_eleven.support.gross_maintenance_t3, 665)
-        self.assertEqual(federated_all_eleven.gateway_count, 2)
-        self.assertEqual(federated_all_eleven.local_gateway_count, 0)
-        self.assertEqual(federated_all_eleven.backbone_gateway_count, 2)
-        self.assertEqual(federated_all_eleven.stream_supply_per_minute, 840)
-        self.assertEqual(
-            federated_all_eleven.steady_state_packages_per_hour,
-            all_eleven.steady_state_packages_per_hour,
-        )
-        self.assertEqual(federated_all_eleven.unconstrained_packages_per_hour, 240)
-        self.assertLess(
-            federated_all_eleven.support.gross_power_mw,
-            all_eleven.support.gross_power_mw,
-        )
-        self.assertLess(
-            federated_all_eleven.support.workers,
-            all_eleven.support.workers,
-        )
+        self.assertEqual(standard.optimized_owner_count, 12)
+        self.assertEqual(standard.gateway_count, 4)
+        self.assertEqual(standard.stream_demand_per_minute, 720)
+        self.assertEqual(standard.stream_supply_per_minute, 840)
+        self.assertEqual(standard.transport_capacity_per_minute, 900)
+        self.assertEqual(standard.transport_headroom_per_minute, 180)
+        self.assertEqual(standard.steady_state_packages_per_hour, Fraction(1440, 7))
+        self.assertEqual(standard.unconstrained_packages_per_hour, 240)
+        self.assertEqual(standard.support.package_validators, 2)
+        self.assertEqual(standard.support.package_model_centers, 2)
+        self.assertEqual(standard.support.package_curation_offices, 2)
+        self.assertEqual(standard.support.computing, 5280)
+        self.assertEqual(standard.support.rack_iii, 21)
+        self.assertEqual(standard.support.rack_coolant, 210)
+        self.assertEqual(standard.support.workers, 360)
+        self.assertEqual(standard.support.gross_maintenance_t3, 665)
+        self.assertEqual(standard.support.gross_power_mw, Fraction(1467, 4))
+        self.assertEqual(dense.gateway_count, 2)
+        self.assertEqual(dense.local_gateway_count, 0)
+        self.assertEqual(dense.backbone_gateway_count, 2)
+        self.assertEqual(dense.stream_supply_per_minute, 840)
+        self.assertEqual(dense.steady_state_packages_per_hour, standard.steady_state_packages_per_hour)
+        self.assertEqual(dense.unconstrained_packages_per_hour, 240)
+        self.assertEqual(dense.support.gross_power_mw, standard.support.gross_power_mw - 2)
+        self.assertLess(dense.support.workers, standard.support.workers)
 
     def test_assurance_campus_compresses_exact_validator_blocks(self) -> None:
         scale = {result.scenario: result for result in package_scale_scenarios()}
         mature = scale["mature_core_with_control"]
         center = scale["mature_core_center_control"]
-        self.assertEqual(mature.demand_per_hour, Fraction(4176, 7))
+        self.assertEqual(mature.demand_per_hour, Fraction(4296, 7))
         self.assertEqual(mature.standard_validators, 4)
         self.assertEqual(mature.assurance_campuses, 1)
         self.assertEqual(mature.trim_validators, 0)
         self.assertEqual(mature.dense_capacity_per_hour, 640)
-        self.assertEqual(center.demand_per_hour, Fraction(8656, 7))
+        self.assertEqual(center.demand_per_hour, Fraction(8776, 7))
         self.assertEqual(center.standard_validators, 8)
         self.assertEqual(center.assurance_campuses, 2)
         self.assertEqual(center.trim_validators, 0)
@@ -209,7 +212,8 @@ class EconomyTests(unittest.TestCase):
             ) == (210, 256, 1)
         )
         self.assertEqual(selected.gateway_count, 4)
-        self.assertEqual(selected.steady_state_packages_per_hour, Fraction(1320, 7))
+        self.assertEqual(selected.steady_state_packages_per_hour, Fraction(1440, 7))
+        self.assertEqual(selected.support.gross_power_mw, Fraction(1467, 4))
         self.assertEqual(selected.unconstrained_packages_per_hour, 240)
         self.assertEqual(selected.support.package_validators, 2)
 

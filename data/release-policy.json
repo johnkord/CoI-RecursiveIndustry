@@ -1,11 +1,15 @@
 {
   "schema_version": 1,
-  "candidate_version": "0.29.0a",
+  "candidate_version": "0.33.0a",
   "intended_stage": "release_candidate",
   "game": {
-    "minimum": "0.8.7a",
-    "maximum_verified": "0.8.7a",
-    "build": 614
+    "minimum": "0.8.8d",
+    "maximum_verified": null
+  },
+  "compatibility_target": {
+    "version": "0.8.8d",
+    "steam_build": "26535502",
+    "fresh_world_validation": "standalone_pending"
   },
   "retained_art_versions": {
     "buildings": "0.26.0a",

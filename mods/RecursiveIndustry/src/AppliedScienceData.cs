@@ -31,9 +31,8 @@ internal sealed class AppliedScienceData : IModData
             .SetLayout(VerticalSliceProofLayout.Create())
             .SetPrefabPath(BuildingModelPaths.AIScienceInstitute)
             .SetCustomIconPath(RecursiveIndustryIcons.AiScienceInstitute)
-            .SetMachineSound(VerticalSliceProofLayout.SoundPath)
             .AddSign()
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         var pilot = registrator.MachineProtoBuilder
             .Start(
@@ -47,9 +46,8 @@ internal sealed class AppliedScienceData : IModData
             .SetLayout(VerticalSliceProofLayout.Create())
             .SetPrefabPath(BuildingModelPaths.PilotScienceComplex)
             .SetCustomIconPath(RecursiveIndustryIcons.PilotScienceComplex)
-            .SetMachineSound(VerticalSliceProofLayout.SoundPath)
             .AddSign()
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.DevelopExperimentPrograms)
@@ -70,7 +68,7 @@ internal sealed class AppliedScienceData : IModData
             .AddOutput(
                 dossiersPerBatch,
                 RecursiveIndustryIds.Products.ValidatedResearchDossier)
-            .AddOutput(12, Ids.Products.Recyclables)
+            .EnableRecyclablesOutput()
             .BuildAndAdd()
             .WithCommonInputPorts(
                 (RecursiveIndustryIds.Products.ExperimentProgram, "A"),
@@ -80,5 +78,41 @@ internal sealed class AppliedScienceData : IModData
                 (RecursiveIndustryIds.Products.ValidatedResearchDossier, "X"),
                 (Ids.Products.Recyclables, "Z"))
             .BindTo(pilot, pilotSeconds.Seconds());
+
+        var foundry = registrator.MachineProtoBuilder
+            .Start("Industrial Research Foundry", RecursiveIndustryIds.Machines.IndustrialResearchFoundry)
+            .Description("Runs twelve staffed physical trials together in two Pilot cycles. Replaces six full Pilot lines, but needs 12 MW, 256 Computing and space for the entire batch of supplies and mixed Recyclables.")
+            .SetCost(Costs.Build.CP4(2000)
+                .Product(256, Ids.Products.Electronics4)
+                .Product(64, RecursiveIndustryIds.Products.ValidatedControlPackage)
+                .Product(16, RecursiveIndustryIds.Products.FrontierProgram)
+                .Workers(180).MaintenanceT3(32))
+            .SetElectricityConsumption(12000.Kw())
+            .SetComputingConsumption(Computing.FromTFlops(256))
+            .SetCategories(Ids.ToolbarCategories.Production_General)
+            .SetLayout(VerticalSliceProofLayout.Create())
+            .SetPrefabPath(AbundanceArt.Prefab("research_foundry"))
+            .SetCustomIconPath(AbundanceArt.Icon("research_foundry"))
+            .AddSign()
+            .BuildAndAdd().WithAssemblerSound(registrator);
+
+        int foundrySeconds = checked(2 * pilotSeconds);
+        int foundryDossiers = checked(12 * dossiersPerBatch);
+        registrator.RecipeProtoBuilder
+            .Start(RecursiveIndustryIds.Recipes.ValidateIndustrialTrials)
+            .AddInput(12, RecursiveIndustryIds.Products.ExperimentProgram)
+            .AddInput(192, Ids.Products.LabEquipment4)
+            .AddInput(48, Ids.Products.TitaniumAlloy)
+            .AddOutput(foundryDossiers, RecursiveIndustryIds.Products.ValidatedResearchDossier)
+            .EnableRecyclablesOutput()
+            .BuildAndAdd()
+            .WithCommonInputPorts(
+                (RecursiveIndustryIds.Products.ExperimentProgram, "A"),
+                (Ids.Products.LabEquipment4, "B"),
+                (Ids.Products.TitaniumAlloy, "C"))
+            .WithCommonOutputPorts(
+                (RecursiveIndustryIds.Products.ValidatedResearchDossier, "X"),
+                (Ids.Products.Recyclables, "Z"))
+            .BindTo(foundry, foundrySeconds.Seconds());
     }
 }

@@ -82,8 +82,8 @@ def load_catalog() -> dict[str, Any]:
     research = value.get("research_keys")
     if len(facilities) != 27:
         raise ValueError("public catalog must contain 27 facilities")
-    if not isinstance(integrated, list) or len(integrated) != 21:
-        raise ValueError("public catalog must contain 21 Integrated recipes")
+    if not isinstance(integrated, list) or len(integrated) != 25:
+        raise ValueError("public catalog must contain 25 Integrated recipes")
     if not isinstance(authored, list) or len(authored) != 4:
         raise ValueError("public catalog must contain four authored recipes")
     if not isinstance(precision, list) or len(precision) != 10:

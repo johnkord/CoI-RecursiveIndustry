@@ -2,13 +2,10 @@
 
 ## Current Release Candidate
 
-The unpublished 0.29.0a author-test candidate completes the selected reconstruction
-update. Use its separately supplied exact player archive and recorded SHA-256,
-not an arbitrary source build or the hosted predecessor below. Native registration,
-both Supporter configurations, exact arithmetic, final artwork, and isolated native
-planner UI checks are covered offline. The integrated author pass targets the
-current 0.8.7d game and a new world; this does not raise the manifest's verified
-0.8.7a ceiling before a clean fresh-world pass.
+The unpublished 0.33.0a candidate targets 0.8.8d. It is not available at the
+public link below. Use the separately supplied candidate archive only for
+a new campaign. Current release and testing boundaries are in
+[Compatibility](COMPATIBILITY.md). Earlier UI evidence does not cover this window.
 
 The supplied author handoff identifies the remaining window/inspection interaction
 and complete-log checks. Do not replay unchanged Civic, farm, power, or production
@@ -25,10 +22,9 @@ author or public-preview reports.
 
 Use the exact GitHub prerelease:
 
-- version: `0.28.0a`;
-- release: https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.28.0a;
-- size: 6,177,442 bytes;
-- SHA-256: `A8727D152CE87386FB239638C3E668AD5140B54CE0E6D5567F7D348840744D5E`.
+- version: `0.29.0a`;
+- release: https://github.com/johnkord/CoI-RecursiveIndustry/releases/tag/v0.29.0a;
+- SHA-256: `F4098656D864052D93C13980A8D00AC317CD14E83F7DBFDFD7670E1BDF6553E8`.
 
 Do not use GitHub's automatic source-code archives as the player package.
 

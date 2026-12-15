@@ -11,6 +11,7 @@ namespace RecursiveIndustry;
 
 internal sealed class CivicKnowledgeData : IModData
 {
+    internal const int ResidentsPerStream = 5;
     public const string AssetRoot = "Assets/RecursiveIndustry/Reconstruction/";
     public const string StreamIcon = AssetRoot + "civic_knowledge_stream.png";
     public const string CenterIcon = AssetRoot + "civic_model_center.png";
@@ -96,7 +97,7 @@ internal sealed class CivicKnowledgeData : IModData
                 "[3][3][4][4][4][4][4][4][4][3][3]   ",
                 "[3][3][3][3][3][3][3][3][3][3][3]   ",
                 "[3][3][3][3][3][3][3][3][3][3][3]   ")
-            .SetInput(stream, 0.2.ToFix64(), 240)
+            .SetInput(stream, (1.0 / ResidentsPerStream).ToFix64(), 240)
             .SetPrefabPath(AssetRoot + "knowledge_commons.prefab")
             .SetCustomIconPath(CommonsIcon)
             .BuildAndAdd();

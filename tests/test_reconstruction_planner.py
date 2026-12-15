@@ -107,8 +107,17 @@ class ReconstructionPlannerTests(unittest.TestCase):
 
 
 class NativePlannerOracleTests(unittest.TestCase):
-        def report(self):
-                return ET.fromstring('''<prototypes ticks_per_second="10" electricity_per_kw="10" percent_hundred_raw="100">
+    def test_mixed_recyclables_keep_the_port_without_a_fixed_quantity(self):
+        root = self.report()
+        marker = ET.SubElement(root.find("machine/recipe"), "output", product="Product_Recyclables", quantity="0")
+        ET.SubElement(root.find("planner/process"), "port", input="false", kind="Loose", products="Product_Recyclables")
+        self.assertEqual(planner_oracle.audit(root)[0], [])
+        marker.set("quantity", "12")
+        with self.assertRaisesRegex(ValueError, "Port without a declared amount"):
+            planner_oracle.audit(root)
+
+    def report(self):
+        return ET.fromstring('''<prototypes ticks_per_second="10" electricity_per_kw="10" percent_hundred_raw="100">
                     <machine id="Host" power_raw="100"><recipe id="Recipe" duration_ticks="600" multiplier="2" power_raw="100">
                         <input product="Feed" quantity="2"/><output product="Part" quantity="1"/><output product="Waste" quantity="1"/>
                     </recipe></machine>
@@ -123,22 +132,22 @@ class NativePlannerOracleTests(unittest.TestCase):
                         </process>
                     </planner></prototypes>''')
 
-        def test_independent_fraction_quote_matches(self):
-                self.assertEqual(planner_oracle.audit(self.report()), ([], 1))
+    def test_independent_fraction_quote_matches(self):
+        self.assertEqual(planner_oracle.audit(self.report()), ([], 1))
 
-        def test_wrong_quotes_and_lost_coproducts_fail(self):
-                for field in ("Hosts", "Attainable", "ActiveHosts", "PeakPower", "IdealAveragePower", "EnergyPerOutput", "maximum_batches"):
-                        root = self.report()
-                        root.find("planner/process/quote").set(field, "99")
-                        self.assertTrue(planner_oracle.audit(root)[0], field)
-                root = self.report()
-                root.find("planner/process/quote/Outputs[@product='Waste']").set("quantity", "0")
-                self.assertTrue(planner_oracle.audit(root)[0])
+    def test_wrong_quotes_and_lost_coproducts_fail(self):
+        for field in ("Hosts", "Attainable", "ActiveHosts", "PeakPower", "IdealAveragePower", "EnergyPerOutput", "maximum_batches"):
+            root = self.report()
+            root.find("planner/process/quote").set(field, "99")
+            self.assertTrue(planner_oracle.audit(root)[0], field)
+        root = self.report()
+        root.find("planner/process/quote/Outputs[@product='Waste']").set("quantity", "0")
+        self.assertTrue(planner_oracle.audit(root)[0])
 
-        def test_binding_multiplier_drift_fails(self):
-                root = self.report()
-                root.find("machine/recipe").set("multiplier", "3")
-                self.assertTrue(any("normalization" in error for error in planner_oracle.audit(root)[0]))
+    def test_binding_multiplier_drift_fails(self):
+        root = self.report()
+        root.find("machine/recipe").set("multiplier", "3")
+        self.assertTrue(any("normalization" in error for error in planner_oracle.audit(root)[0]))
 
 
 if __name__ == "__main__":

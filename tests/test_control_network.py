@@ -135,10 +135,10 @@ class ControlNetworkContractTests(unittest.TestCase):
             standard["construction_parts_iv"],
         )
 
-    def test_twenty_four_controlled_compositions_match_both_owners(self) -> None:
+    def test_controlled_compositions_match_both_owners(self) -> None:
         recipes = CONTROL["consumer_contract"]["recipes"]
-        self.assertEqual(len(recipes), 24)
-        self.assertEqual(len({recipe["stable_id"] for recipe in recipes}), 24)
+        self.assertEqual(len(recipes), 28)
+        self.assertEqual(len({recipe["stable_id"] for recipe in recipes}), 28)
         self.assertEqual({recipe["mode"] for recipe in recipes}, {"integrated"})
         self.assertTrue(
             all(recipe["cancelled_intermediates"] for recipe in recipes)
@@ -149,7 +149,7 @@ class ControlNetworkContractTests(unittest.TestCase):
             recipe["key"]: recipe
             for recipe in CATALOG["integrated_recipes"]
         }
-        self.assertEqual(len(catalog_by_key), 21)
+        self.assertEqual(len(catalog_by_key), 25)
         self.assertEqual(
             set(contract_by_key) - set(catalog_by_key),
             {
@@ -169,10 +169,8 @@ class ControlNetworkContractTests(unittest.TestCase):
                 contract["stream_quantity"],
                 contract["effective_duration_seconds"],
             )
-            self.assertEqual(
-                contract["effective_duration_seconds"],
-                catalog["duration_seconds"],
-            )
+            port_floor = 154 if key == "integrated_uranium_rods" else 0
+            self.assertEqual(contract["effective_duration_seconds"], max(catalog["duration_seconds"], port_floor))
         self.assertEqual(
             {
                 key: contract_by_key[key]["stable_id"]
@@ -190,6 +188,20 @@ class ControlNetworkContractTests(unittest.TestCase):
                 ),
             },
         )
+
+    def test_open_integration_stops_four_operations_early(self) -> None:
+        modes = {row["key"]: row for row in CATALOG["integrated_recipes"]}
+        closed = modes["integrated_electronics3"]
+        opened = modes["integrated_electronics_side_draw"]
+        self.assertEqual(opened["sources"][:-1], closed["sources"][:-1])
+        self.assertEqual(opened["sources"][-1], {"recipe_id": "Electronics3Assembly", "multiplier": 8})
+        self.assertEqual((opened["machine"], opened["duration_seconds"], opened["power_multiplier_percent"]),
+                         ("robotic_components_fab", 120, 100))
+        draws = opened["sources"][-1]["multiplier"]
+        intermediate = opened["sources"][-2]["multiplier"] * 4 - draws * 4
+        self.assertEqual((draws * 2, intermediate), (16, 16))
+        self.assertEqual(2 * draws + intermediate // 2, closed["sources"][-1]["multiplier"] * 2)
+        self.assertEqual(next(owner["output_ports"] for owner in CONTROL["owners"] if owner["key"] == opened["machine"]), 2)
 
     def test_five_directed_refinery_slates_are_stream_controlled(self) -> None:
         expected = {
@@ -318,10 +330,10 @@ class ControlNetworkContractTests(unittest.TestCase):
                 recipe["effective_duration_seconds"],
             )
 
-    def test_eleven_owners_fit_their_bounded_port_shells(self) -> None:
+    def test_twelve_owners_fit_their_bounded_port_shells(self) -> None:
         owners = CONTROL["owners"]
         controlled_recipes = CONTROL["consumer_contract"]["recipes"]
-        self.assertEqual(len(owners), 11)
+        self.assertEqual(len(owners), 12)
         self.assertEqual(
             {owner["key"] for owner in owners},
             {recipe["owner_key"] for recipe in controlled_recipes},
@@ -331,7 +343,10 @@ class ControlNetworkContractTests(unittest.TestCase):
                 owner["input_ports_with_data"],
                 owner["material_input_ports"] + 1,
             )
-            self.assertLessEqual(owner["physical_layout_rows"], 7)
+            if owner["key"] == "autonomous_electronics_integration_complex":
+                self.assertEqual((owner["physical_layout_rows"], owner["input_ports_with_data"], owner["top_side_input_ports"]), (4, 6, 5))
+                continue
+            self.assertLessEqual(owner["physical_layout_rows"], 8 if owner["key"] in {"refinery_complex", "nuclear_fuel_complex"} else 7)
             overflow_inputs = max(
                 0,
                 owner["input_ports_with_data"] - owner["physical_layout_rows"],
@@ -360,9 +375,8 @@ class ControlNetworkContractTests(unittest.TestCase):
                 if owner["right_side_input_ports"] > 0
             },
             {
-                "primary_smelter",
+                "alloy_glass_works",
                 "food_pack_campus",
-                "nuclear_fuel_complex",
                 "robotic_components_fab",
                 "general_manufacturing_fab",
             },
@@ -373,7 +387,7 @@ class ControlNetworkContractTests(unittest.TestCase):
                 for owner in owners
                 if owner.get("top_side_input_ports", 0) > 0
             },
-            {"general_manufacturing_fab": 1},
+            {"general_manufacturing_fab": 1, "autonomous_electronics_integration_complex": 5},
         )
         self.assertEqual(
             {
@@ -422,8 +436,8 @@ class ControlNetworkContractTests(unittest.TestCase):
         gateway_per_minute = Fraction(gateway_rate * 60, gateway_seconds)
 
         self.assertEqual(rate, 60)
-        self.assertEqual(closure["optimized_owner_count"] * rate, 660)
-        self.assertEqual(closure["all_owner_demand_per_minute"], 660)
+        self.assertEqual(closure["optimized_owner_count"] * rate, 720)
+        self.assertEqual(closure["all_owner_demand_per_minute"], 720)
         self.assertEqual(closure["minimum_gateway_count"], 4)
         self.assertEqual(closure["federated_gateway_count"], 2)
         self.assertEqual(200 // rate, closure["access_supported_facilities"])
@@ -448,7 +462,7 @@ class ControlNetworkContractTests(unittest.TestCase):
         )
         federated = closure["federated_topology"]
         local_only = closure["local_only_topology"]
-        self.assertEqual(federated["backbone_consumers"] * rate, 660)
+        self.assertEqual(federated["backbone_consumers"] * rate, 720)
         self.assertEqual(federated["local_consumers"] * rate, 0)
         self.assertEqual(federated["output_capacity_per_minute"], 840)
         self.assertEqual(federated["transport_capacity_per_minute"], 900)

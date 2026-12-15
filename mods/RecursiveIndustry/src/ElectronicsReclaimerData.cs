@@ -25,9 +25,8 @@ internal sealed class ElectronicsReclaimerData : IModData
                 "E#>[5][5][4][4][4][4]   ")
             .SetPrefabPath(BuildingModelPaths.ElectronicsReclaimer)
             .SetCustomIconPath(RecursiveIndustryIcons.ElectronicsReclaimer)
-            .SetMachineSound(VerticalSliceProofLayout.SoundPath)
             .AddSign()
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.SalvageRackI)

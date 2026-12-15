@@ -1,6 +1,56 @@
 Recursive Industry changelog
 ============================
 
+0.33.0a - Island Works (unpublished, new campaigns only)
+-------------------------------------------------------
+
+- Rebuild 55 buildings, including farms, factories and the four early landmarks.
+- Redraw 105 building, product, rack, truck, rail, Fiber and policy icons.
+- Retain the nine recent sites, twelve new symbols and three cargo models.
+- No changes to gameplay, layouts, ports, costs or research.
+
+0.32.0b - Great Works artwork (unpublished, new campaigns only)
+--------------------------------------------------------------
+
+- Repack all nine new buildings and twelve building and product icons.
+- Add three dedicated cargo models. Recipe rows use the actual product icons.
+- No production, research or construction changes.
+
+0.32.0a - The Age of Abundance (unpublished, new campaigns only)
+---------------------------------------------------------------
+
+- Choose one of six uses for a completed Frontier Expansion Project.
+- Add export consignments, two settlement offers, land reclamation, a city
+  supply center, public services, joint science and orbital manufacturing.
+- Show equal-output changes, customer searches and a shared Dossier budget.
+- Add nine original building models and twelve distinct icons.
+
+0.31.0a - Industrial Symbiosis (unpublished, new campaigns only)
+--------------------------------------------------------------
+
+- Share co-products explicitly in combined projects and compare Direct rates.
+- Add integrated crushed-slag concrete, scrap steel and finished titanium alloy.
+- Double Nexus Surge rates at 4 MW, reduce Computing to 256 and spread the
+  Precision Dossier over 216 parts. Recovery quantities and default rates stay.
+- Add the optional Industrial Research Foundry prototype for physical trials.
+- Round Direct transport floors to game ticks, retaining port capacity limits.
+
+0.30.0a - The Second Island (unpublished, new campaigns only)
+-------------------------------------------------------------
+
+- Start planner quotes at one machine. Compare equal output, mix Model
+  suppliers, identify circular dependencies and compare Fiber limits.
+- Add the four-greenhouse Civic example and dual-output Open Integration.
+- Separate planning policies from trucks and local mining from remote mines.
+- Allow earlier Program spending and Mandate research during construction.
+- Add orbital observations without Calibration. The original mission remains.
+
+0.29.0d - Unpublished 0.8.8d compatibility candidate
+---------------------------------------------------
+
+- Use native mixed recyclables, office outputs and entity sound bindings.
+- Do not quote variable recycling as guaranteed output. New campaigns only.
+
 0.29.0a - Breakthroughs and Opportunity Costs (author-test candidate)
 ----------------------------------------------------------
 

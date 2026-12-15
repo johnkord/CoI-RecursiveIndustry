@@ -6,7 +6,96 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### 0.29.0a Breakthroughs and Opportunity Costs
+### 0.33.0a: Island Works
+
+- Rebuild all 55 earlier buildings. Distinguish production lines by their
+  equipment and office tiers by their skylines. Retain signs, crop clearance,
+  two animated vents and native lighting. Fit picking bounds to the new meshes.
+- Redraw all 105 earlier icons, including all rail and truck variants, policy
+  symbols, Fiber, products and racks. Preserve the 0.32.0b additions.
+- Keep the same layouts, gameplay and new-campaign requirement. See the
+  [building and icon proofs](docs/BUILDING_ART.md).
+
+### 0.32.0b: Great Works artwork
+
+- Repack the twelve icons and nine landmarks after the 0.32.0a standalone
+  loader rejected the icon bundle and Foundry prefab. Preserve the original
+  serialized type descriptions and ordered, aligned object records.
+- Add a strapped export crate, handled care case and public book collection
+  for belts and storage. Recipe inputs and outputs use their product icons.
+- No changes to production, costs or unlocks. The subsequent 0.8.8d session
+  registered all 127 bundles without repeating the earlier asset errors.
+
+### 0.32.0a: The Age of Abundance
+
+- Five new uses of a completed Project alongside the construction Nexus. Six
+  parallel research choices; no lifetime or sequential Great Work requirements.
+- Manufacture Harbor Consignments for two reputation-based exchanges. Reclaim
+  land, supply a city, run joint physical trials or return orbital optics.
+- Add staffed preventive care, public learning and gardens. Each has its own
+  physical return. The Knowledge Commons and native clinics remain independent.
+- Compare lost co-products and supply changes at equal output. Find customers
+  and replacements, inspect the Harbor partnership and budget shared Dossiers.
+- Nine original landmarks including a separate Foundry, plus twelve new icons.
+- Local new-campaign draft on 0.8.8d. No migration or standalone claim.
+
+### 0.31.0a: Industrial Symbiosis
+
+- In Combined project, size joint outputs of the same recipe on the same host
+  by the largest required batch rate. Count only unallocated output as surplus.
+- Add integrated concrete from crushed Slag, steel from Iron Scrap and finished
+  Titanium Alloy from molten metals. The Alloy and Glass Works gains Fiber at H.
+- Set the Nexus to 256 Computing. Surge uses 4 MW and delivers 96 Construction
+  Parts IV or 120 Vehicle Parts III per 60 Time. Precision spends one Dossier
+  per 216 parts. Recovery rates and all construction costs remain unchanged.
+- Add optional Industrial Trials research and a staffed Foundry prototype.
+  It reuses the Pilot model and the existing Dossier icon.
+- Compare Direct throughput with the native row. Enforce material capacity to
+  the next tick instead of the next whole second. Integrated billing is unchanged.
+- Requires a new campaign on 0.8.8d. No migration or standalone claim.
+
+### 0.30.0a: The Second Island
+
+- Start the planner at one machine's transport-limited rate. Alternatives share
+  targets by product; combined projects retain individual rates. Add mixed Model
+  supply, named restart loops, separate source and link bounds, and a civic brief.
+- Add Open Integration for simultaneous Electronics III and Electronics II on the
+  Robotic Components Fab. Its extra outlet leaves existing port assignments intact.
+- Split the 216-month road path into Operations Planning (72) and Road Freight
+  (144). Separate local Geological Inference from remote Planetary Extraction.
+- Keep 32 lifetime Programs for Array research but charge 16 at construction.
+  Drop the extra 256-Program research gate. Research the Mandate in parallel
+  with a Project; every Nexus still requires one completed Project.
+- Add a Dossier-only orbital mission. No new save support or release claim.
+
+### 0.29.0d: 0.8.8d compatibility
+
+- Pilot Science and Offices use native mixed recyclables. The planner does not count variable co-products as fixed output.
+- Migrate train graphics and entity sound roles. Retain the original art, costs and IDs.
+- Requires game 0.8.8d. The standalone acceptance check is pending; this is not a public release or a migration promise.
+
+### 0.29.0c Verified 0.8.7d Metadata
+
+- Raise the verified game ceiling to 0.8.7d, Build 619, after a user-confirmed
+  fresh-world startup and strict log audit with both Recursive Industry and Port
+  Planner enabled. No errors or unknown warnings remain.
+- Retain the exact tested 0.29.0b DLL and assets. Update only package metadata
+  and current guidance; runtime version markers remain unchanged. Do not replay
+  the startup check for this metadata-only successor.
+
+### 0.29.0b Build 619 Compatibility
+
+- Target Captain of Industry 0.8.7d, Build 619. Keep the verified manifest
+  ceiling at 0.8.7a until the clean fresh-world startup check passes.
+- Move the four Fiber port LOD-0 mesh/material pairs onto their prefab roots,
+  matching the native asset loader. Preserve geometry, LODs, gameplay, and all
+  unrelated bundles. Add root-extraction negative tests and a scoped asset build.
+- Preserve the exact published 0.29.0a release and its runtime negative evidence.
+  Planner usability polish, balance changes, and save migration are not included.
+
+## [0.29.0a] - 2026-09-28
+
+### Breakthroughs and Opportunity Costs
 
 - Add a read-only in-game reconstruction planner with the full mod Machine
   portfolio, native comparators, exact arithmetic, explicit shared support,
@@ -21,7 +110,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   costing 240 and 720 base months, without a Space Research gate.
 - Complete three original models/icons and the selected footprint/port updates.
   Final bundles, isolated native UI rendering, and form callbacks pass. Fresh-world
-  integrated testing and independent acceptance remain open before publication.
+  integrated testing and independent acceptance remain open. Published unchanged
+  as an experimental prerelease at the author's request.
 
 ## [0.28.0a] - 2026-09-08
 

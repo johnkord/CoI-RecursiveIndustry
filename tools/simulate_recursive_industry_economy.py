@@ -80,6 +80,7 @@ class DossierBank:
     computing: int
     workers: int
     maintenance_t3: int
+    foundries: int = 0
 
 
 @dataclass(frozen=True)
@@ -264,12 +265,17 @@ def package_bank(demand_per_hour: Fraction) -> PackageBank:
     )
 
 
-def dossier_bank(demand_per_hour: Fraction) -> DossierBank:
+def dossier_bank(demand_per_hour: Fraction, *, foundries: int = 0) -> DossierBank:
+    if type(foundries) is not int or foundries < 0:
+        raise ValueError("Foundry count must be a nonnegative integer")
+    pilot_equivalents = ceil_fraction(demand_per_hour / Fraction(PILOT_DOSSIERS_PER_HOUR))
+    if foundries * 6 > pilot_equivalents:
+        raise ValueError("Foundries replace complete blocks of six dedicated Pilot lines")
     if demand_per_hour <= 0:
         return DossierBank(0, 0, 0, 0, 0, Fraction(0), 0, 0, 0)
-    pilots = ceil_fraction(demand_per_hour / Fraction(PILOT_DOSSIERS_PER_HOUR))
+    pilots = pilot_equivalents - foundries * 6
     institutes = ceil_fraction(
-        Fraction(pilots * PILOT_PROGRAMS_PER_HOUR)
+        Fraction(pilot_equivalents * PILOT_PROGRAMS_PER_HOUR)
         / SCIENCE_INSTITUTE_PROGRAMS_PER_HOUR
     )
     model_centers = ceil_fraction(
@@ -287,11 +293,12 @@ def dossier_bank(demand_per_hour: Fraction) -> DossierBank:
         science_institutes=institutes,
         model_centers=model_centers,
         curation_offices=offices,
-        capacity_per_hour=pilots * PILOT_DOSSIERS_PER_HOUR,
-        power_mw=Fraction(pilots * 16 + institutes * 12 + model_centers * 8 + offices * 2, 10),
-        computing=pilots * 8 + institutes * 64 + model_centers * 24,
-        workers=pilots * 80 + institutes * 32 + model_centers * 24 + offices * 80,
-        maintenance_t3=pilots * 8 + institutes * 6 + model_centers * 5 + offices * 2,
+        capacity_per_hour=pilot_equivalents * PILOT_DOSSIERS_PER_HOUR,
+        power_mw=Fraction(pilots * 16 + institutes * 12 + model_centers * 8 + offices * 2, 10) + foundries * 12,
+        computing=pilots * 8 + institutes * 64 + model_centers * 24 + foundries * 256,
+        workers=pilots * 80 + institutes * 32 + model_centers * 24 + offices * 80 + foundries * 180,
+        maintenance_t3=pilots * 8 + institutes * 6 + model_centers * 5 + offices * 2 + foundries * 32,
+        foundries=foundries,
     )
 
 
@@ -301,38 +308,18 @@ def universal_assets(
     optimized_keys: set[str] | None = None,
 ) -> list[Asset]:
     optimized_power_factors: dict[str, Fraction] = {}
-    for recipe in CATALOG["precision_recipes"]:
-        optimized_power_factors[recipe["machine"]] = max(
-            optimized_power_factors.get(recipe["machine"], Fraction(1)),
-            Fraction(2),
-        )
     for recipe in CATALOG["integrated_recipes"]:
         factor = Fraction(recipe.get("power_multiplier_percent", 200), 100)
         optimized_power_factors[recipe["machine"]] = max(
             optimized_power_factors.get(recipe["machine"], Fraction(1)),
             factor,
         )
-    for recipe in CATALOG["authored_recipes"]:
-        factor = Fraction(recipe["power_multiplier_percent"], 100)
-        optimized_power_factors[recipe["machine"]] = max(
-            optimized_power_factors.get(recipe["machine"], Fraction(1)),
-            factor,
-        )
-    precision_owners = {
-        recipe["machine"] for recipe in CATALOG["precision_recipes"]
-    }
-    integrated_owners = {
-        recipe["machine"] for recipe in CATALOG["integrated_recipes"]
-    }
-    authored_owners = {
-        recipe["machine"] for recipe in CATALOG["authored_recipes"]
-    }
     if optimized_keys is None:
-        optimized_keys = (
-            precision_owners | integrated_owners | authored_owners
-            if mode == "optimized"
-            else set()
-        )
+        for recipe in CATALOG["precision_recipes"] + CATALOG["authored_recipes"]:
+            key = recipe["machine"]
+            optimized_power_factors[key] = max(optimized_power_factors.get(key, Fraction(1)),
+                                               Fraction(recipe.get("power_multiplier_percent", 200), 100))
+        optimized_keys = set(optimized_power_factors) if mode == "optimized" else set()
     result = []
     for facility in CATALOG["facilities"]:
         key = facility["key"]
@@ -445,8 +432,8 @@ def core_assets(candidate: Candidate, include_pcc: bool) -> list[Asset]:
         ),
         Asset(
             "Autonomous Construction Nexus",
-            2,
-            scaled_int(2048, scale),
+            4,
+            scaled_int(512, scale),
             0,
             16,
             construction_packages=scaled_int(128, package_scale),
@@ -685,8 +672,8 @@ def control_scenarios(
         ("three_facility_access", "access_fiber", owner_keys[:3], 200, False),
         ("seven_facility_backbone", "backbone_fiber", owner_keys[:7], 450, False),
         ("seven_facility_federated", "backbone_fiber", owner_keys[:7], 450, True),
-        ("all_eleven_optimized", "two_backbone_fibers", owner_keys, 900, False),
-        ("all_eleven_federated", "two_backbone_fibers", owner_keys, 900, True),
+        ("all_owners_optimized", "two_backbone_fibers", owner_keys, 900, False),
+        ("all_owners_federated", "two_backbone_fibers", owner_keys, 900, True),
     )
     results = []
     for name, transport, optimized, transport_capacity, federated in topologies:
@@ -853,6 +840,7 @@ def control_sensitivity_tournament(
                     "direct",
                     optimized_keys=optimized_keys,
                 )
+                assets.extend(legacy_control_assets(candidate, optimized_keys))
                 assets.append(control_gateway_asset(
                     gateway_count,
                     steady_packages,
@@ -950,6 +938,10 @@ def report() -> dict[str, object]:
             for orbital_power_closure in (True, False)
             for result in scenarios(candidate, orbital_power_closure)
         ],
+        "physical_trials_at_60_dossiers_per_hour": {
+            "six_pilots": asdict(dossier_bank(Fraction(60))),
+            "one_foundry": asdict(dossier_bank(Fraction(60), foundries=1)),
+        },
         "industrial_control": {
             "scenarios": [
                 serialize(asdict(result))

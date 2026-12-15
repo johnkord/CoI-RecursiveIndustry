@@ -70,6 +70,14 @@ internal static class PlannerFixture
         PlannerResult cyclic = PlannerCalculator.Calculate(catalog, request, milliseconds: 10000);
         Require(!cyclic.Complete && cyclic.Status.Contains("cyclic") && cyclic.External["Package"] > 0,
             "A support cycle is a labeled boundary, not a free co-product credit.");
+        Require(cyclic.SupplyLoops.Single().SequenceEqual(new[] { "Package", "Model", "Package" }), "Report a named loop in dependency order.");
+        var independent = new PlannerRequest(selections, new Sources { ["Package"] = validator.Key, ["Model"] = cycle.Key },
+            new Amounts { ["Model"] = 1 }, new Amounts(), installedComputing: 1000);
+        PlannerResult safe = PlannerCalculator.Calculate(catalog, independent, milliseconds: 10000);
+        Require(safe.Complete && !safe.SupplyLoops.Any(), "An independently supplied product must break the selected dependency loop.");
+        CheckTrainingSplit();
+        CheckJointOutputs();
+        CheckDecisions();
         var portProcess = new PlannerProcess("Ports", "Recipe", "Ports", "Fixture", 60, 1, 0, 0, 4, true, "",
             new Amounts { ["First"] = 300, ["Second"] = 300 }, new Amounts { ["Output"] = 60 }, new Amounts(), new Amounts(), ports: new[] {
                 new PlannerPort("A", "Countable", true, new[] { "First", "Second" }),
@@ -78,6 +86,20 @@ internal static class PlannerFixture
             "Products sharing one physical port must share its typed throughput.");
         Require(portProcess.MaximumBatches(new Dictionary<string, Exact> { ["Fluid"] = 900 }, () => { }) == 0,
             "Missing unlocked countable transport cannot borrow fluid capacity.");
+        Require(portProcess.SingleHostTarget("Output", new Amounts { ["Countable"] = 450, ["Fluid"] = 900 }) == "45"
+            && portProcess.SingleHostTarget("Output", new Amounts()) == "", "The initial rate must respect shared ports and missing tiers.");
+        var project = new PlannerProcess("Project", "Assemble", "Project", "Fixture", 7200, 1, 0, 0, 1, true, "",
+            new Amounts(), new Amounts { ["Project"] = 1 }, new Amounts(), new Amounts());
+        Require(project.SingleHostTarget("Project", new Amounts()) == "1/120" && project.SingleHostTarget("Unknown", new Amounts()) == "",
+            "A fractional single-host target must not round to the wrong number of plants.");
+        var repair = new PlannerProcess("Reclaimer", "Repair", "Reclaimer", "Fixture", 240, 1000, 0, 12, 1, true, "",
+            new Amounts(), new Amounts { ["Module"] = 4, ["Waste"] = 2 }, new Amounts(), new Amounts());
+        Require(repair.SingleHostTarget("Module", new Amounts()) == "1" && repair.SingleHostTarget("Waste", new Amounts()) == "1/2",
+            "Use the selected output's rate, not the first co-product or a universal target.");
+        var recovery = new PlannerProcess("Recovery", "Shred", "Recovery", "Fixture", 10, 500, 128, 0, 1, true, "",
+            new Amounts { ["Retired"] = 4 }, new Amounts(), new Amounts(), new Amounts(), variableOutput: "Recyclables");
+        Require(recovery.Outputs.Count == 0 && recovery.SingleHostTarget("Recyclables", new Amounts()) == "",
+            "Variable-only bindings can be inspected but cannot produce a numeric target.");
         Require(PlannerCalculator.Calculate(catalog, request, new CancellationToken(true), 10000).Status == "Cancelled", "Cancellation must discard results.");
         Require(PlannerCalculator.Calculate(catalog, request, milliseconds: 0).Status.StartsWith("Incomplete"), "A work limit must not look like a cheap complete result.");
         var detached = new PlannerCatalog(catalog.Values, new Dictionary<string, string>(), Array.Empty<PlannerReference>(),
@@ -109,7 +131,134 @@ internal static class PlannerFixture
             "Temporary cooling demand and dedicated support are not steady-state quantities.");
         Require(cooling.CutoverExtraCapital["Parts"] == 1500 && cooling.CutoverExtraCapital["Rack"] == 2,
             "Extra cutover cooling capital must be counted alongside racks.");
-        Console.WriteLine("PASS: 25 exact planner process, support, and worker checks.");
-        return 25;
+        Console.WriteLine("PASS: 55 exact planner process, support, and worker checks.");
+        return 55;
+    }
+
+    private static void CheckDecisions()
+    {
+        PlannerProcess Row(string name, int period, Amounts inputs, Amounts outputs) =>
+            new(name, name, name, "Fixture", period, 100, 0, 0, 1, true, "", inputs, outputs, new Amounts(), new Amounts());
+        var project = Row("Expansion", 7200, new() { ["Programs"] = 64, ["Dossiers"] = 32 }, new() { ["Project"] = 1 });
+        var array = Row("Array", 720, new() { ["Dossiers"] = 12 }, new() { ["Programs"] = 8 });
+        var civic = Row("Civic", 360, new() { ["Dossiers"] = 1 }, new() { ["Stream"] = 1600 });
+        var pilot = Row("Pilot", 360, new(), new() { ["Dossiers"] = 1 });
+        var foundry = Row("Foundry", 720, new(), new() { ["Dossiers"] = 12 });
+        var campus = Row("Campus", 720, new(), new() { ["Dossiers"] = 24, ["Packages"] = 64 });
+        var metro = Row("City", 180, new() { ["Stream"] = 300, ["Dossiers"] = 1 }, new() { ["Care"] = 24, ["Arts"] = 24 });
+        ScienceBudget Budget(int residents, PlannerProcess lab, int hosts, bool city = false) => new(project, array, civic,
+            "Programs", "Dossiers", "Packages", "Stream", new Exact(residents, 5), metro, "Care", city ? new Exact(residents, 125) : 0,
+            (pilot, 1), (lab, hosts));
+        var shortage = Budget(1000, foundry, 1);
+        Require(shortage.ForPrograms == 96 && shortage.ForProject == 32 && shortage.ForCommons == 15 && shortage.Supply == 140
+            && shortage.Balance == -3 && shortage.ProgramLines == new Exact(4, 5), "Commons shares the repeat Project's science budget.");
+        Require(Budget(800, foundry, 1).Balance == 0 && Budget(0, foundry, 1).Balance == 12, "Civic demand follows population.");
+        var cityBudget = Budget(1000, foundry, 1, true);
+        Require(cityBudget.CivicRate == 300 && cityBudget.CivicCenters.Ceiling() == 2 && cityBudget.ForMetropolis == new Exact(95, 2)
+            && cityBudget.Balance == new Exact(-101, 2), "Care and learning share one batch but both draw on physical science.");
+        Require(Budget(1000, campus, 1).PairedPackages == 640 && Budget(1000, campus, 1).Balance == 117, "Campus Packages require an outlet.");
+        Require(Budget(1000, Row("Custom", 1440, new(), new() { ["Dossiers"] = 18 }), 1).Balance == -33,
+            "Read configured lab yield and duration rather than a fixed rate.");
+        var ore = Row("Ore", 120, new() { ["Ore"] = 192 }, new() { ["Steel"] = 96, ["Slag"] = 72 });
+        var scrap = Row("Scrap", 120, new() { ["Scrap"] = 192 }, new() { ["Steel"] = 96 });
+        var catalog = new[] { ore, scrap }.ToDictionary(row => row.Key);
+        PlannerComparison Compare(PlannerProcess row, int rate)
+        {
+            var targets = new[] { new PlannerProject(row.Key, "Steel", rate) };
+            var request = new PlannerRequest(targets, new Sources(), new Amounts(), new Amounts());
+            return new PlannerComparison(targets, PlannerCalculator.Calculate(catalog, request, milliseconds: 10000));
+        }
+        var first = Compare(ore, 48);
+        var second = Compare(scrap, 48);
+        var change = PlannerDelta.Between(first, second);
+        Require(change.LostOutputs["Slag"] == 36 && change.ExtraInputs["Scrap"] == 96 && change.ReleasedInputs["Ore"] == 96,
+            "Replacing ore steel must reveal the missing aggregate stream.");
+        Require(PlannerDelta.Between(second, first).ExtraOutputs["Slag"] == 36 && PlannerDelta.Between(first, Compare(scrap, 40)) == null,
+            "Only compare alternatives at equal requested output.");
+        second.Result.Status = "Unavailable";
+        Require(PlannerDelta.Between(first, second) == null, "An incomplete quote cannot imply savings.");
+    }
+
+    private static void CheckJointOutputs()
+    {
+        var fab = new PlannerProcess("Fab", "Open", "Fab", "Materials", 120, 2000, 128, 0, 1, true, "",
+            new Amounts { ["Chips"] = 16, ["Stream"] = 120 }, new Amounts { ["II"] = 16, ["III"] = 16 },
+            new Amounts { ["Parts"] = 1000 }, new Amounts { ["Maintenance"] = 14 });
+        var user = Process("Assembly", "Use", new() { ["II"] = 2, ["III"] = 1 }, new() { ["Part"] = 1 });
+        var smelter = Process("Smelter", "OreSteel", new() { ["Stream"] = 60 }, new() { ["Steel"] = 48, ["Slag"] = 36 });
+        var catalog = new[] { fab, user, smelter }.ToDictionary(row => row.Key);
+        PlannerProject Target(string product, int rate) => new(fab.Key, product, rate);
+        PlannerRequest Joint(PlannerProject[] items, bool share = true) => new(items, new Sources(), new Amounts(), new Amounts(),
+            installedComputing: 1000, temporaryComputing: 10, shareOutputs: share);
+        PlannerResult Run(params PlannerProject[] items) => PlannerCalculator.Calculate(catalog, Joint(items), milliseconds: 10000);
+        var matched = new[] { Target("II", 8), Target("III", 8) };
+        var single = Run(matched);
+        Require(single.Complete && single.Processes.Single().Hosts == 1 && single.PeakComputing == 128 && single.External["Stream"] == 60
+            && single.Capital["Parts"] == 1000 && single.Maintenance["Maintenance"] == 14 && single.Residuals.Count == 0,
+            "Matched co-products need one Fab, not two complete installations.");
+        var uneven = Run(Target("III", 3), Target("II", 9));
+        Require(uneven.Processes.Single().Hosts == 2 && uneven.Residuals.Single().Value == 6 && uneven.Residuals.ContainsKey("III")
+            && uneven.CutoverExternal["Chips"] == 9, "Round hosts after finding the maximum batch demand and show the true surplus.");
+        var steel = Run(new PlannerProject(smelter.Key, "Steel", 47), new PlannerProject(smelter.Key, "Slag", 39));
+        Require(steel.Processes.Single().Target == "Slag" && steel.Processes.Single().Hosts == 2 && steel.External["Stream"] == 65
+            && steel.Residuals.Count == 1 && steel.Residuals["Steel"] == 5, "Size by batches per output, not the larger requested quantity.");
+        var repeated = Run(Target("II", 4), Target("III", 8), Target("II", 5));
+        Require(repeated.Processes.Single().Targets["II"] == 9 && repeated.Residuals["III"] == 1, "Repeated demands for one product add before sharing.");
+        var separate = PlannerCalculator.Calculate(catalog, Joint(matched, false), milliseconds: 10000);
+        Require(separate.Processes.Count == 2 && separate.External["Stream"] == 120 && separate.CutoverExternal["Stream"] == 120,
+            "Dedicated installations remain available through cutover.");
+        Require(!Run(Target("II", 1), Target("Unknown", 1)).Complete, "Joining an existing process cannot hide an unknown product.");
+        var request = new PlannerRequest(new[] { new PlannerProject(user.Key, "Part", 4) },
+            new Sources { ["II"] = fab.Key, ["III"] = fab.Key }, new Amounts { ["II"] = 3 }, new Amounts(), installedComputing: 1000);
+        var merged = PlannerCalculator.Calculate(catalog, request, milliseconds: 10000);
+        Require(merged.Support.Single().Hosts == 1 && merged.External["Chips"] == 5 && merged.Residuals["III"] == 1,
+            "Explicit support edges share the binding once after spare allocation.");
+        var detached = new PlannerCatalog(catalog.Values, new Dictionary<string, string>(), Array.Empty<PlannerReference>(),
+            Array.Empty<PlannerRack>(), Array.Empty<PlannerShell>(), Array.Empty<PlannerTransport>());
+        using var work = new PlannerWork();
+        int generation = work.Start(detached, Joint(matched), true, 10000);
+        work.Pending.GetAwaiter().GetResult();
+        Require(work.TryRead(generation, out var combined) && combined.Single().Result.Processes.Single().Hosts == 1, "Combined worker uses joint production.");
+        generation = work.Start(detached, Joint(matched), false, 10000);
+        work.Pending.GetAwaiter().GetResult();
+        Require(work.TryRead(generation, out var alternatives) && alternatives.Count == 2 && alternatives.All(row => row.Result.Residuals.Count == 1),
+            "Alternatives never share their outputs.");
+    }
+
+    private static void CheckTrainingSplit()
+    {
+        var hardware = new PlannerProcess("Training", "Hardware", "Training", "Fixture", 240, 800, 24, 24, 1, true, "",
+            new Amounts { ["Data"] = 8, ["Module"] = 1 }, new Amounts { ["Model"] = 1, ["Spent"] = 1 }, new Amounts(), new Amounts());
+        var adaptation = new PlannerProcess("Training", "Adaptation", "Training", "Fixture", 120, 800, 24, 24, 1, true, "",
+            new Amounts { ["Data"] = 16 }, new Amounts { ["Model"] = 1 }, new Amounts(), new Amounts());
+        var office = new PlannerProcess("Office", "Data", "Office", "Fixture", 120, 200, 0, 80, 1, true, "",
+            new Amounts(), new Amounts { ["Data"] = 16 }, new Amounts(), new Amounts());
+        var science = Process("Science", "Trial", new() { ["Model"] = 1, ["Data"] = 8 }, new() { ["Trials"] = 1 });
+        var validation = Process("Validation", "Packages", new() { ["Model"] = 2 }, new() { ["Packages"] = 1 });
+        var main = Process("Main", "Program", new() { ["Model"] = 4, ["Trials"] = 1, ["Packages"] = 1 }, new() { ["Program"] = 1 });
+        var locked = Process("Locked", "Adaptation", new(), new() { ["Model"] = 1 }, false);
+        var catalog = new[] { hardware, adaptation, office, science, validation, main, locked }.ToDictionary(row => row.Key);
+        var sources = new Sources { ["Model"] = hardware.Key, ["Data"] = office.Key, ["Trials"] = science.Key, ["Packages"] = validation.Key };
+        PlannerRequest Request(int first, int spare = 0, string second = null) => new(
+            new[] { new PlannerProject(main.Key, "Program", new Exact(1, 12)) }, sources,
+            new Amounts { ["Model"] = new Exact(spare, 12) }, new Amounts(), installedComputing: 1000, temporaryComputing: 10,
+            split: new PlannerSupplySplit("Model", new Exact(first, 12), second ?? adaptation.Key));
+        PlannerResult Run(int first, int spare = 0, string second = null) => PlannerCalculator.Calculate(catalog, Request(first, spare, second), milliseconds: 10000);
+        var mixed = Run(3);
+        Require(mixed.Complete && mixed.Support.Single(row => row.Process == office).Hosts == 1 && mixed.Residuals["Spent"] == new Exact(1, 4)
+            && mixed.Support.Single(row => row.Process == adaptation).Requested == new Exact(1, 3), "Split the aggregate seven Models once, then round shared curation.");
+        Require(mixed.CutoverSupport.Single(row => row.Process == office).Hosts == 1 && mixed.CutoverExternal["Module"] == new Exact(1, 4), "Cutover must retain the split.");
+        Require(Run(0).Support.Single(row => row.Process == office).Hosts == 2 && Run(7).Support.Single(row => row.Process == hardware).Hosts == 3,
+            "Both pure routes must match the unsplit host counts.");
+        var withSpare = Run(3, 6);
+        Require(withSpare.SpareUsed["Model"] == new Exact(1, 2) && withSpare.UnusedFirstLimit == new Exact(1, 6)
+            && !withSpare.Support.Any(row => row.Process == adaptation), "Subtract supplied Models once before the first supplier's limit.");
+        Require(!Run(3, second: locked.Key).Complete, "Locked remainder supply cannot be free.");
+        Require(!Run(3, second: hardware.Key).Complete, "A split needs distinct sources.");
+        using var work = new PlannerWork();
+        int generation = work.Start(new PlannerCatalog(catalog.Values, new Dictionary<string, string>(), Array.Empty<PlannerReference>(),
+            Array.Empty<PlannerRack>(), Array.Empty<PlannerShell>(), Array.Empty<PlannerTransport>()), Request(3), false, 10000);
+        work.Pending.GetAwaiter().GetResult();
+        Require(work.TryRead(generation, out var quotes) && quotes.Single().Result.External["Module"] == new Exact(1, 4), "Worker scenarios must keep the split.");
     }
 }

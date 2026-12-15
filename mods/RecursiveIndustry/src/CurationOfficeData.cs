@@ -21,9 +21,8 @@ internal sealed class CurationOfficeData : IModData
             .SetLayout(VerticalSliceProofLayout.Create())
             .SetPrefabPath(BuildingModelPaths.CurationOffice)
             .SetCustomIconPath(RecursiveIndustryIcons.CurationOffice)
-            .SetMachineSound(VerticalSliceProofLayout.SoundPath)
             .AddSign()
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.CurateDataset)

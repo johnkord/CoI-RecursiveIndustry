@@ -2,12 +2,11 @@
 
 ## Current Release Candidate
 
-The 0.28.0a candidate completes a release-focused progression rewrite and bounded
-conversion worksheet. Applications are independent, broad portfolios are smaller,
-and Program reinvestment arrives before major demand. Native source prerequisites
-and Direct recipe locks remain. All original building/world art, recipes, operating
-envelopes, Civic behavior, and Hauler compatibility are retained. Earlier archives
-and the hosted 0.22.0c playtest are preserved.
+The unpublished 0.33.0a candidate gives each completed Project six competing
+destinations. The open design questions are which [Great Works](GREAT_WORKS.md)
+players build first, which old suppliers they retain and whether the extra
+capacity leads to a new use for a real part of their island. See
+[Compatibility](COMPATIBILITY.md) for the published and local versions.
 
 The author reported successful Civic Knowledge use and accepted the initial model
 direction on 0.25.0a. That is scoped feedback, not a persistence or clean-log claim.
@@ -31,11 +30,11 @@ older release archives for players on supported game branches.
 
 ## Later directions
 
-Conditional later work includes bounded planetary stewardship, a manufactured-
-export offer, and an in-game reconstruction comparison UI. The current source
-already includes a bounded offline conversion worksheet.
-None is silently included in the current candidate. A new offer or tool needs
-a distinct unsolved player problem, not merely a place on a feature checklist.
+A possible Reconstruction Yard would offer in-place refits on constrained sites.
+It is not part of this candidate. Before adding it, demonstrate a second useful
+site and prove connection, inventory, cost and saved-state continuity for the
+actual machine family. Farm upgrades do not establish those properties. A new
+trade offer likewise needs a distinct unsolved player problem.
 
 Recirculating aquaculture and insect bioconversion are also deferred. Either must
 earn a native biological entity with growth, care, water, failure, and persistence;

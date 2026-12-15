@@ -36,9 +36,8 @@ internal sealed class AutonomousCapitalFabricationData : IModData
             .SetPrefabPath(BuildingModelPaths.AutonomousCapitalFabricationMatrix)
             .SetCustomIconPath(
                 RecursiveIndustryIcons.AutonomousCapitalFabricationMatrix)
-            .SetMachineSound(AutonomousCapitalFabricationLayout.SoundPath)
             .AddSign()
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.FabricateConstructionParts)

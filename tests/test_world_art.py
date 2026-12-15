@@ -42,6 +42,23 @@ class WorldArtTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 world.validate_records(self.catalog, changed)
 
+    def test_fiber_port_roots_are_required(self) -> None:
+        ports = [row for row in self.manifest["models"] if row["category"] == "fiber" and row["family"].startswith("port")]
+        self.assertEqual(len(ports), 4)
+        for row in ports:
+            row["native_root_mesh_material_extraction"] = True
+        world.validate_records(self.catalog, self.manifest)
+        for port in ports:
+            for value in (None, False):
+                changed = deepcopy(self.manifest)
+                row = next(row for row in changed["models"] if row["key"] == port["key"])
+                if value is None:
+                    row.pop("native_root_mesh_material_extraction")
+                else:
+                    row["native_root_mesh_material_extraction"] = value
+                with self.subTest(key=port["key"], value=value), self.assertRaisesRegex(ValueError, "port root extraction"):
+                    world.validate_records(self.catalog, changed)
+
     def test_uncontrolled_train_animation_fails(self) -> None:
         row = next(row for row in self.manifest["models"] if row["key"] == "autonomous_diesel_locomotive_i")
         row["animation_states"] = [":Main"]

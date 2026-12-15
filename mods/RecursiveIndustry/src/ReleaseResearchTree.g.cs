@@ -58,7 +58,7 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
 
         ResearchNodeProto validatedOperations = registrator.ResearchNodeProtoBuilder
             .Start("Validated Deployment", RecursiveIndustryIds.Research.ValidatedOperations, costMonths: 192)
-            .Description("Validate Models into signed Control Packages. AI Operations I allocates Focus, the Electronics Cell provides local control, and the Reclaimer can refurbish spent accelerators using replacement parts and a test Package. Ordinary manufacturing remains Package-free after commissioning.")
+            .Description("Feed Electronics III from the AI Electronics Cell back to Accelerator Works. The Cell needs Computing, not recurring Packages. Validate Models into Packages for Office Focus or for repairing four spent boards at a time.")
             .AddProductToUnlock(RecursiveIndustryIds.Products.ValidatedControlPackage, addIconToNode: true)
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.AIElectronicsCell, unlockAllRecipes: false)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.ValidateControlPackages)
@@ -73,7 +73,7 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
 
         ResearchNodeProto agenticAcceleration = registrator.ResearchNodeProtoBuilder
             .Start("Agentic Hardware and Operations", RecursiveIndustryIds.Research.AgenticAcceleration, costMonths: 216)
-            .Description("Optional Rack II and Office II improve density. Curation-intensive adaptation, urgent Electronics III, and precision recovery trade data, power, or time against hardware scarcity. Applications do not require this hardware tier.")
+            .Description("Train Models without spending Modules by doubling Datasets and Lab Equipment IV per Model. Hardware training remains available. Also unlocks Rack II, Office II, precision recovery and a faster Electronics III row that saves chips but produces Waste.")
             .AddProductToUnlock(RecursiveIndustryIds.Products.FrontierRackII, addIconToNode: true)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.UpgradeRackIToII)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.SalvageRackI)
@@ -123,13 +123,22 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
 
         ResearchNodeProto systemsIntegration = registrator.ResearchNodeProtoBuilder
             .Start("Systems Integration", RecursiveIndustryIds.Research.SystemsIntegration, costMonths: 288)
-            .Description("Combine Models, Packages, Dossiers, and Electronics IV into Frontier Programs. Programs commission industrial reconstruction and larger projects. Choose the application your island needs; freight and advanced Microchips are not compulsory prerequisites.")
+            .Description("Which district needs relief? Spend Programs on compact factories, free staff on farms or increase research capacity. Each Program needs Models, Packages, Dossiers and Electronics IV. Earlier spending still counts towards later research.")
             .AddProductToUnlock(RecursiveIndustryIds.Products.FrontierProgram, addIconToNode: true)
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.SystemsIntegrationComplex, unlockAllRecipes: false)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.ProduceFrontierProgram)
             .BuildAndAdd();
         systemsIntegration.GridPosition = new Vector2i(192, 10);
         systemsIntegration.AddParent(physicalValidation);
+
+        ResearchNodeProto industrialTrials = registrator.ResearchNodeProtoBuilder
+            .Start("Industrial Trials", RecursiveIndustryIds.Research.IndustrialTrials, costMonths: 300)
+            .Description("Consolidate six Pilot lines into one staffed Industrial Research Foundry. Twelve experiments use the same laboratory goods and titanium per trial. Budget for higher peak power, Computing and a longer first delivery.")
+            .AddMachineToUnlock(RecursiveIndustryIds.Machines.IndustrialResearchFoundry, unlockAllRecipes: false)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.ValidateIndustrialTrials)
+            .BuildAndAdd();
+        industrialTrials.GridPosition = new Vector2i(200, 14);
+        industrialTrials.AddParent(systemsIntegration);
 
         ResearchNodeProto algorithmicCoDesign = registrator.ResearchNodeProtoBuilder
             .Start("Algorithmic Co-design", RecursiveIndustryIds.Research.AlgorithmicCoDesign, costMonths: 240)
@@ -139,16 +148,23 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
         algorithmicCoDesign.GridPosition = new Vector2i(192, 4);
         algorithmicCoDesign.AddParent(physicalValidation);
 
-        ResearchNodeProto recursiveEpochI = registrator.ResearchNodeProtoBuilder
-            .Start("Autonomous Road Freight", RecursiveIndustryIds.Research.RecursiveEpochI, costMonths: 216)
-            .Description("Deploy general autonomous Haulers and fleet/maintenance Focus through native logistics. Heavy freight, amphibious equipment, forestry, and trains are separate choices with their own native technologies.")
-            .AddVehicleToUnlock(RecursiveIndustryIds.Vehicles.AutonomousHauler)
+        ResearchNodeProto operationsPlanning = registrator.ResearchNodeProtoBuilder
+            .Start("Operations Planning", RecursiveIndustryIds.Research.OperationsPlanning, costMonths: 72)
+            .Description("Spend Office Focus on fleet fuel and freight capacity or lower maintenance consumption. Neither policy requires an autonomous truck. Vehicle purchases and native transport technologies remain separate.")
             .AddFocusToUnlock(registrator.PrototypesDb.GetOrThrow<OfficeFocusProto>(RecursiveIndustryIds.Focuses.FleetOptimization))
             .AddFocusToUnlock(registrator.PrototypesDb.GetOrThrow<OfficeFocusProto>(RecursiveIndustryIds.Focuses.PredictiveMaintenance))
             .AddRequirementForLifetimeProduction(RecursiveIndustryIds.Products.ValidatedControlPackage, 8)
             .BuildAndAdd();
+        operationsPlanning.GridPosition = new Vector2i(174, 21);
+        operationsPlanning.AddParent(validatedOperations);
+
+        ResearchNodeProto recursiveEpochI = registrator.ResearchNodeProtoBuilder
+            .Start("Autonomous Road Freight", RecursiveIndustryIds.Research.RecursiveEpochI, costMonths: 144)
+            .Description("Free a road crew with the general autonomous Hauler. The depot, Hydrogen supply, maintenance and road space still matter. Heavy freight, amphibious equipment, forestry and rail remain separate choices.")
+            .AddVehicleToUnlock(RecursiveIndustryIds.Vehicles.AutonomousHauler)
+            .BuildAndAdd();
         recursiveEpochI.GridPosition = new Vector2i(180, 24);
-        recursiveEpochI.AddParent(validatedOperations);
+        recursiveEpochI.AddParent(operationsPlanning);
         ReconstructionResearchPrerequisites.AddNativeOwners(registrator, recursiveEpochI, registrator.PrototypesDb.GetOrThrow<TruckProto>(Ids.Vehicles.TruckT2H), registrator.PrototypesDb.GetOrThrow<VehicleDepotProto>(Ids.Buildings.VehiclesDepotT3));
 
         ResearchNodeProto digitalInfrastructure = registrator.ResearchNodeProtoBuilder
@@ -189,12 +205,14 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
 
         ResearchNodeProto civic = registrator.ResearchNodeProtoBuilder
             .Start("Civic Knowledge Systems", RecursiveIndustryIds.Research.CivicKnowledgeSystems, costMonths: 360)
-            .Description("Supply learning, translation, and public-service access through a staffed Civic Model Center and Knowledge Commons. Uses its own Fiber service and needs no Industrial Control Gateway, Microchip consolidation, orbital program, or planetary megacenter.")
+            .Description("Put freed staff to work in town. Supply the Knowledge Commons on dedicated Civic Fiber, or send Dirt to Public Gardens and collect Compost. Neither needs a Frontier Expansion Project or Industrial Control.")
             .AddProductToUnlock(RecursiveIndustryIds.Products.CivicKnowledgeStream, addIconToNode: true)
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.CivicModelCenter, unlockAllRecipes: false)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.ProvideCivicKnowledge)
             .AddLayoutEntityToUnlock(RecursiveIndustryIds.Settlements.KnowledgeCommons)
+            .AddLayoutEntityToUnlock(RecursiveIndustryIds.Settlements.PublicGardens)
             .AddProtoToUnlock<PopNeedProto>(RecursiveIndustryIds.Settlements.CivicKnowledgeNeed)
+            .AddProtoToUnlock<PopNeedProto>(RecursiveIndustryIds.Settlements.UrbanGreeneryNeed)
             .AddRequirementForLifetimeProduction(RecursiveIndustryIds.Products.ValidatedResearchDossier, 4)
             .AddRequirementForLifetimeProduction(RecursiveIndustryIds.Products.ModelArchive, 16)
             .BuildAndAdd();
@@ -240,10 +258,11 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
 
         ResearchNodeProto materials = registrator.ResearchNodeProtoBuilder
             .Start("Autonomous Mineral Processing", RecursiveIndustryIds.Research.AutonomousMaterialsSystems, costMonths: 300)
-            .Description("Rebuild crushing, milling, cement, concrete, and mineral-product supply. Only these source technologies are prerequisites. Direct and Precision modes remain local; Integrated Concrete requires live control.")
+            .Description("Use Gravel or crushed Slag for integrated concrete. Two full ore-based integrated steel lines supply one such concrete line after crushing. Live control is needed only for integrated production.")
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.ComminutionHub, unlockAllRecipes: false)
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.MineralProductsWorks, unlockAllRecipes: false)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.IntegratedConcrete)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.IntegratedSlagConcrete)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.PrecisionCement)
             .BuildAndAdd();
         materials.GridPosition = new Vector2i(208, 18);
@@ -252,13 +271,15 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
 
         ResearchNodeProto metallurgy = registrator.ResearchNodeProtoBuilder
             .Start("Autonomous Metallurgy and Glass", RecursiveIndustryIds.Research.AutonomousMetallurgy, costMonths: 420)
-            .Description("Rebuild smelting, aluminum, alloys, glass, casting, and finishing. Heavy aluminum processing and lighter materials now have separate power envelopes. Native source equipment and recipe knowledge remain required.")
+            .Description("Choose integrated steel from ore with Slag, or from Iron Scrap without Slag. Alloy and Glass Works can also cast finished Titanium Alloy directly from molten metals and Water. Integrated rows require live control.")
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.PrimarySmelter, unlockAllRecipes: false)
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.FuelSmelter, unlockAllRecipes: false)
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.PrecisionMetalsWorks, unlockAllRecipes: false)
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.AlloyGlassWorks, unlockAllRecipes: false)
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.CastingFinishingWorks, unlockAllRecipes: false)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.IntegratedSteel)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.IntegratedScrapSteel)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.IntegratedTitaniumAlloyCasting)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.PrecisionSteel)
             .BuildAndAdd();
         metallurgy.GridPosition = new Vector2i(216, 18);
@@ -354,6 +375,16 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
         advanced.AddParent(systemsIntegration);
         ReconstructionResearchPrerequisites.AddSources(registrator, advanced, RecursiveIndustryIds.Machines.PrecisionComponentsFab, RecursiveIndustryIds.Machines.RoboticComponentsFab, RecursiveIndustryIds.Machines.GeneralManufacturingFab);
 
+        ResearchNodeProto openIntegration = registrator.ResearchNodeProtoBuilder
+            .Start("Open Integration", RecursiveIndustryIds.Research.OpenIntegration, costMonths: 240)
+            .Description("Keep a customer for Electronics II while integrating Electronics III. The Robotic Components Fab can send 16 of each to separate belts per batch. Both outlets and a live Industrial Control supply are required.")
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.IntegratedElectronicsSideDraw)
+            .BuildAndAdd();
+        openIntegration.GridPosition = new Vector2i(224, 34);
+        openIntegration.AddParent(advanced);
+        openIntegration.AddParent(autonomousElectronicsIntegration);
+        openIntegration.AddParent(industrialControl);
+
         ResearchNodeProto nuclear = registrator.ResearchNodeProtoBuilder
             .Start("Autonomous Nuclear Fuel Systems", RecursiveIndustryIds.Research.AutonomousNuclearOperations, costMonths: 480)
             .Description("Rebuild nuclear fuel preparation, reprocessing, and fabrication after the native nuclear technologies. No orbital Calibration or Space Research is required. Reactor physics, interlocks, power limits, and radioactive waste remain native.")
@@ -402,7 +433,7 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
 
         ResearchNodeProto recursiveSystems = registrator.ResearchNodeProtoBuilder
             .Start("Recursive Systems Integration", RecursiveIndustryIds.Research.RecursiveSystemsIntegration, costMonths: 360)
-            .Description("Invest in the high-capacity Recursive Integration Array while large Program demand is still ahead. Commission it with Programs rather than an endgame Expansion Project. Its greater density and material efficiency retain power, Computing, maintenance, and physical validation obligations.")
+            .Description("Research after producing 32 Frontier Programs, even if already spent. Commission the Array with 16 in stock plus industrial capital. Eight Programs per batch require twelve Dossiers, three times the basic line's batch demand.")
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.RecursiveIntegrationArray, unlockAllRecipes: false)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.ScaleFrontierPrograms)
             .AddRequirementForLifetimeProduction(RecursiveIndustryIds.Products.FrontierProgram, 32)
@@ -413,8 +444,9 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
 
         ResearchNodeProto recursiveEpochIII = registrator.ResearchNodeProtoBuilder
             .Start("Planetary Coordination", RecursiveIndustryIds.Research.RecursiveEpochIII, costMonths: 360)
-            .Description("Consolidate twenty-five Office III equivalents into the 625,000-Focus Planetary Center, and expand extraction/contract coordination. This concentrates 1,024 Computing and recurring Package support. Other industrial and civic applications do not require this megacenter.")
+            .Description("Allocate Focus separately to local mined yield, remote mine output and reserves, or contracts. A fully supplied Center provides 625,000 Focus and needs 1,024 Computing and 64 Packages every 360 Time.")
             .AddLayoutEntityToUnlock(RecursiveIndustryIds.Offices.PlanetaryCoordinationCenter)
+            .AddFocusToUnlock(registrator.PrototypesDb.GetOrThrow<OfficeFocusProto>(RecursiveIndustryIds.Focuses.GeologicalInference))
             .AddFocusToUnlock(registrator.PrototypesDb.GetOrThrow<OfficeFocusProto>(RecursiveIndustryIds.Focuses.PlanetaryExtraction))
             .AddFocusToUnlock(registrator.PrototypesDb.GetOrThrow<OfficeFocusProto>(RecursiveIndustryIds.Focuses.ContractCoordination))
             .AddRequirementForLifetimeProduction(RecursiveIndustryIds.Products.FrontierProgram, 16)
@@ -426,12 +458,13 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
 
         ResearchNodeProto recursiveEpochIV = registrator.ResearchNodeProtoBuilder
             .Start("Orbital Industry", RecursiveIndustryIds.Research.RecursiveEpochIV, costMonths: 480)
-            .Description("Support orbital science, fabrication, and crew provisions after native space capabilities. Calibration opens beamed power as one option. Planetary Focus expansion, terrestrial nuclear processing, and freight specialization are separate decisions.")
+            .Description("Support orbital fabrication and crew provisioning. Commission beamed power with missions producing Dossiers and Calibration, or keep science running with observation-only missions producing Dossiers.")
             .AddProductToUnlock(RecursiveIndustryIds.Products.OrbitalPowerCalibration, addIconToNode: true)
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.OrbitalMissionComplex, unlockAllRecipes: false)
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.OrbitalFabricationFab, unlockAllRecipes: false)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.IntegratedCrewSupplies)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.RunOrbitalScienceCampaign)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.RunOrbitalObservation)
             .AddFocusToUnlock(registrator.PrototypesDb.GetOrThrow<OfficeFocusProto>(RecursiveIndustryIds.Focuses.OrbitalLiftCoordination))
             .AddRequirementForLifetimeProduction(RecursiveIndustryIds.Products.FrontierProgram, 64)
             .AddRequirementForMinSpaceStationTier(SpaceStationProto.RESEARCH_TIER_FROM)
@@ -454,19 +487,28 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
 
         ResearchNodeProto recursiveEpochV = registrator.ResearchNodeProtoBuilder
             .Start("Frontier Megaprojects", RecursiveIndustryIds.Research.RecursiveEpochV, costMonths: 600)
-            .Description("Combine sustained Program production with station hardware and construction capital into a Frontier Expansion Project. Use the earlier Integration Array when it serves remaining demand. No beamed-power research or island reset is required.")
+            .Description("Spend 64 Programs to build the Complex, then 64 per Expansion Project plus Dossiers, parts and station hardware. Choose a destination while the first runs: construction, trade, land, public services, research or orbital optics. Beamed power is optional.")
             .AddProductToUnlock(RecursiveIndustryIds.Products.FrontierExpansionProject, addIconToNode: true)
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.FrontierProjectComplex, unlockAllRecipes: false)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.AssembleFrontierExpansionProject)
-            .AddRequirementForLifetimeProduction(RecursiveIndustryIds.Products.FrontierProgram, 256)
             .SetRequireSpacePoints()
             .BuildAndAdd();
         recursiveEpochV.GridPosition = new Vector2i(240, 10);
         recursiveEpochV.AddParent(recursiveEpochIV);
 
+        ResearchNodeProto orbitalOptics = registrator.ResearchNodeProtoBuilder
+            .Start("Return Precision Optics", RecursiveIndustryIds.Research.OrbitalOptics, costMonths: 216)
+            .Description("Spend one Project on orbital manufacturing. Save a quarter of the polishing inputs with station parts and fuel. Each shipment returns Lenses and Sapphire Wafers together.")
+            .AddMachineToUnlock(RecursiveIndustryIds.Machines.OrbitalManufacturingInitiative, unlockAllRecipes: false)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.ReturnOrbitalOptics)
+            .SetRequireSpacePoints()
+            .BuildAndAdd();
+        orbitalOptics.GridPosition = new Vector2i(248, 2);
+        orbitalOptics.AddParent(recursiveEpochV);
+
         ResearchNodeProto recursiveProjectEfficiency = registrator.ResearchNodeProtoBuilder
             .Start("Frontier Construction Mandate", RecursiveIndustryIds.Research.RecursiveProjectEfficiency, costMonths: 216)
-            .Description("Commission an Autonomous Construction Nexus with an Expansion Project. Choose Surge, Precision, or Recovery according to throughput, material, and recycling pressure. Program reinvestment is available earlier through Recursive Systems Integration.")
+            .Description("Research while the first Expansion Project is in production. Each Nexus still costs one physical Project. Choose fast production, more parts per batch with a Dossier, or lower virgin demand with Recyclables.")
             .AddMachineToUnlock(RecursiveIndustryIds.Machines.AutonomousConstructionNexus, unlockAllRecipes: false)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.ProduceRecursiveConstructionParts4)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.ProducePrecisionConstructionParts4)
@@ -474,11 +516,64 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.ProduceRecursiveVehicleParts3)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.ProducePrecisionVehicleParts3)
             .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.RecoverVehicleParts3)
-            .AddRequirementForLifetimeProduction(RecursiveIndustryIds.Products.FrontierExpansionProject, 1)
             .SetRequireSpacePoints()
             .BuildAndAdd();
         recursiveProjectEfficiency.GridPosition = new Vector2i(248, 10);
         recursiveProjectEfficiency.AddParent(recursiveEpochV);
+
+        ResearchNodeProto harborCompact = registrator.ResearchNodeProtoBuilder
+            .Start("Harbor Compact", RecursiveIndustryIds.Research.HarborCompact, costMonths: 216)
+            .Description("Spend one Project to export surplus parts and household goods through an existing Cargo Depot. Settlement 4 offers recovered iron at reputation 2 and copper at 4. Protect a domestic parts reserve.")
+            .AddProductToUnlock(RecursiveIndustryIds.Products.HarborConsignment, addIconToNode: true)
+            .AddMachineToUnlock(RecursiveIndustryIds.Machines.InternationalIndustrialHarbor, unlockAllRecipes: false)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.PackHarborConsignments)
+            .BuildAndAdd();
+        harborCompact.GridPosition = new Vector2i(248, 18);
+        harborCompact.AddParent(recursiveEpochV);
+        harborCompact.AddParent(registrator.PrototypesDb.GetOrThrow<ResearchNodeProto>(Ids.Research.CargoDepot3));
+        harborCompact.AddParent(registrator.PrototypesDb.GetOrThrow<ResearchNodeProto>(Ids.Research.HouseholdGoods));
+
+        ResearchNodeProto reclamation = registrator.ResearchNodeProtoBuilder
+            .Start("Reclaim Building Land", RecursiveIndustryIds.Research.GrandReclamation, costMonths: 216)
+            .Description("Spend one Project to turn Rock and Compost into dumpable Dirt. Divert half the Rock to Gravel if scrap steel displaced the Slag that supplied your concrete plant.")
+            .AddMachineToUnlock(RecursiveIndustryIds.Machines.GrandReclamationWorks, unlockAllRecipes: false)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.ReclaimTopsoil)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.ReclaimTopsoilAndGravel)
+            .BuildAndAdd();
+        reclamation.GridPosition = new Vector2i(248, 26);
+        reclamation.AddParent(recursiveEpochV);
+        reclamation.AddParent(registrator.PrototypesDb.GetOrThrow<ResearchNodeProto>(Ids.Research.OrganicFertilizer));
+        reclamation.AddParent(registrator.PrototypesDb.GetOrThrow<ResearchNodeProto>(Ids.Research.ConcreteAdvanced));
+
+        ResearchNodeProto nationalResearch = registrator.ResearchNodeProtoBuilder
+            .Start("Consolidate Research", RecursiveIndustryIds.Research.NationalResearch, costMonths: 216)
+            .Description("Spend one Project on a National Research Campus. Consolidate staffing and supply Dossiers and Packages in the same campaign. A full output can stop both departments.")
+            .AddMachineToUnlock(RecursiveIndustryIds.Machines.NationalResearchCampus, unlockAllRecipes: false)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.JointResearchCampaign)
+            .BuildAndAdd();
+        nationalResearch.GridPosition = new Vector2i(248, 34);
+        nationalResearch.AddParent(recursiveEpochV);
+
+        ResearchNodeProto metropolis = registrator.ResearchNodeProtoBuilder
+            .Start("Invest in Public Life", RecursiveIndustryIds.Research.MetropolitanDevelopment, costMonths: 216)
+            .Description("Spend one Project to supply preventive care and public collections. Health requires real medical supplies. Civic Fiber supports arts and learning, which return curated data.")
+            .AddProductToUnlock(RecursiveIndustryIds.Products.PreventiveCareParcel, addIconToNode: true)
+            .AddProductToUnlock(RecursiveIndustryIds.Products.PublicCollection, addIconToNode: true)
+            .AddMachineToUnlock(RecursiveIndustryIds.Machines.MetropolitanDevelopment, unlockAllRecipes: false)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.PreparePreventiveCare)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.PreparePublicCollections)
+            .AddRecipeToUnlock(RecursiveIndustryIds.Recipes.SupplyMetropolis)
+            .AddLayoutEntityToUnlock(RecursiveIndustryIds.Settlements.PreventiveCareCenter)
+            .AddLayoutEntityToUnlock(RecursiveIndustryIds.Settlements.ArtsAndLearningHall)
+            .AddProtoToUnlock<PopNeedProto>(RecursiveIndustryIds.Settlements.PreventiveCareNeed)
+            .AddProtoToUnlock<PopNeedProto>(RecursiveIndustryIds.Settlements.PublicLearningNeed)
+            .BuildAndAdd();
+        metropolis.GridPosition = new Vector2i(248, 42);
+        metropolis.AddParent(recursiveEpochV);
+        metropolis.AddParent(civic);
+        metropolis.AddParent(registrator.PrototypesDb.GetOrThrow<ResearchNodeProto>(Ids.Research.MedicalSupplies3));
+        metropolis.AddParent(registrator.PrototypesDb.GetOrThrow<ResearchNodeProto>(Ids.Research.ConsumerElectronics));
+        metropolis.AddParent(registrator.PrototypesDb.GetOrThrow<ResearchNodeProto>(Ids.Research.Hospital));
 
         ResearchNodeProto autonomousHeavyEquipment = registrator.ResearchNodeProtoBuilder
             .Start("Autonomous Heavy Freight and Mining", RecursiveIndustryIds.Research.AutonomousHeavyLogistics, costMonths: 240)
@@ -636,7 +731,7 @@ internal sealed class ReleaseResearchTree : IResearchNodesData
             ReconstructionResearchPrerequisites.AddNativeOwners(registrator, captainsRail, registrator.PrototypesDb.GetOrThrow<LocomotiveProto>(IdsTrainsDlc.LocomotiveT1Captains));
         }
 
-        Log.Info("RecursiveIndustry: RELEASE_RESEARCH_REGISTERED version=0.29.0a nodes_max=51 native_recipe_locks=true");
+        Log.Info("RecursiveIndustry: RELEASE_RESEARCH_REGISTERED version=0.33.0a nodes_max=59 native_recipe_locks=true");
     }
 
     private static long CoDesignCost(long baseCost, int level)

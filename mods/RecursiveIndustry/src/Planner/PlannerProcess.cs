@@ -25,15 +25,17 @@ internal sealed class PlannerProcess
     internal IReadOnlyDictionary<string, Exact> Maintenance { get; }
     internal IReadOnlyList<string> StartOutputs { get; }
     internal IReadOnlyList<PlannerPort> Ports { get; }
+    internal string VariableOutput { get; }
 
     internal PlannerProcess(string hostId, string recipeId, string name, string section,
         Exact duration, Exact powerKw, int computing, int workers, int area, bool available,
         string unlocks, IDictionary<string, Exact> inputs, IDictionary<string, Exact> outputs,
         IDictionary<string, Exact> capital, IDictionary<string, Exact> maintenance,
-        IEnumerable<string> startOutputs = null, IEnumerable<PlannerPort> ports = null)
+        IEnumerable<string> startOutputs = null, IEnumerable<PlannerPort> ports = null, string variableOutput = null)
     {
         if (duration <= 0 || powerKw < 0 || computing < 0 || workers < 0 || area < 0
-            || outputs.Count == 0 || inputs.Values.Any(value => value <= 0) || outputs.Values.Any(value => value <= 0))
+            || (outputs.Count == 0 && string.IsNullOrWhiteSpace(variableOutput))
+            || inputs.Values.Any(value => value <= 0) || outputs.Values.Any(value => value <= 0))
             throw new ArgumentException("Invalid process declaration.");
         HostId = hostId;
         RecipeId = recipeId;
@@ -52,10 +54,31 @@ internal sealed class PlannerProcess
         Maintenance = Freeze(maintenance);
         StartOutputs = Array.AsReadOnly((startOutputs ?? Array.Empty<string>()).ToArray());
         Ports = Array.AsReadOnly((ports ?? Array.Empty<PlannerPort>()).ToArray());
+        VariableOutput = variableOutput;
     }
 
     internal static IReadOnlyDictionary<string, Exact> Freeze(IDictionary<string, Exact> values) =>
         new ReadOnlyDictionary<string, Exact>(new Dictionary<string, Exact>(values, StringComparer.Ordinal));
+
+    internal string SingleHostTarget(string product, IReadOnlyDictionary<string, Exact> capacities)
+    {
+        Exact rate = SingleHostRate(product, capacities);
+        return rate > 0 && rate <= 1000000000 ? rate.ToString() : string.Empty;
+    }
+
+    internal Exact SingleHostRate(string product, IReadOnlyDictionary<string, Exact> capacities)
+    {
+        if (!Outputs.TryGetValue(product, out Exact quantity)) return 0;
+        int remaining = 128;
+        try
+        {
+            return quantity * MaximumBatches(capacities, () =>
+            {
+                if (--remaining < 0) throw new PlannerLimitException("Select an explicit rate for this port layout.");
+            });
+        }
+        catch (PlannerLimitException) { return 0; }
+    }
 
     internal Exact MaximumBatches(IReadOnlyDictionary<string, Exact> capacities, Action checkBudget)
     {
@@ -101,16 +124,23 @@ internal sealed class PlannerProcess
         return maximum;
     }
 
-    internal ProcessQuote Quote(string target, Exact requested, Exact maximumBatchesPer60)
+    internal ProcessQuote Quote(string target, Exact requested, Exact maximumBatchesPer60) =>
+        QuoteTargets(new Dictionary<string, Exact> { [target] = requested }, maximumBatchesPer60);
+
+    internal ProcessQuote QuoteTargets(IDictionary<string, Exact> targets, Exact maximumBatchesPer60)
     {
-        if (!Outputs.TryGetValue(target, out Exact quantity) || requested <= 0 || requested > 1000000000)
+        if (targets.Count == 0 || targets.Any(pair => !Outputs.ContainsKey(pair.Key) || pair.Value <= 0 || pair.Value > 1000000000))
             throw new ArgumentException("Invalid target output.");
+        string target = targets.Keys.OrderByDescending(product => targets[product] / Outputs[product])
+            .ThenBy(product => product, StringComparer.Ordinal).First();
+        Exact requested = targets[target];
+        Exact quantity = Outputs[target];
         Exact batchesPer60 = Exact.Min(60 / Duration, maximumBatchesPer60);
         if (batchesPer60 <= 0) throw new ArgumentException("No compatible transport capacity.");
         Exact outputPerHost = quantity * batchesPer60;
         int hosts = (requested / outputPerHost).Ceiling();
         Exact requiredBatches = requested / quantity;
-        return new ProcessQuote(this, target, requested, hosts, outputPerHost * hosts,
+        return new ProcessQuote(this, target, targets, hosts, outputPerHost * hosts,
             requiredBatches * Duration / 60,
             Inputs.ToDictionary(row => row.Key, row => row.Value * requiredBatches),
             Outputs.ToDictionary(row => row.Key, row => row.Value * requiredBatches));
@@ -128,15 +158,17 @@ internal sealed class ProcessQuote
     internal Exact PeakPower => Process.PowerKw * Hosts;
     internal Exact IdealAveragePower => Process.PowerKw * ActiveHosts;
     internal Exact EnergyPerOutput => IdealAveragePower * 60 / Requested;
+    internal IReadOnlyDictionary<string, Exact> Targets { get; }
     internal IReadOnlyDictionary<string, Exact> Inputs { get; }
     internal IReadOnlyDictionary<string, Exact> Outputs { get; }
 
-    internal ProcessQuote(PlannerProcess process, string target, Exact requested, int hosts, Exact attainable,
+    internal ProcessQuote(PlannerProcess process, string target, IDictionary<string, Exact> targets, int hosts, Exact attainable,
         Exact activeHosts, IDictionary<string, Exact> inputs, IDictionary<string, Exact> outputs)
     {
         Process = process;
         Target = target;
-        Requested = requested;
+        Targets = PlannerProcess.Freeze(targets);
+        Requested = Targets[target];
         Hosts = hosts;
         Attainable = attainable;
         ActiveHosts = activeHosts;

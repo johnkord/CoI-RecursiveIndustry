@@ -19,13 +19,18 @@ def amounts(element: ET.Element, tag: str, multiplier: Fraction = Fraction(1)) -
     return result
 
 
-def port_bound(process: ET.Element, capacities: dict[str, Fraction]) -> Fraction:
+def port_bound(process: ET.Element, capacities: dict[str, Fraction], variable_recycling: bool = False) -> Fraction:
     maximum = 60 / Fraction(process.get("Duration"))
     for side, is_input in (("Inputs", "true"), ("Outputs", "false")):
         vector = amounts(process, side)
         ports = [(set(next(csv.reader([port.get("products")]))), capacities.get(port.get("kind"), Fraction()))
                  for port in process.findall("port") if port.get("input") == is_input]
-        products = sorted({product for members, _ in ports for product in members})
+        products = {product for members, _ in ports for product in members}
+        if variable_recycling and side == "Outputs":
+            products.discard("Product_Recyclables")
+        if not products.issubset(vector):
+            raise ValueError("Port without a declared amount: " + ", ".join(sorted(products - vector.keys())))
+        products = sorted(products)
         if len(products) > 16:
             raise ValueError("Oracle port component exceeds its explicit 16-product limit")
         for count in range(1, len(products) + 1):
@@ -53,7 +58,11 @@ def audit(root: ET.Element) -> tuple[list[str], int]:
         machine, recipe = native[key]
         inputs = amounts(process, "Inputs")
         outputs = amounts(process, "Outputs")
-        if inputs != amounts(recipe, "input", Fraction(recipe.get("multiplier"))) or outputs != amounts(recipe, "output", Fraction(recipe.get("multiplier"))):
+        expected_outputs = amounts(recipe, "output", Fraction(recipe.get("multiplier")))
+        variable_recycling = expected_outputs.get("Product_Recyclables") == 0
+        if variable_recycling:
+            del expected_outputs["Product_Recyclables"]
+        if inputs != amounts(recipe, "input", Fraction(recipe.get("multiplier"))) or outputs != expected_outputs:
             errors.append("Binding vector normalization: " + key)
         duration = Fraction(recipe.get("duration_ticks")) / Fraction(root.get("ticks_per_second"))
         if duration != Fraction(process.get("Duration")):
@@ -62,7 +71,7 @@ def audit(root: ET.Element) -> tuple[list[str], int]:
         expected_power = raw_power.numerator // raw_power.denominator / Fraction(root.get("electricity_per_kw"))
         if expected_power != Fraction(process.get("PowerKw")):
             errors.append("Native rounded recipe power: " + key)
-        maximum = port_bound(process, capacities)
+        maximum = port_bound(process, capacities, variable_recycling)
         for quote in process.findall("quote"):
             count += 1
             requested = Fraction(quote.get("requested"))

@@ -109,7 +109,7 @@ internal sealed class AutonomousIndustrialVehiclesData : IModData
             WithCustomIcon(
                 source.Graphics,
                 RecursiveIndustryIcons.AutonomousAmphibiousHauler),
-            source.ProductType));
+            source.ProductType)).WithSoundsFrom(registrator, source.Id);
     }
 
     private static ExcavatorProto RegisterExcavator(
@@ -154,7 +154,7 @@ internal sealed class AutonomousIndustrialVehiclesData : IModData
                 WithCustomIcon(source.Graphics, iconPath),
                 source.NextTier,
                 source.VehicleQuotaCost,
-                source.MaxMiningOceanDepth));
+                source.MaxMiningOceanDepth)).WithSoundsFrom(registrator, source.Id);
     }
 
     private static TreeHarvesterProto RegisterLargeTreeHarvester(
@@ -193,7 +193,7 @@ internal sealed class AutonomousIndustrialVehiclesData : IModData
             source.NextTier,
             WithCustomIcon(
                 source.Graphics,
-                RecursiveIndustryIcons.AutonomousLargeTreeHarvester)));
+                RecursiveIndustryIcons.AutonomousLargeTreeHarvester))).WithSoundsFrom(registrator, source.Id);
     }
 
     private static TreePlanterProto RegisterTreePlanter(
@@ -234,7 +234,7 @@ internal sealed class AutonomousIndustrialVehiclesData : IModData
             source.NextTier,
             WithCustomIcon(
                 source.Graphics,
-                RecursiveIndustryIcons.AutonomousTreePlanter)));
+                RecursiveIndustryIcons.AutonomousTreePlanter))).WithSoundsFrom(registrator, source.Id);
     }
 
     private static bool SupportsTruckProduct(ProductProto product) =>
@@ -325,8 +325,8 @@ internal sealed class AutonomousIndustrialVehiclesData : IModData
             source.RearContactPtsOffset,
             source.DustParticles,
             source.ExhaustParticlesSpec,
-            source.EngineSoundPath,
-            source.MovementSoundPath,
+            engineSoundPath: string.Empty,
+            movementSoundPath: string.Empty,
             "cabin",
             "track_left",
             "track_right",
@@ -335,8 +335,8 @@ internal sealed class AutonomousIndustrialVehiclesData : IModData
             source.IdleStateName,
             "cabin/boom/stick/bucket",
             "payload",
-            source.DigSounds,
-            source.DumpSounds,
+            digSounds: ImmutableArray<string>.Empty,
+            dumpSounds: ImmutableArray<string>.Empty,
             Option<string>.Some(iconPath),
             source.CabinAngleCompensation);
 
@@ -350,8 +350,8 @@ internal sealed class AutonomousIndustrialVehiclesData : IModData
             source.RearContactPtsOffset,
             source.DustParticles,
             source.ExhaustParticlesSpec,
-            source.EngineSoundPath,
-            source.MovementSoundPath,
+            engineSoundPath: string.Empty,
+            movementSoundPath: string.Empty,
             source.SteeringWheelsSubmodelPaths,
             source.WheelDiameter,
             source.StaticWheelsSubmodelPaths,
@@ -370,8 +370,8 @@ internal sealed class AutonomousIndustrialVehiclesData : IModData
             source.RearContactPtsOffset,
             source.DustParticles,
             source.ExhaustParticlesSpec,
-            source.EngineSoundPath,
-            source.MovementSoundPath,
+            engineSoundPath: string.Empty,
+            movementSoundPath: string.Empty,
             "cabin",
             "track_left",
             "track_right",
@@ -399,8 +399,8 @@ internal sealed class AutonomousIndustrialVehiclesData : IModData
             source.RearContactPtsOffset,
             source.DustParticles,
             source.ExhaustParticlesSpec,
-            source.EngineSoundPath,
-            source.MovementSoundPath,
+            engineSoundPath: string.Empty,
+            movementSoundPath: string.Empty,
             "cabin",
             "track_left",
             "track_right",

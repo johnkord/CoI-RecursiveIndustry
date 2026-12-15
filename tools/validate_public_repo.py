@@ -188,8 +188,7 @@ def validate_manifest(errors: list[str], root: Path) -> None:
         "primary_dlls": ["RecursiveIndustry.dll"],
         "mod_dependencies": ["COI-TrainsDlc >= 1.0.0"],
         "optional_mod_dependencies": ["COI-SupporterDlc >= 1.1.0"],
-        "min_game_version": "0.8.7a",
-        "max_verified_game_version": "0.8.7a",
+        "min_game_version": "0.8.8d",
     }
     for key, value in expected.items():
         if manifest.get(key) != value:
@@ -277,8 +276,8 @@ def validate_file_identity(
 
 def validate_asset_manifests(errors: list[str], root: Path) -> None:
     manifests = sorted((root / "art" / "RecursiveIndustry").rglob("asset-manifest.json"))
-    if len(manifests) != 6:
-        errors.append(f"expected six public asset manifests, found {len(manifests)}")
+    if len(manifests) != 7 or root / "art/RecursiveIndustry/Abundance/asset-manifest.json" not in manifests:
+        errors.append(f"expected seven public asset manifests including Abundance, found {len(manifests)}")
     for path in manifests:
         try:
             manifest = load_json(path)
@@ -368,8 +367,8 @@ def validate_ui_icon_contract(errors: list[str], root: Path) -> None:
     review = manifest.get("visual_review", {})
     if review.get("status") != "PASS_STATIC_PROOF_REVIEW":
         errors.append("UI icon static proof review is not passed")
-    if review.get("runtime_status") != "OPEN_SUCCESSOR_0.29.0A":
-        errors.append("UI icon runtime review must target the 0.29.0a successor")
+    if manifest.get("art_version") != "0.33.0a" or review.get("runtime_status") != "OPEN_SUCCESSOR_0.33.0A":
+        errors.append("UI icon runtime review must target the 0.33.0a Island Works successor")
     if review.get("tested_sizes_px") != [24, 32, 48]:
         errors.append("UI icon proof must cover 24, 32, and 48 pixels")
     if review.get("backgrounds") != ["light", "dark"]:
@@ -407,6 +406,8 @@ def validate_source_contract(errors: list[str], root: Path) -> None:
         "UniversalIndustryCatalog.g.cs",
         "UniversalIndustryData.cs",
         "WorldExchangeData.cs",
+        "GreatWorksData.cs",
+        "MetropolitanData.cs",
         "AdaptiveAgrifoodData.cs",
         "RecursiveIndustryIds.Farms.cs",
         "CompanionAnimalCareData.cs",

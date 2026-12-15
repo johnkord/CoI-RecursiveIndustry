@@ -28,6 +28,24 @@ public static partial class RecursiveIndustryIds
         public static readonly MachineID PilotScienceComplex =
             Ids.Machines.CreateId("RecursiveIndustry_PilotScienceComplex");
 
+        public static readonly MachineID IndustrialResearchFoundry =
+            Ids.Machines.CreateId("RecursiveIndustry_IndustrialResearchFoundry");
+
+        public static readonly MachineID InternationalIndustrialHarbor =
+            Ids.Machines.CreateId("RecursiveIndustry_InternationalIndustrialHarbor");
+
+        public static readonly MachineID GrandReclamationWorks =
+            Ids.Machines.CreateId("RecursiveIndustry_GrandReclamationWorks");
+
+        public static readonly MachineID NationalResearchCampus =
+            Ids.Machines.CreateId("RecursiveIndustry_NationalResearchCampus");
+
+        public static readonly MachineID OrbitalManufacturingInitiative =
+            Ids.Machines.CreateId("RecursiveIndustry_OrbitalManufacturingInitiative");
+
+        public static readonly MachineID MetropolitanDevelopment =
+            Ids.Machines.CreateId("RecursiveIndustry_MetropolitanDevelopment");
+
         public static readonly MachineID SystemsIntegrationComplex =
             Ids.Machines.CreateId("RecursiveIndustry_SystemsIntegrationComplex");
 

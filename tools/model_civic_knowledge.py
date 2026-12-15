@@ -79,7 +79,8 @@ def audit(root: Path = ROOT) -> list[str]:
     source = "".join((root / "mods/RecursiveIndustry/src/CivicKnowledgeData.cs").read_text(encoding="utf-8").split())
     for token in (
         "newDataProductProto(", "healthGiven:null", "1.2.Upoints()", ".Workers(40).MaintenanceT3(6)",
-        ".Workers(12).MaintenanceT2(4)", ".SetInput(stream,0.2.ToFix64(),240)",
+        ".Workers(12).MaintenanceT2(4)", "constintResidentsPerStream=5;",
+        ".SetInput(stream,(1.0/ResidentsPerStream).ToFix64(),240)",
         ".SetComputingConsumption(Computing.FromTFlops(128))", ".BindTo(center,360.Seconds())",
         ".AddOutput(1600,streamId)", ".WithCommonInputPorts(", ".WithCommonOutputPorts((streamId,\"X\"))",
         "CIVIC_KNOWLEDGE_REGISTERED",

@@ -96,8 +96,17 @@ public static partial class RecursiveIndustryIds
         public static readonly RecipeID IntegratedConcrete =
             Ids.Recipes.CreateId("RecursiveIndustry_IntegratedConcrete");
 
+        public static readonly RecipeID IntegratedSlagConcrete =
+            Ids.Recipes.CreateId("RecursiveIndustry_IntegratedSlagConcrete");
+
         public static readonly RecipeID IntegratedSteel =
             Ids.Recipes.CreateId("RecursiveIndustry_IntegratedSteel");
+
+        public static readonly RecipeID IntegratedScrapSteel =
+            Ids.Recipes.CreateId("RecursiveIndustry_IntegratedScrapSteel");
+
+        public static readonly RecipeID IntegratedTitaniumAlloyCasting =
+            Ids.Recipes.CreateId("RecursiveIndustry_IntegratedTitaniumAlloyCasting");
 
         public static readonly RecipeID IntegratedMechanicalParts =
             Ids.Recipes.CreateId("RecursiveIndustry_IntegratedMechanicalParts");
@@ -143,6 +152,9 @@ public static partial class RecursiveIndustryIds
 
         public static readonly RecipeID IntegratedElectronics3 =
             Ids.Recipes.CreateId("RecursiveIndustry_IntegratedElectronics3");
+
+        public static readonly RecipeID IntegratedElectronicsSideDraw =
+            Ids.Recipes.CreateId("RecursiveIndustry_IntegratedElectronicsSideDraw");
 
         public static readonly RecipeID IntegratedElectronics4 =
             Ids.Recipes.CreateId("RecursiveIndustry_IntegratedElectronics4");

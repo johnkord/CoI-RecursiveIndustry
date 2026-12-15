@@ -58,6 +58,8 @@ def validate_records(catalog: dict, manifest: dict) -> None:
             require(set(row["required_renderers"]) == {f"DataCenter_Rack{index}" for index in range(1, 5)}, "Native rack panels lost: " + key)
         if spec["category"] == "fiber":
             require(row["native_mesh_material_extraction"], "Native Fiber extraction unverified: " + key)
+            if spec["family"].startswith("port"):
+                require(row.get("native_root_mesh_material_extraction") is True, "Native Fiber port root extraction unverified: " + key)
         if spec["category"] in ("vehicle", "train", "attachment"):
             require(row["native_rig_contract"], "Native rig contract missing: " + key)
             require(row["sampled_animation_motion"] == bool(row["animation_states"]), "Native animation motion unverified: " + key)

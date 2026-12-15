@@ -1,21 +1,41 @@
 # Compatibility
 
-Version 0.28.0a is the published playtest. The unpublished 0.29.0a worktree changes
-selected power classes, recipes, research, footprints, and adds a read-only planner.
-It is an author-test candidate, not stable publication. No old archive, hosted
-release, or save is rewritten by this work.
+Version 0.29.0a is the published experimental playtest. **0.33.0a is an unpublished
+new-campaign candidate for 0.8.8d (Steam build 26535502).** It inherits the mixed
+recyclables, Office, train graphics and sound changes of 0.29.0d. It changes the
+research tree, Focus ownership, Fab and Alloy layouts, Nexus and planner. It adds
+the Great Works, new service and trade cargo, and a distinct Foundry. Standalone interaction,
+strict game-log review and independent acceptance remain separate. No maximum
+verified game version is declared ahead of that standalone check.
 
-The installed 0.8.7d game (Steam build 25332973) passes scoped API, native value,
+The 0.32.0a sandbox failed to load the new icon bundle and Foundry prefab.
+The 0.32.0b session on Build 633 registered all 127 bundles without either
+error and received positive visual feedback. This does not establish rendering
+of every asset. The 0.33.0a redesign retains the newer additions but replaces
+the earlier models and icons. Its own standalone visual review remains open.
+
+The historical 0.29.0c
+metadata-only successor retains the exact startup-tested 0.29.0b DLL and artwork,
+including the four corrected Fiber port prefab roots. Gameplay and planner behavior
+are unchanged. No old archive, hosted release, or save is rewritten by this work.
+
+The previous 0.8.7d game (Build 619, Steam build 25332973) passed scoped API, native value,
 compilation, registration, and planner arithmetic checks. Final assets and isolated
-native UI rendering also pass, but do not prove fresh-world startup. The manifest ceiling
-remains 0.8.7a until the required compatibility evidence is complete.
+native UI rendering also pass. A 0.29.0a world loaded on this game and produced a
+planner quote, but its log contained six Fiber root mesh/material errors. That is
+negative evidence, not a clean compatibility pass. The corrected four assets pass
+root extraction and LOD checks. The completed 0.29.0b fresh-world session with Port
+Planner enabled passes the strict log audit with zero errors and two known vanilla
+warnings. Version 0.29.0c therefore declares 0.8.7d as the verified ceiling without
+rebuilding. Selected-building planner interaction and independent acceptance remain open.
 
 ## Supported environment
 
 | Component | Support |
 | --- | --- |
-| Captain of Industry | 0.8.7a, Build 614 exact successor target |
-| Manifest minimum | 0.8.7a |
+| Verified game ceiling (0.33.0a) | Not yet declared |
+| Last standalone artwork observation | 0.32.0b on 0.8.8d, Build 633 |
+| Manifest minimum (0.33.0a) | 0.8.8d |
 | Trains expansion | Required, 1.0.0 or newer |
 | Supporter edition | Optional, 1.1.0 or newer |
 | Runtime platform | Windows game build |
@@ -28,12 +48,12 @@ controlling paths as Build 613. The 0.22.0b DLL and ZIP also reproduce
 byte-for-byte against Build 614, and the author continued a long gameplay review
 across the update. Version 0.22.0c raises the exact manifest ceiling to 0.8.7a
 without changing gameplay. That hosted release's evidence remains separate from
-the 0.28.0a playtest and unfinished 0.29.0a worktree. Supporter/no-Supporter
+the 0.29.0a playtest and 0.29.0c compatibility successor. Supporter/no-Supporter
 registration results must be bound to each candidate separately.
 
 ## Saves
 
-Version 0.29.0a changes layouts and research levels and remains new-campaign-only.
+Start 0.33.0a in a new campaign. Do not load earlier playtest saves into it.
 The planner's session comparisons are not serialized into the game save.
 
 Enable Recursive Industry when creating a new campaign. Adding it to or removing

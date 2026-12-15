@@ -10,9 +10,9 @@ internal static class CountableProductGraphics
     public static CountableProductProto.Gfx WithCustomModel(
         CountableProductProto source,
         string iconPath,
-        string modelKey)
+        string modelKey,
+        string root = "Assets/RecursiveIndustry/World/")
     {
-        const string root = "Assets/RecursiveIndustry/World/";
         if (source.Graphics.PrefabsPath.HasValue)
         {
             return new CountableProductProto.Gfx(
@@ -44,35 +44,10 @@ internal static class CountableProductGraphics
             source.Graphics.StorageRackYawDegrees);
     }
 
-    public static CountableProductProto.Gfx WithCustomIcon(
-        CountableProductProto source,
-        string iconPath)
+    public static CountableProductProto.Gfx AbundanceCargo(CountableProductProto source, string key)
     {
         if (source.Graphics.PrefabsPath.HasValue)
-        {
-            return new CountableProductProto.Gfx(
-                source.Graphics.PrefabsPath.Value,
-                Option<string>.Some(iconPath),
-                source.Graphics.PackingMode,
-                source.Graphics.AllowPackingNoise,
-                source.Graphics.MeshFamily,
-                source.Graphics.Size,
-                source.Graphics.ShadowMinPpm);
-        }
-
-        if (!source.Graphics.MeshFamily.HasValue)
-        {
-            throw new InvalidOperationException(
-                $"Source product '{source.Id}' has neither prefab nor mesh-family graphics.");
-        }
-
-        return new CountableProductProto.Gfx(
-            iconPath,
-            source.Graphics.MeshFamily.Value,
-            source.Graphics.Textures,
-            source.Graphics.CustomLodMeshes,
-            source.Graphics.PackingModeOverride,
-            source.Graphics.Size,
-            source.Graphics.StorageRackYawDegrees);
+            throw new InvalidOperationException("Expected mesh-family cargo for " + source.Id);
+        return WithCustomModel(source, AbundanceArt.Icon(key), key, "Assets/RecursiveIndustry/AbundanceCargo/");
     }
 }

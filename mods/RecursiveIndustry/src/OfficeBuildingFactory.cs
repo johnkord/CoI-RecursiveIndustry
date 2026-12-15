@@ -66,7 +66,7 @@ internal static class OfficeBuildingFactory
             costsTemplate.MapToEntityCosts(registrator),
             powerKw.Kw(),
             new ProductQuantity(controlPackage, new Quantity(packageQuantity)),
-            new ProductQuantity(recyclables, new Quantity(packageQuantity)),
+            recyclables,
             inputBuffer.Quantity(),
             outputBuffer.Quantity(),
             360.Seconds(),

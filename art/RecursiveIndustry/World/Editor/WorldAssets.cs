@@ -67,6 +67,7 @@ public static partial class WorldAssets
         public bool readable_meshes;
         public bool root_collider;
         public bool native_mesh_material_extraction;
+        public bool native_root_mesh_material_extraction;
         public string[] cargo_meshes;
         public string[] cargo_textures;
         public string cargo_import_preview;
@@ -180,7 +181,7 @@ public static partial class WorldAssets
     }
     private static MeshRenderer Attach(GameObject root,string path,Geometry geometry,Material material,string assetName)
     {
-        Transform node=EnsurePath(root.transform,path);
+        Transform node=string.IsNullOrEmpty(path)?root.transform:EnsurePath(root.transform,path);
         Mesh mesh=Persist(geometry.Mesh(assetName),Root+"/"+assetName+".asset");
         node.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
         MeshRenderer renderer=node.gameObject.AddComponent<MeshRenderer>();
@@ -206,7 +207,9 @@ public static partial class WorldAssets
             Geometry geometry=spec.category=="cargo"?Cargo(spec,lod):spec.category=="fiber"?Fiber(spec,lod):Rack(spec,lod);
             if(spec.category=="cargo" || spec.category=="fiber" && spec.family!="flow" && spec.family!="flow_glass") BakeCargoUvs(geometry);
             string name=spec.key+"_lod"+lod;
-            MeshRenderer renderer=Attach(root,"visual_"+(lod==0?32:lod==1?16:lod==2?8:lod==3?4:1)+"ppm_LOD"+lod,geometry,material,name);
+            string node=spec.category=="fiber" && spec.family.StartsWith("port",StringComparison.Ordinal) && lod==0
+                ?string.Empty:"visual_"+(lod==0?32:lod==1?16:lod==2?8:lod==3?4:1)+"ppm_LOD"+lod;
+            MeshRenderer renderer=Attach(root,node,geometry,material,name);
             levels.Add(new LOD(lod==0?0.22f:lod==1?0.10f:lod==2?0.04f:lod==3?0.016f:0.003f,new Renderer[] {renderer}));
             if(spec.category=="cargo")
             {
@@ -474,21 +477,7 @@ public static partial class WorldAssets
                 if(prefab.transform.Find(path)?.GetComponent<MeshRenderer>()==null) throw new InvalidOperationException("Missing native controlled renderer "+model.key+":"+path);
             if(model.root_collider && prefab.GetComponent<Collider>()==null) throw new InvalidOperationException("Missing root collider: "+model.key);
             if(model.category=="vehicle" || model.category=="train" || model.category=="attachment") ValidateDynamic(prefab,model);
-            if(model.category=="fiber")
-            {
-                for(int lod=0;lod<model.triangles_per_lod.Length;lod++)
-                {
-                    GameObject node=prefab.GetComponentsInChildren<MeshRenderer>().Single(renderer=>renderer.name.EndsWith("LOD"+lod,StringComparison.Ordinal)).gameObject;
-                    if(!InstancingUtils.TryGetSharedMatMesh(node,true,out Mesh mesh,out Material material,out string extractionError))
-                        throw new InvalidOperationException("Native Fiber extraction failed: "+model.key+" "+extractionError);
-                    var copied=new Material(Shader.Find("Standard"));
-                    InstancingUtils.CopyTextures(copied,material);
-                    if(copied.GetTexture("_MainTex")==null || mesh.vertexCount==0)
-                        throw new InvalidOperationException("Native Fiber texture/mesh contract missing: "+model.key);
-                    UnityEngine.Object.DestroyImmediate(copied);
-                }
-                model.native_mesh_material_extraction=true;
-            }
+            if(model.category=="fiber") ValidateFiber(prefab,model);
             foreach(string path in model.cargo_meshes)
             {
                 GameObject imported=loaded.Select(bundle=>bundle.LoadAsset<GameObject>(path)).FirstOrDefault(asset=>asset!=null);

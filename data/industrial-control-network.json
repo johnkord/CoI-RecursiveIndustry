@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "candidate_version": "0.29.0a",
+  "candidate_version": "0.33.0a",
   "game": {
     "display_version": "0.8.7a",
     "build": 614
@@ -193,7 +193,7 @@
   "consumer_contract": {
     "stream_units_per_active_second": 1,
     "stream_units_per_active_minute": 60,
-    "universal_catalog_recipe_count": 21,
+    "universal_catalog_recipe_count": 25,
     "authored_legacy_recipe_count": 3,
     "concurrent_demand_basis": "one active recipe per owner",
     "minimum_transport_tier": "access_fiber",
@@ -201,6 +201,18 @@
       {
         "key": "integrated_concrete",
         "stable_id": "Recipe_RecursiveIndustry_IntegratedConcrete",
+        "mode": "integrated",
+        "owner_key": "mineral_products_works",
+        "effective_duration_seconds": 120,
+        "stream_quantity": 120,
+        "power_multiplier_percent": 100,
+        "cancelled_intermediates": [
+          "Cement"
+        ]
+      },
+      {
+        "key": "integrated_slag_concrete",
+        "stable_id": "Recipe_RecursiveIndustry_IntegratedSlagConcrete",
         "mode": "integrated",
         "owner_key": "mineral_products_works",
         "effective_duration_seconds": 120,
@@ -221,6 +233,31 @@
         "cancelled_intermediates": [
           "Molten Iron",
           "Molten Steel"
+        ]
+      },
+      {
+        "key": "integrated_scrap_steel",
+        "stable_id": "Recipe_RecursiveIndustry_IntegratedScrapSteel",
+        "mode": "integrated",
+        "owner_key": "primary_smelter",
+        "effective_duration_seconds": 120,
+        "stream_quantity": 120,
+        "power_multiplier_percent": 70,
+        "cancelled_intermediates": [
+          "Molten Iron",
+          "Molten Steel"
+        ]
+      },
+      {
+        "key": "integrated_titanium_alloy_casting",
+        "stable_id": "Recipe_RecursiveIndustry_IntegratedTitaniumAlloyCasting",
+        "mode": "integrated",
+        "owner_key": "alloy_glass_works",
+        "effective_duration_seconds": 64,
+        "stream_quantity": 64,
+        "power_multiplier_percent": 270,
+        "cancelled_intermediates": [
+          "Molten Titanium Alloy"
         ]
       },
       {
@@ -416,8 +453,8 @@
         "stable_id": "Recipe_RecursiveIndustry_IntegratedUraniumRods",
         "mode": "integrated",
         "owner_key": "nuclear_fuel_complex",
-        "effective_duration_seconds": 120,
-        "stream_quantity": 120,
+        "effective_duration_seconds": 154,
+        "stream_quantity": 154,
         "power_multiplier_percent": 800,
         "cancelled_intermediates": [
           "Yellowcake",
@@ -436,6 +473,19 @@
           "Electronics",
           "PCB",
           "Electronics II"
+        ]
+      },
+      {
+        "key": "integrated_electronics_side_draw",
+        "stable_id": "Recipe_RecursiveIndustry_IntegratedElectronicsSideDraw",
+        "mode": "integrated",
+        "owner_key": "robotic_components_fab",
+        "effective_duration_seconds": 120,
+        "stream_quantity": 120,
+        "power_multiplier_percent": 100,
+        "cancelled_intermediates": [
+          "Electronics",
+          "PCB"
         ]
       },
       {
@@ -497,7 +547,7 @@
         "owner_key": "autonomous_electronics_integration_complex",
         "effective_duration_seconds": 120,
         "stream_quantity": 120,
-        "power_multiplier_percent": 100,
+        "power_multiplier_percent": 200,
         "cancelled_intermediates": [
           "Electronics",
           "PCB"
@@ -510,7 +560,7 @@
         "owner_key": "autonomous_capital_fabrication_matrix",
         "effective_duration_seconds": 80,
         "stream_quantity": 80,
-        "power_multiplier_percent": 100,
+        "power_multiplier_percent": 200,
         "cancelled_intermediates": [
           "Construction Parts",
           "Construction Parts II"
@@ -662,18 +712,18 @@
     },
     {
       "key": "primary_smelter",
-      "material_input_ports": 7,
-      "input_ports_with_data": 8,
+      "material_input_ports": 5,
+      "input_ports_with_data": 6,
       "output_ports": 5,
       "physical_layout_rows": 7,
-      "right_side_input_ports": 1
+      "right_side_input_ports": 0
     },
     {
       "key": "refinery_complex",
       "material_input_ports": 5,
       "input_ports_with_data": 6,
       "output_ports": 7,
-      "physical_layout_rows": 7,
+      "physical_layout_rows": 8,
       "right_side_input_ports": 0
     },
     {
@@ -702,19 +752,19 @@
     },
     {
       "key": "nuclear_fuel_complex",
-      "material_input_ports": 7,
-      "input_ports_with_data": 8,
-      "output_ports": 6,
-      "physical_layout_rows": 7,
-      "right_side_input_ports": 1
+      "material_input_ports": 5,
+      "input_ports_with_data": 6,
+      "output_ports": 4,
+      "physical_layout_rows": 8,
+      "right_side_input_ports": 0
     },
     {
       "key": "robotic_components_fab",
-      "material_input_ports": 8,
-      "input_ports_with_data": 9,
-      "output_ports": 1,
+      "material_input_ports": 7,
+      "input_ports_with_data": 8,
+      "output_ports": 2,
       "physical_layout_rows": 7,
-      "right_side_input_ports": 2,
+      "right_side_input_ports": 1,
       "top_side_input_ports": 0
     },
     {
@@ -732,8 +782,9 @@
       "material_input_ports": 5,
       "input_ports_with_data": 6,
       "output_ports": 1,
-      "physical_layout_rows": 7,
-      "right_side_input_ports": 0
+      "physical_layout_rows": 4,
+      "right_side_input_ports": 0,
+      "top_side_input_ports": 5
     },
     {
       "key": "autonomous_capital_fabrication_matrix",
@@ -743,6 +794,14 @@
       "output_ports": 1,
       "physical_layout_rows": 5,
       "right_side_input_ports": 0
+    },
+    {
+      "key": "alloy_glass_works",
+      "material_input_ports": 5,
+      "input_ports_with_data": 6,
+      "output_ports": 2,
+      "physical_layout_rows": 5,
+      "right_side_input_ports": 1
     }
   ],
   "direct_contract": {
@@ -804,11 +863,11 @@
     "key": "federatedDeployment"
   },
   "capacity_closure": {
-    "optimized_owner_count": 11,
-    "all_owner_demand_per_minute": 660,
+    "optimized_owner_count": 12,
+    "all_owner_demand_per_minute": 720,
     "minimum_gateway_count": 4,
     "federated_gateway_count": 2,
-    "steady_state_packages_per_hour": "1320/7",
+    "steady_state_packages_per_hour": "1440/7",
     "unconstrained_gateway_packages_per_hour": 240,
     "validator_capacity_packages_per_hour": 160,
     "access_supported_facilities": 3,
@@ -818,12 +877,12 @@
     "federated_topology": {
       "backbone_gateway_count": 2,
       "local_gateway_count": 0,
-      "backbone_consumers": 11,
+      "backbone_consumers": 12,
       "local_consumers": 0,
       "output_capacity_per_minute": 840,
       "transport_capacity_per_minute": 900,
       "packages_per_hour_at_full_output": 240,
-      "steady_state_packages_per_hour": "1320/7",
+      "steady_state_packages_per_hour": "1440/7",
       "power_mw": 5,
       "computing": 512,
       "workers": 8,
@@ -834,7 +893,7 @@
       "output_capacity_per_minute": 840,
       "transport_capacity_per_minute": 900,
       "packages_per_hour_at_full_output": 240,
-      "steady_state_packages_per_hour": "1320/7",
+      "steady_state_packages_per_hour": "1440/7",
       "power_mw": 4,
       "computing": 1024,
       "workers": 16,
@@ -842,12 +901,12 @@
     },
     "package_scale_up": {
       "selected_mature_core_packages_per_hour": 408,
-      "industrial_control_packages_per_hour": "1320/7",
-      "mature_core_with_control_packages_per_hour": "4176/7",
+      "industrial_control_packages_per_hour": "1440/7",
+      "mature_core_with_control_packages_per_hour": "4296/7",
       "mature_core_with_control_standard_validators": 4,
       "mature_core_with_control_dense_capacity_per_hour": 640,
       "planetary_center_packages_per_hour": 640,
-      "mature_core_center_control_packages_per_hour": "8656/7",
+      "mature_core_center_control_packages_per_hour": "8776/7",
       "mature_core_center_control_standard_validators": 8,
       "mature_core_center_control_dense_capacity_per_hour": 1280
     },

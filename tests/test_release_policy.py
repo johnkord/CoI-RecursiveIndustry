@@ -17,6 +17,18 @@ class ReleasePolicyTests(unittest.TestCase):
     def test_current_candidate_policy_passes(self):
         self.assertEqual(audit(), [])
 
+    def test_compatibility_requires_current_target_without_premature_ceiling(self):
+        for field, value in (("version", "0.8.8"), ("steam_build", "25332973"), ("fresh_world_validation", "passed")):
+            policy = copy.deepcopy(self.policy)
+            policy["compatibility_target"][field] = value
+            with self.subTest(field=field):
+                self.assertTrue(validate(policy, self.manifest))
+        policy = copy.deepcopy(self.policy)
+        policy["game"]["maximum_verified"] = "0.8.7a"
+        policy["game"]["build"] = 614
+        manifest = {**self.manifest, "max_verified_game_version": "0.8.7a"}
+        self.assertTrue(validate(policy, manifest))
+
     def test_metadata_and_art_version_drift_are_rejected(self):
         for field, value in (("candidate_version", "9.0.0"), ("retained_art_versions", {"world": "9.0.0"})):
             policy = copy.deepcopy(self.policy)

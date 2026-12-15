@@ -25,9 +25,8 @@ internal sealed class AIElectronicsCellData : IModData
             .SetLayout(VerticalSliceProofLayout.Create(includeThirdInput: false))
             .SetPrefabPath(BuildingModelPaths.AIElectronicsCell)
             .SetCustomIconPath(RecursiveIndustryIcons.AiElectronicsCell)
-            .SetMachineSound(VerticalSliceProofLayout.SoundPath)
             .AddSign()
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.PrecisionElectronics3)

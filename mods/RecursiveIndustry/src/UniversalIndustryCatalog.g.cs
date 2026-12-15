@@ -872,6 +872,14 @@ internal static class UniversalIndustryCatalog
             powerMultiplierPercent: 100,
             sources: new[] { new UniversalSourceRecipeSpec("CementProductionGas", 1), new UniversalSourceRecipeSpec("ConcreteMixingGravel", 2) }),
         new UniversalIntegratedRecipeSpec(
+            RecursiveIndustryIds.Recipes.IntegratedSlagConcrete,
+            "Integrated Slag Concrete",
+            "mineral_products_works",
+            batchScale: 6,
+            durationSeconds: 120,
+            powerMultiplierPercent: 100,
+            sources: new[] { new UniversalSourceRecipeSpec("CementProductionGas", 1), new UniversalSourceRecipeSpec("ConcreteMixingSlag", 2) }),
+        new UniversalIntegratedRecipeSpec(
             RecursiveIndustryIds.Recipes.IntegratedSteel,
             "Integrated Steel Cell",
             "primary_smelter",
@@ -879,6 +887,22 @@ internal static class UniversalIndustryCatalog
             durationSeconds: 120,
             powerMultiplierPercent: 100,
             sources: new[] { new UniversalSourceRecipeSpec("IronSmeltingArc", 2), new UniversalSourceRecipeSpec("SteelSmeltingT2", 1), new UniversalSourceRecipeSpec("SteelCastingCooled", 2) }),
+        new UniversalIntegratedRecipeSpec(
+            RecursiveIndustryIds.Recipes.IntegratedScrapSteel,
+            "Integrated Scrap Steel",
+            "primary_smelter",
+            batchScale: 6,
+            durationSeconds: 120,
+            powerMultiplierPercent: 70,
+            sources: new[] { new UniversalSourceRecipeSpec("IronSmeltingArcScrap", 2), new UniversalSourceRecipeSpec("SteelSmeltingT2", 1), new UniversalSourceRecipeSpec("SteelCastingCooled", 2) }),
+        new UniversalIntegratedRecipeSpec(
+            RecursiveIndustryIds.Recipes.IntegratedTitaniumAlloyCasting,
+            "Integrated Titanium Alloy Casting",
+            "alloy_glass_works",
+            batchScale: 2,
+            durationSeconds: 64,
+            powerMultiplierPercent: 270,
+            sources: new[] { new UniversalSourceRecipeSpec("TitaniumAlloyMixing", 2), new UniversalSourceRecipeSpec("TitaniumAlloyCastingT2", 9) }),
         new UniversalIntegratedRecipeSpec(
             RecursiveIndustryIds.Recipes.IntegratedMechanicalParts,
             "Integrated Mechanical Parts",
@@ -999,6 +1023,14 @@ internal static class UniversalIndustryCatalog
             durationSeconds: 120,
             powerMultiplierPercent: 100,
             sources: new[] { new UniversalSourceRecipeSpec("ElectronicsAssembly", 4), new UniversalSourceRecipeSpec("PCBAssembly", 6), new UniversalSourceRecipeSpec("Electronics2Assembly", 12, "AssemblyRoboticT2"), new UniversalSourceRecipeSpec("Electronics3Assembly", 12) }),
+        new UniversalIntegratedRecipeSpec(
+            RecursiveIndustryIds.Recipes.IntegratedElectronicsSideDraw,
+            "Open Integration: Electronics III and II",
+            "robotic_components_fab",
+            batchScale: 1,
+            durationSeconds: 120,
+            powerMultiplierPercent: 100,
+            sources: new[] { new UniversalSourceRecipeSpec("ElectronicsAssembly", 4), new UniversalSourceRecipeSpec("PCBAssembly", 6), new UniversalSourceRecipeSpec("Electronics2Assembly", 12, "AssemblyRoboticT2"), new UniversalSourceRecipeSpec("Electronics3Assembly", 8) }),
         new UniversalIntegratedRecipeSpec(
             RecursiveIndustryIds.Recipes.IntegratedElectronics4,
             "Integrated Precision Electronics IV",

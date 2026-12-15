@@ -273,7 +273,7 @@ internal sealed class AutonomousTrainsData : IModData
             source.IgnoreFuelCostDuringConstruction,
             source.LocoTypeDigit,
             source.OnlyAllowedAtFront,
-            source.OnlyAllowedAtRear));
+            source.OnlyAllowedAtRear)).WithSoundsFrom(registrator, source.Id);
     }
 
     private static void RegisterNuclearConsist(
@@ -372,7 +372,7 @@ internal sealed class AutonomousTrainsData : IModData
             source.IgnoreFuelCostDuringConstruction,
             source.LocoTypeDigit,
             onlyAllowedAtFront,
-            onlyAllowedAtRear));
+            onlyAllowedAtRear)).WithSoundsFrom(registrator, source.Id);
 
     private static TenderWagonProto RegisterTender(
         ProtoRegistrator registrator,
@@ -411,7 +411,7 @@ internal sealed class AutonomousTrainsData : IModData
             source.RequiresAlignment,
             source.IgnoreFuelCostDuringConstruction,
             allowedAtFront,
-            source.OnlyAllowedAtRear));
+            source.OnlyAllowedAtRear)).WithSoundsFrom(registrator, source.Id);
     }
 
     private static EntityCosts WithAutonomousHardware(
@@ -484,14 +484,7 @@ internal sealed class AutonomousTrainsData : IModData
             source.ThrottleAnimationSpeedIdle,
             source.ThrottleAnimationSpeedFullPower,
             source.AlterLocoAtAnimPercent,
-            string.IsNullOrEmpty(source.SignMeshPrefix) ? source.SignMeshPrefix : "sign",
-            new LocoSoundSpecs(
-                source.MotionSoundSpec,
-                source.BrakingSoundSpec,
-                source.StoppedSoundSpec,
-                source.EngineIdleSoundSpec,
-                source.EngineMovingSoundSpec,
-                source.HornSoundSpec));
+            string.IsNullOrEmpty(source.SignMeshPrefix) ? source.SignMeshPrefix : "sign");
 
     private static TenderWagonProto.Gfx WithCustomIcon(
         TenderWagonProto.Gfx source,
@@ -514,10 +507,6 @@ internal sealed class AutonomousTrainsData : IModData
             source.RearCarConnectorSize,
             "wheel_",
             source.ExhaustParticlesSpec,
-            new TrainCarSoundSpecs(
-                source.MotionSoundSpec,
-                source.BrakingSoundSpec,
-                source.StoppedSoundSpec),
             string.IsNullOrEmpty(source.PileObjectPath) ? source.PileObjectPath : "payload",
             string.IsNullOrEmpty(source.AnimationStateName) ? source.AnimationStateName : "Main",
             source.PileTextureParams);

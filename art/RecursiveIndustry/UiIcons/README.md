@@ -1,7 +1,10 @@
 # Recursive Industry UI icons
 
-This directory contains original icon source and reviewed exports for later
-products, machines, offices, vehicles, trains, power entities, and Focus policies.
+Island Works supplies 94 later product, machine, office, vehicle, train,
+power and Focus symbols. The [generator](../../../tools/island_icons.py)
+and [art build instructions](../../../docs/BUILDING_ART.md) also cover eight
+Foundation and three Civic icons. The original Unity manifests describe the
+templates, not the current pixels.
 
 - `masters/`: high-resolution source images.
 - `exports/`: reviewed 512x512 RGBA Unity imports.

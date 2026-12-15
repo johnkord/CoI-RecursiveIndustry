@@ -77,13 +77,81 @@ class BreakthroughTests(unittest.TestCase):
 
     def test_new_unlocks_are_in_the_selected_branches(self):
         nodes = {row["key"]:row for row in load_research()["nodes"]}
-        self.assertEqual(len(nodes),51)
+        self.assertEqual(len(nodes),59)
+        self.assertEqual(nodes["openIntegration"]["parents"], ["advanced", "autonomousElectronicsIntegration", "industrialControl"])
+        self.assertEqual(nodes["openIntegration"]["unlock"], {"recipes": ["IntegratedElectronicsSideDraw"]})
         self.assertIn("RemanufactureAcceleratorModules",nodes["validatedOperations"]["unlock"]["recipes"])
         self.assertIn("LocalDeploymentController",nodes["industrialControl"]["unlock"]["machines"])
         self.assertEqual(nodes["efficientWaterProcessing"]["parents"],["utilities"])
         self.assertNotIn("lifetime",nodes["efficientWaterProcessing"])
         self.assertNotIn("space",nodes["efficientWaterProcessing"])
         self.assertEqual(sum(row["lane"] == "rail" for row in nodes.values()),12)
+
+    def test_research_foundry_pays_for_density_not_extra_science(self):
+        source = (SOURCE / "AppliedScienceData.cs").read_text(encoding="utf-8")
+        config = json.loads((SOURCE.parent / "config.json").read_text(encoding="utf-8"))
+        nodes = {row["key"]: row for row in load_research()["nodes"]}
+        self.assertEqual(nodes["industrialTrials"]["parents"], ["systemsIntegration"])
+        self.assertFalse(any("industrialTrials" in node["parents"] for node in nodes.values()))
+        pilot = parse_machine(source, "pilot")
+        foundry = parse_machine(source, "foundry")
+        self.assertEqual((foundry.workers, foundry.power_kw, foundry.computing, foundry.maintenance_t3), (180, 12000, 256, 32))
+        self.assertLess(foundry.workers, pilot.workers * 6)
+        self.assertGreater(foundry.power_kw, pilot.power_kw * 6)
+        self.assertGreater(foundry.computing, pilot.computing * 6)
+        self.assertEqual(foundry.capital, {"ConstructionParts4": 2000, "Electronics4": 256, "ValidatedControlPackage": 64, "FrontierProgram": 16})
+        self.assertEqual(source.count(".EnableRecyclablesOutput()"), 2)
+        self.assertEqual(source.count('(Ids.Products.Recyclables, "Z")'), 2)
+        self.assertIn("foundrySeconds = checked(2 * pilotSeconds)", source)
+        self.assertIn("foundryDossiers = checked(12 * dossiersPerBatch)", source)
+        for setting in ("min", "default", "max"):
+            duration = config["pilot_validation_seconds"][setting]
+            amount = config["validated_dossiers_per_batch"][setting]
+            trial = parse_recipe(source, "pilot", "ValidatePhysicalExperiment", {"pilotSeconds": duration, "dossiersPerBatch": amount})
+            batch = parse_recipe(source, "foundry", "ValidateIndustrialTrials", {"foundrySeconds": duration * 2, "foundryDossiers": amount * 12})
+            self.assertEqual(batch.inputs, {product: quantity * 12 for product, quantity in trial.inputs.items()})
+            self.assertEqual(batch.outputs, {product: quantity * 12 for product, quantity in trial.outputs.items()})
+            self.assertEqual(batch.rate("ValidatedResearchDossier"), 6 * trial.rate("ValidatedResearchDossier"))
+
+    def test_nexus_campaigns_preserve_ratios_without_overloading_a_belt(self):
+        text = (SOURCE / "RecursiveFrontierData.cs").read_text(encoding="utf-8")
+        config = json.loads((SOURCE.parent / "config.json").read_text(encoding="utf-8"))
+        machine = parse_machine(text, "constructionNexus")
+        self.assertEqual((machine.computing, machine.workers, machine.power_kw, machine.maintenance_t3), (256, 0, 2000, 16))
+        self.assertEqual(machine.capital["FrontierExpansionProject"], 1)
+        for family, setting, low, high, batch, chips, rates in (
+            ("construction", "recursive_cp4_seconds", "ConstructionParts3", "ConstructionParts4", 64, 64, (96, 27, 24)),
+            ("vehicle", "recursive_vehicle_parts3_seconds", "VehicleParts2", "VehicleParts3", 32, 16, (120, Fraction(135, 4), 30)),
+        ):
+            duration = config[setting]["default"]
+            factor = 12 if family == "construction" else 24
+            self.assertIn(f'GetInt("{setting}", {duration})', text)
+            self.assertIn(f'{family}RecoverySeconds = checked({family}PartsSeconds * 4)', text)
+            self.assertIn(f'{family}PrecisionSeconds = checked({family}RecoverySeconds * {factor // 4})', text)
+            for prefix, suffix, multiple, quantity, materials, power in (
+                ("ProduceRecursive", "PartsSeconds", 1, batch, {low: batch * 2, "Electronics2": chips}, 200),
+                ("ProducePrecision", "PrecisionSeconds", factor, 216,
+                 {low: 384, "Electronics2": 192 * chips // batch, "ValidatedResearchDossier": 1}, 100),
+                ("Recover", "RecoverySeconds", 4, batch,
+                 {low: batch * 3 // 2, "Electronics2": chips * 3 // 4, "Recyclables": batch}, 100),
+            ):
+                recipe = parse_recipe(text, "constructionNexus", prefix + high, {family + suffix: duration * multiple})
+                self.assertEqual((recipe.inputs, recipe.outputs, recipe.power_percent), (materials, {high: quantity}, power))
+                self.assertEqual(recipe.rate(high), rates[(1, factor, 4).index(multiple)])
+                self.assertLessEqual(max(quantity, *materials.values()) * 60, 450 * config[setting]["min"] * multiple)
+
+    def test_orbital_observation_cannot_supply_the_calibration_witness(self):
+        source = (SOURCE / "OrbitalIndustryData.cs").read_text(encoding="utf-8")
+        duration = {"durationSeconds": 3600}
+        mission = parse_recipe(source, "machine", "RunOrbitalScienceCampaign", duration)
+        observation = parse_recipe(source, "machine", "RunOrbitalObservation", duration)
+        self.assertEqual(mission.outputs, {"ValidatedResearchDossier": 12, "OrbitalPowerCalibration": 1})
+        self.assertEqual(observation.outputs, {"ValidatedResearchDossier": 12})
+        self.assertEqual(observation.inputs, {**mission.inputs, "LabEquipment4": 40, "SpaceStationParts2": 12})
+        self.assertEqual((observation.duration, observation.power_percent), (mission.duration, mission.power_percent))
+        nodes = {row["key"]: row for row in load_research()["nodes"]}
+        self.assertIn("RunOrbitalObservation", nodes["recursiveEpochIV"]["unlock"]["recipes"])
+        self.assertEqual(nodes["orbitalBreakthrough"]["lifetime"], [["OrbitalPowerCalibration", 1]])
 
     def test_codesign_cost_refresh_and_cap_are_safe(self):
         node = next(row for row in load_research()["nodes"] if row["key"] == "algorithmicCoDesign")

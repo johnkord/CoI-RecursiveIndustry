@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "version": "0.29.0a",
+  "version": "0.33.0a",
   "asset_root": "Assets/RecursiveIndustry/Buildings",
-  "scope": "All 55 mod-owned building prototypes; existing world-art families and native Data Center shells are retained.",
+  "scope": "55 original models plus 9 distinct Age of Abundance landmarks for 64 building types. Native Data Center shells remain unchanged.",
   "retained_reconstruction_models": ["electronics_integration", "planetary_coordination_center", "civic_model_center", "knowledge_commons"],
   "models": [
     {"key":"accelerator_works","member":"AcceleratorWorks","category":"Machines","family":"assembly","width":12,"depth":10,"height":8,"sign":true},

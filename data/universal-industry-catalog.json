@@ -1367,6 +1367,18 @@
       ]
     },
     {
+      "key": "integrated_slag_concrete",
+      "name": "Integrated Slag Concrete",
+      "machine": "mineral_products_works",
+      "batch_scale": 6,
+      "duration_seconds": 120,
+      "power_multiplier_percent": 100,
+      "sources": [
+        {"recipe_id": "CementProductionGas", "multiplier": 1},
+        {"recipe_id": "ConcreteMixingSlag", "multiplier": 2}
+      ]
+    },
+    {
       "key": "integrated_steel",
       "name": "Integrated Steel Cell",
       "machine": "primary_smelter",
@@ -1386,6 +1398,31 @@
           "recipe_id": "SteelCastingCooled",
           "multiplier": 2
         }
+      ]
+    },
+    {
+      "key": "integrated_scrap_steel",
+      "name": "Integrated Scrap Steel",
+      "machine": "primary_smelter",
+      "batch_scale": 6,
+      "duration_seconds": 120,
+      "power_multiplier_percent": 70,
+      "sources": [
+        {"recipe_id": "IronSmeltingArcScrap", "multiplier": 2},
+        {"recipe_id": "SteelSmeltingT2", "multiplier": 1},
+        {"recipe_id": "SteelCastingCooled", "multiplier": 2}
+      ]
+    },
+    {
+      "key": "integrated_titanium_alloy_casting",
+      "name": "Integrated Titanium Alloy Casting",
+      "machine": "alloy_glass_works",
+      "batch_scale": 2,
+      "duration_seconds": 64,
+      "power_multiplier_percent": 270,
+      "sources": [
+        {"recipe_id": "TitaniumAlloyMixing", "multiplier": 2},
+        {"recipe_id": "TitaniumAlloyCastingT2", "multiplier": 9}
       ]
     },
     {
@@ -1801,6 +1838,20 @@
           "recipe_id": "Electronics3Assembly",
           "multiplier": 12
         }
+      ]
+    },
+    {
+      "key": "integrated_electronics_side_draw",
+      "name": "Open Integration: Electronics III and II",
+      "machine": "robotic_components_fab",
+      "batch_scale": 1,
+      "duration_seconds": 120,
+      "power_multiplier_percent": 100,
+      "sources": [
+        {"recipe_id": "ElectronicsAssembly", "multiplier": 4},
+        {"recipe_id": "PCBAssembly", "multiplier": 6},
+        {"recipe_id": "Electronics2Assembly", "multiplier": 12, "source_machine_id": "AssemblyRoboticT2"},
+        {"recipe_id": "Electronics3Assembly", "multiplier": 8}
       ]
     },
     {

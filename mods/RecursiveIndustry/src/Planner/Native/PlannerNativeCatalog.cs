@@ -15,11 +15,21 @@ using Mafi.Core.Prototypes;
 using Mafi.Core.Research;
 using Mafi.Core.Trains;
 using Mafi.Core.UnlockingTree;
+using Mafi.Core.World;
+using Mafi.Core.World.Entities;
 
 namespace RecursiveIndustry.Planner.Native;
 
 internal static class PlannerNativeCatalog
 {
+    internal static int HarborReputation(EntitiesManager entities)
+    {
+        var partner = entities.GetFirstEntityOfType<WorldMapVillage>(village =>
+            !village.IsDestroyed && village.Prototype.Id == Mafi.Base.Ids.World.Settlement4
+            && village.Location.State == WorldMapLocationState.Explored);
+        return partner.HasValue ? partner.Value.Reputation : -1;
+    }
+
     internal static PlannerCatalog Build(ProtosDb database)
     {
         bool Available(Proto proto) => proto.IsUnlockedAndAvailable;
@@ -51,7 +61,7 @@ internal static class PlannerNativeCatalog
             product => product.Strings.Name.TranslatedString, StringComparer.Ordinal);
         var references = new List<PlannerReference>();
         foreach (EntityProto proto in database.All<EntityProto>())
-            if (proto.Mod is RecursiveIndustry && proto is not MachineProto)
+            if ((proto.Mod is RecursiveIndustry && proto is not MachineProto) || proto.Id.Value == Mafi.Base.Ids.Buildings.FarmT4.Value)
                 references.Add(new PlannerReference(proto.Id.Value, proto.Strings.Name.TranslatedString,
                     proto.GetType().Name.Replace("Proto", ""), proto.Strings.DescShort.TranslatedString, Unlocks(proto),
                     Available(proto), proto.Costs.Workers, proto is LayoutEntityProto layout ? layout.Layout.TilesCount : -1,
@@ -112,7 +122,8 @@ internal static class PlannerNativeCatalog
         for (int index = 0; index < binding.Recipe.AllOutputs.Length; index++)
         {
             RecipeOutput output = binding.Recipe.AllOutputs[index];
-            outputs[output.Product.Id.Value] = PlannerCalculator.Get(outputs, output.Product.Id.Value) + checked(output.Quantity.Value * binding.Multiplier);
+            if (!binding.Recipe.RecyclablesOutput.HasValue || output.Product != binding.Recipe.RecyclablesOutput.Value.Product)
+                outputs[output.Product.Id.Value] = PlannerCalculator.Get(outputs, output.Product.Id.Value) + checked(output.Quantity.Value * binding.Multiplier);
             if (output.TriggerAtStart) starts.Add(output.Product.Id.Value);
             foreach (IoPortTemplate port in binding.OutputPorts[index]) Port(port, false, output.Product.Id.Value);
         }
@@ -122,11 +133,19 @@ internal static class PlannerNativeCatalog
             new Exact(binding.Duration.Ticks, 1.Seconds().Ticks), new Exact(activePower.Value, Electricity.OneKw.Value),
             machine.ComputingConsumed.Value, machine.Costs.Workers, machine.Layout.TilesCount, available, unlocks,
             inputs, outputs, Capital(machine.Costs), Maintenance(machine.Costs), starts,
-            ports.Values.Select(port => new PlannerPort(port.Template.Name.ToString(), port.Template.Shape.Id.Value, port.Input, port.Products)));
+            ports.Values.Select(port => new PlannerPort(port.Template.Name.ToString(), port.Template.Shape.Id.Value, port.Input, port.Products)),
+            binding.Recipe.RecyclablesOutput.HasValue ? binding.Recipe.RecyclablesOutput.Value.Product.Strings.Name.TranslatedString : null);
     }
 
     private static string Section(string id)
     {
+        if (id == Mafi.Base.Ids.Buildings.FarmT4.Value) return "Native comparators";
+        if (id == RecursiveIndustryIds.Machines.InternationalIndustrialHarbor.Value || id == RecursiveIndustryIds.Machines.GrandReclamationWorks.Value
+            || id == RecursiveIndustryIds.Machines.MetropolitanDevelopment.Value || id == RecursiveIndustryIds.Machines.NationalResearchCampus.Value
+            || id == RecursiveIndustryIds.Machines.OrbitalManufacturingInitiative.Value || id == RecursiveIndustryIds.Machines.AutonomousConstructionNexus.Value)
+            return "Great Works";
+        if (id == RecursiveIndustryIds.Settlements.PreventiveCareCenter.Value || id == RecursiveIndustryIds.Settlements.ArtsAndLearningHall.Value
+            || id == RecursiveIndustryIds.Settlements.PublicGardens.Value) return "Civic Services";
         UniversalFacilitySpec facility = UniversalIndustryCatalog.Facilities.FirstOrDefault(row => row.Id.Value == id);
         if (facility != null)
         {
@@ -140,8 +159,8 @@ internal static class PlannerNativeCatalog
         if (new[] { "Civic", "Knowledge", "Companion", "Operations", "PlanetaryCoordination" }.Any(id.Contains)) return "Civic Services";
         if (new[] { "Greenhouse", "Poultry", "Farm", "Reclaimer" }.Any(id.Contains)) return "Food and Recovery";
         if (new[] { "Deployment", "Controller" }.Any(id.Contains)) return "Control Infrastructure";
-        if (new[] { "Orbital", "Frontier", "IntegrationArray", "ConstructionNexus", "SystemsIntegration" }.Any(id.Contains)) return "Frontier Projects";
-        if (new[] { "Accelerator", "Curation", "ModelDevelopment", "Science" }.Any(id.Contains)) return "Computing and Models";
+        if (new[] { "Orbital", "Frontier", "IntegrationArray", "SystemsIntegration" }.Any(id.Contains)) return "Frontier Projects";
+        if (new[] { "Accelerator", "Curation", "ModelDevelopment", "Science", "ResearchFoundry" }.Any(id.Contains)) return "Computing and Models";
         return "Materials";
     }
 

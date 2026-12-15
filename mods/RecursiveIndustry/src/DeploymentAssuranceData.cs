@@ -37,8 +37,7 @@ internal sealed class DeploymentAssuranceData : IModData
             .SetLayout(Layout)
             .SetPrefabPath(BuildingModelPaths.DeploymentAssuranceCampus)
             .SetCustomIconPath(RecursiveIndustryIcons.DeploymentAssuranceCampus)
-            .SetMachineSound(VerticalSliceProofLayout.SoundPath)
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.BatchDeploymentAssurance)

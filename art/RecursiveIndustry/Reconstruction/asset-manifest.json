@@ -3,34 +3,34 @@
     "bundle_name": "reconstruction_9aa2",
     "bundle": {
         "path": "mods/RecursiveIndustry/AssetBundles/reconstruction_9aa2",
-        "size_bytes": 112553,
-        "sha256": "98712E9129B20E89D4840AA15CB86D34350D4768F170953584AEEAC6319EC61F"
+        "size_bytes": 222020,
+        "sha256": "7FC0744D6DB4AE1907E61D9EADD74551B570F4BAC3F7F39C3AD052BE58489DD0"
     },
     "bundles": [
         {
             "path": "mods/RecursiveIndustry/AssetBundles/reconstruction_9aa2",
-            "size_bytes": 112553,
-            "sha256": "98712E9129B20E89D4840AA15CB86D34350D4768F170953584AEEAC6319EC61F"
+            "size_bytes": 222020,
+            "sha256": "7FC0744D6DB4AE1907E61D9EADD74551B570F4BAC3F7F39C3AD052BE58489DD0"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/electronics_integration_196b",
-            "size_bytes": 4029,
-            "sha256": "CDBA569FAF5A42322CB5C57AF8C07C895E92E8A6DC68368F3C2D43B39317BA1E"
+            "size_bytes": 4064,
+            "sha256": "533A3D126377908901E582EE15A5BB76279F24B6B0BC38004615BB6655B10E23"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/civic_model_center_f408",
-            "size_bytes": 4010,
-            "sha256": "493A8AA624ACE70A13B01F72A76D73196C3919E5D2373AD21AFC2E9ECCD1BEAA"
+            "size_bytes": 4051,
+            "sha256": "061F35F1FF99DBCCC4E1481272735DA849D65E505DE07D349CDED272646C4DB6"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/knowledge_commons_338d",
-            "size_bytes": 4008,
-            "sha256": "682AB04B45C89AC9E91DFC1AAE02B9F661F4123A78526C42D9341A85F1F9104E"
+            "size_bytes": 4044,
+            "sha256": "277DC6EFD7EACD2D28A08D002E2A24D213674963B1DD963713F9497F64F718B3"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/planetary_coordination_center_e77f",
-            "size_bytes": 4169,
-            "sha256": "55CBF86374ABFBFC1155B29792B8F0800986E64F417AEAE868577147803C6D05"
+            "size_bytes": 4212,
+            "sha256": "9AC499FF0224E9198C785E7200C6808C004CFE5B20F3D242034BD8997EA5BEB8"
         }
     ],
     "dependencies": [],
@@ -83,98 +83,129 @@
             "asset_path": "Assets/RecursiveIndustry/Reconstruction/electronics_integration.prefab",
             "center": [
                 0.0,
-                2.3500003814697267,
-                0.27499985694885256
+                2.694999933242798,
+                0.0
             ],
             "size": [
-                13.600000381469727,
-                4.700000762939453,
-                6.449999809265137
+                13.75,
+                5.389999866485596,
+                7.75
             ],
-            "vertices": 776,
-            "triangles": 372,
+            "vertices": 1200,
+            "triangles": 600,
             "renderer_count": 6,
             "root_collider": true,
             "emissive_renderers": 1,
-            "preview_path": "art/RecursiveIndustry/Reconstruction/previews/electronics_integration.png"
+            "preview_path": "art/RecursiveIndustry/Reconstruction/previews/electronics_integration.png",
+            "geometry_sha256": "055983B5A21210262F73EA3F2692540529E6D0A377A190B4AAAC190AA54E341E",
+            "nonblank_pixels": 243593
         },
         {
             "name": "civic_model_center",
             "asset_path": "Assets/RecursiveIndustry/Reconstruction/civic_model_center.prefab",
             "center": [
                 0.0,
-                3.1500000953674318,
+                3.744999885559082,
                 0.0
             ],
             "size": [
-                11.699999809265137,
-                6.300000190734863,
-                9.699999809265137
+                11.75,
+                7.489999771118164,
+                9.75
             ],
-            "vertices": 640,
-            "triangles": 312,
+            "vertices": 1664,
+            "triangles": 880,
             "renderer_count": 6,
             "root_collider": true,
             "emissive_renderers": 1,
-            "preview_path": "art/RecursiveIndustry/Reconstruction/previews/civic_model_center.png"
+            "preview_path": "art/RecursiveIndustry/Reconstruction/previews/civic_model_center.png",
+            "geometry_sha256": "BA2F13809BE18FF6903422387C87223E328601604446DC47E680B77E599ACBF8",
+            "nonblank_pixels": 221125
         },
         {
             "name": "knowledge_commons",
             "asset_path": "Assets/RecursiveIndustry/Reconstruction/knowledge_commons.prefab",
             "center": [
                 0.0,
-                2.8125,
+                3.3452095985412598,
                 0.0
             ],
             "size": [
-                21.5,
-                5.625,
-                13.5
+                21.75,
+                6.6904191970825195,
+                13.75
             ],
-            "vertices": 744,
-            "triangles": 372,
+            "vertices": 2208,
+            "triangles": 1152,
             "renderer_count": 6,
             "root_collider": true,
             "emissive_renderers": 1,
-            "preview_path": "art/RecursiveIndustry/Reconstruction/previews/knowledge_commons.png"
+            "preview_path": "art/RecursiveIndustry/Reconstruction/previews/knowledge_commons.png",
+            "geometry_sha256": "B4F17E1AE7416D29C2F4D05865064F8435C150B9D23C70512CB22621D28D2C84",
+            "nonblank_pixels": 212961
         },
         {
             "name": "planetary_coordination_center",
             "asset_path": "Assets/RecursiveIndustry/Reconstruction/planetary_coordination_center.prefab",
             "center": [
                 0.0,
-                14.375,
+                15.635000228881836,
                 0.0
             ],
             "size": [
-                68.0,
-                28.75,
-                27.5
+                75.75,
+                31.270000457763672,
+                29.75
             ],
-            "vertices": 2568,
-            "triangles": 1284,
+            "vertices": 2488,
+            "triangles": 1304,
             "renderer_count": 7,
             "root_collider": true,
             "emissive_renderers": 1,
-            "preview_path": "art/RecursiveIndustry/Reconstruction/previews/planetary_coordination_center.png"
+            "preview_path": "art/RecursiveIndustry/Reconstruction/previews/planetary_coordination_center.png",
+            "geometry_sha256": "6DA0BD1066EA8CC805B7A01FE5B179D54B2FC84906F9B9D492AD693D8C83737A",
+            "nonblank_pixels": 186388
         }
     ],
     "icons": [
         {
             "path": "art/RecursiveIndustry/Reconstruction/icons/civic_knowledge_stream.png",
-            "size_bytes": 8173,
-            "sha256": "5634A2DF0CBB24484DEF187B8E4EFF3C8C9648E28E6ABB17B8C00023CB3622DE"
+            "size_bytes": 46198,
+            "sha256": "3CCD33C3348870197140FD957C53E83A026FB89939BFED6EA04706317B5C4D0A"
         },
         {
             "path": "art/RecursiveIndustry/Reconstruction/icons/civic_model_center.png",
-            "size_bytes": 8101,
-            "sha256": "1C7F75EC6884CF6B17C2FD6AC1B515283C8D9935E5A4B6996F915BE747BA9676"
+            "size_bytes": 41819,
+            "sha256": "9CC41045C8A0A870362CE3626BD0064808D1580C48A976F902028E1D408D9A02"
         },
         {
             "path": "art/RecursiveIndustry/Reconstruction/icons/knowledge_commons.png",
-            "size_bytes": 8221,
-            "sha256": "D054C88990A9B636F02719CBDBFF9E4C99ABEC03B2902025A008D3E1E5F29CB3"
+            "size_bytes": 23784,
+            "sha256": "D9BBD4536B2A8884FD7E62BA4C6E798B5A4AA4310D61CE4F58B7EAEAE82EC890"
         }
     ],
-    "origin": "Original procedural geometry, shader, and bitmap icons; no game assets included."
+    "origin": "Island Works. Original models on the retained mod-owned Unity prefab, shader and animation scaffolds. Software previews of decoded mesh buffers. Native motion evidence inherited only for unchanged rotors and clips.",
+    "previews": [
+        {
+            "path": "art/RecursiveIndustry/Reconstruction/previews/electronics_integration.png",
+            "size_bytes": 197246,
+            "sha256": "1F1242529B9284DC8D17E1D6F663B976071C713D0B2238E30EF43B76F415B8A5"
+        },
+        {
+            "path": "art/RecursiveIndustry/Reconstruction/previews/civic_model_center.png",
+            "size_bytes": 155069,
+            "sha256": "EB5C07079037EC1586B999AEF0358590E837E5014FFC852F9C452ECA32A36B72"
+        },
+        {
+            "path": "art/RecursiveIndustry/Reconstruction/previews/knowledge_commons.png",
+            "size_bytes": 144309,
+            "sha256": "BB835CD37640997D7A11C1052FC3938DE2A02E857866D92A03692F1DD5B7DFC1"
+        },
+        {
+            "path": "art/RecursiveIndustry/Reconstruction/previews/planetary_coordination_center.png",
+            "size_bytes": 169252,
+            "sha256": "795D22F9732AE155C87D960D09476691638E5C696062EAA796F9EBA2133BF35D"
+        }
+    ],
+    "art_version": "0.33.0a"
 }

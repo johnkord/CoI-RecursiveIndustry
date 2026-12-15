@@ -59,11 +59,11 @@ internal sealed class OrbitalPowerArrayData : IModData
             new ElectricityGeneratorFromProductProto.Gfx(
                 BuildingModelPaths.OrbitalPowerArray,
                 ImmutableArray<ParticlesParams>.Empty,
-                OrbitalPowerArrayLayout.SoundPath,
+                Option<string>.None,
                 registrator.GetCategoriesProtos(
                     Ids.ToolbarCategories.Power_General),
                 customIconPath:
                     Option<string>.Some(RecursiveIndustryIcons.OrbitalPowerArray),
-                useSemiInstancedRendering: false)));
+                useSemiInstancedRendering: false))).WithSoundsFrom(registrator, Ids.Machines.AssemblyRoboticT1);
     }
 }

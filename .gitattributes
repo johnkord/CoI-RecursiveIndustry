@@ -4,6 +4,12 @@
 *.csproj text eol=crlf
 *.ps1 text eol=crlf
 *.py text eol=lf
+tools/build_island_art.py -text !eol
+tools/island_architecture.py -text !eol
+tools/island_industry.py -text !eol
+tools/island_icons.py -text !eol
+tools/island_bundles.py -text !eol
+tools/island_sheets.py -text !eol
 *.md text eol=lf
 *.json text eol=lf
 *.yml text eol=lf

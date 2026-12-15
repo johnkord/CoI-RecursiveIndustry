@@ -1,5 +1,4 @@
 using Mafi;
-using Mafi.Base;
 using Mafi.Collections;
 using Mafi.Core;
 using Mafi.Core.Mods;
@@ -26,6 +25,7 @@ public sealed class RecursiveIndustry : DataOnlyMod
         registrator.RegisterData<DeploymentAssuranceData>();
         registrator.RegisterData<CompanionAnimalCareData>();
         registrator.RegisterData<CivicKnowledgeData>();
+        registrator.RegisterData<GreatWorksData>();
         registrator.RegisterData<WorldExchangeData>();
         registrator.RegisterData<AcceleratorWorksData>();
         registrator.RegisterData<RackGenerationData>();
@@ -48,7 +48,7 @@ public sealed class RecursiveIndustry : DataOnlyMod
         registrator.RegisterData<OrbitalPowerArrayData>();
         registrator.RegisterData<RecursiveFrontierData>();
         registrator.RegisterData<UniversalIndustryData>();
-        registrator.RegisterDataWithInterface<IResearchNodesData>();
+        registrator.RegisterData<ReleaseResearchTree>();
     }
 
     public override void MigrateJsonConfig(VersionSlim savedVersion, Dict<string, object> savedValues)

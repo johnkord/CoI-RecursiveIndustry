@@ -1,15 +1,14 @@
 {
   "id": "RecursiveIndustry",
-  "version": "0.29.0a",
+  "version": "0.33.0a",
   "display_name": "Recursive Industry",
-  "description_short": "Physical AI, independent industrial reconstruction, and civic services.",
-  "description_long": "Rebuild a mature island around physical AI infrastructure. Validate Models, choose independent industrial and mobility applications, and invest in optional Civic Knowledge or planetary coordination. Native technologies, material costs, power, maintenance, and deliberate construction remain. Earlier Program reinvestment supports later megaprojects; beamed power is optional. Includes original mod-owned building, product, Fiber, rack, vehicle, and train models.",
+  "description_short": "Rebuild a mature island with physical AI and six competing Great Works.",
+  "description_long": "Put automation to work for the island. Reclaim land, supply a trading partner, open public gardens and community services, or fund a research campus. A Frontier Expansion Project can also commission orbital optics or a construction Nexus. Compare the supplies, staff and outlets each option needs. Requires a new campaign.",
   "authors": "John Kordich",
   "links": [ "https://github.com/johnkord/CoI-RecursiveIndustry" ],
   "primary_dlls": [ "RecursiveIndustry.dll" ],
   "mod_dependencies": [ "COI-TrainsDlc >= 1.0.0" ],
   "optional_mod_dependencies": [ "COI-SupporterDlc >= 1.1.0" ],
-  "min_game_version": "0.8.7a",
-  "max_verified_game_version": "0.8.7a",
+  "min_game_version": "0.8.8d",
   "non_locking_dll_load": true
 }

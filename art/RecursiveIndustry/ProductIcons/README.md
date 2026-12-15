@@ -1,7 +1,9 @@
 # Foundation product icons
 
-This directory contains the original source and reviewed exports for Recursive
-Industry's eight Foundation products.
+This directory contains the eight Island Works Foundation icons. Use the
+[current symbol generator](../../../tools/island_icons.py) and
+[art build instructions](../../../docs/BUILDING_ART.md). The Unity manifests
+record the original templates, not the regenerated pixel data.
 
 - `masters/`: high-resolution source images.
 - `exports/`: reviewed 512x512 RGBA images imported into Unity.

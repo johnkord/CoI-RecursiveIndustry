@@ -140,6 +140,8 @@ namespace RecursiveIndustry.Planner.Native
     internal static class PlannerNativeCatalog
     {
         internal static int Builds;
+        internal static int Partner = -1;
+        internal static int HarborReputation(EntitiesManager entities) => Partner;
         internal static PlannerCatalog Build(ProtosDb database)
         {
             Builds++;
@@ -216,12 +218,25 @@ namespace RecursiveIndustry
             simulation.Sync.Invoke();
             Require(snapshots.TryRead(generation, out _, out result, out status) && result == null && status == "No building selected", "Empty inspection is distinct from the global catalog.");
 
+            Require(snapshots.HarborReputation == null, "Ordinary inspection does not request a world lookup.");
+            PlannerNativeCatalog.Partner = 2;
+            generation = snapshots.RequestCatalog(false);
+            simulation.Sync.Invoke();
+            simulation.IdleUpdate.Invoke();
+            PlannerNativeCatalog.Partner = 4;
+            Require(snapshots.HarborReputation == null, "Partner data may only appear after publication.");
+            simulation.Sync.Invoke();
+            Require(snapshots.TryRead(generation, out _, out _, out _) && snapshots.HarborReputation == 2,
+                "A detached reputation must not read a newer simulation state.");
+            game.OnProjectChanged.Invoke();
+            Require(snapshots.HarborReputation == null, "The previous island's partner must not survive world changes.");
+
             snapshots.Dispose();
             Require(new[] { simulation.Sync, simulation.UpdateEndForUi, simulation.IdleUpdate, simulation.BeforeSave, game.OnProjectChanged, unlocked.OnUnlockedSetChanged }
                 .All(signal => signal.Count == 0), "Disposal removes every non-saveable callback.");
             Require(snapshots.RequestCatalog(true) == 0, "Disposed coordinators reject new work.");
-            Console.WriteLine("PASS: 13 production snapshot coordinator checks with controlled native event stand-ins.");
-            return 13;
+            Console.WriteLine("PASS: 17 production snapshot coordinator checks with controlled native event stand-ins.");
+            return 17;
         }
     }
 }

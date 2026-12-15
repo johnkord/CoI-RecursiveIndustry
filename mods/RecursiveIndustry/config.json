@@ -161,18 +161,18 @@
     "description": "Recursive Integration Array Frontier Program campaign duration."
   },
   "recursive_cp4_seconds": {
-    "default": 80,
+    "default": 40,
     "min": 20,
     "max": 7200,
     "is_integer": true,
-    "description": "Autonomous Construction Nexus Construction Parts IV Surge duration; Precision and Recovery take twice as long."
+    "description": "Construction Parts IV Surge duration. Precision runs for 12 Surge periods per Dossier; Recovery takes 4 periods."
   },
   "recursive_vehicle_parts3_seconds": {
-    "default": 32,
-    "min": 8,
+    "default": 16,
+    "min": 9,
     "max": 7200,
     "is_integer": true,
-    "description": "Autonomous Construction Nexus Vehicle Parts III Surge duration; Precision and Recovery take twice as long."
+    "description": "Vehicle Parts III Surge duration. Precision runs for 24 Surge periods per Dossier; Recovery takes 4 periods."
   },
   "autonomous_electronics_intermediate_seconds": {
     "default": 80,

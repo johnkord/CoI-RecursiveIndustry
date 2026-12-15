@@ -30,9 +30,8 @@ internal sealed class ModelDevelopmentCenterData : IModData
             .SetLayout(VerticalSliceProofLayout.Create())
             .SetPrefabPath(BuildingModelPaths.ModelDevelopmentCenter)
             .SetCustomIconPath(RecursiveIndustryIcons.ModelDevelopmentCenter)
-            .SetMachineSound(VerticalSliceProofLayout.SoundPath)
             .AddSign()
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.HardwareIntensiveTraining)

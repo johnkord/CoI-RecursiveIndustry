@@ -167,6 +167,16 @@ class ControlNetworkAuditTests(unittest.TestCase):
     def test_implemented_catalog_passes(self) -> None:
         self.assertEqual(audit_catalog(implemented_catalog(), CONTROL), [])
 
+    def test_side_draw_requires_the_intermediate_and_its_own_outlet(self) -> None:
+        catalog = implemented_catalog()
+        draw = next(row for row in catalog["integrated_recipes"] if row["key"] == "integrated_electronics_side_draw")
+        draw["sources"][-1]["multiplier"] = 12
+        self.assertTrue(any("side_draw exact source-chain" in error for error in audit_catalog(catalog, CONTROL)))
+        control = copy.deepcopy(CONTROL)
+        fab = next(owner for owner in control["owners"] if owner["key"] == "robotic_components_fab")
+        fab["output_ports"] = 1
+        self.assertTrue(any("side-draw port union" in error for error in audit_catalog(implemented_catalog(), control)))
+
     def test_electronics_three_wrong_owner_is_rejected(self) -> None:
         catalog = implemented_catalog()
         robotic = next(
@@ -191,7 +201,7 @@ class ControlNetworkAuditTests(unittest.TestCase):
             for owner in control["owners"]
             if owner["key"] == "primary_smelter"
         )
-        primary["output_ports"] = 7
+        primary["output_ports"] = primary["physical_layout_rows"] + 1
         errors = audit_catalog(implemented_catalog(), control)
         self.assertTrue(any("right edge is oversubscribed" in error for error in errors))
 

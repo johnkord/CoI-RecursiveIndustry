@@ -48,8 +48,8 @@ internal sealed class IndustrialControlTransportData : IModData
             dataShape,
             RecursiveIndustryIcons.BackboneFiber);
 
-        registrator.PrototypesDb.Add(accessFiber);
-        registrator.PrototypesDb.Add(backboneFiber);
+        registrator.PrototypesDb.Add(accessFiber).WithSoundsFrom(registrator, Ids.Transports.PipeT2);
+        registrator.PrototypesDb.Add(backboneFiber).WithSoundsFrom(registrator, Ids.Transports.PipeT3);
         accessFiber.SetNextTier(backboneFiber);
         RegisterFiberJunction(registrator, accessFiber);
 
@@ -114,7 +114,7 @@ internal sealed class IndustrialControlTransportData : IModData
             FiberGraphics.Material,
             source.Graphics.TransportUvLength,
             renderTransportedProducts: false,
-            source.Graphics.SoundOnBuildPrefabPath,
+            soundOnBuildPrefabPath: string.Empty,
             FiberGraphics.FlowIndicator(source, id == RecursiveIndustryIds.Infrastructure.BackboneFiber),
             source.Graphics.VerticalConnectorPrefabPath.HasValue ? Option<string>.Some(FiberGraphics.Vertical) : Option<string>.None,
             FiberGraphics.PillarAttachments(source),

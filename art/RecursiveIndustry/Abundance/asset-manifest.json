@@ -1,0 +1,178 @@
+{
+  "bundles": {
+    "abundancecargo_09c5": {
+      "cargo": [
+        "Assets/RecursiveIndustry/AbundanceCargo/care_parcel-LOD0.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/care_parcel-LOD1.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/care_parcel-LOD2.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/care_parcel-LOD3.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/care_parcel-LOD4.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/care_parcel-albedo.png",
+        "Assets/RecursiveIndustry/AbundanceCargo/cargo-normals.png",
+        "Assets/RecursiveIndustry/AbundanceCargo/cargo-smoothmetal.png",
+        "Assets/RecursiveIndustry/AbundanceCargo/collection-LOD0.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/collection-LOD1.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/collection-LOD2.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/collection-LOD3.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/collection-LOD4.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/collection-albedo.png",
+        "Assets/RecursiveIndustry/AbundanceCargo/consignment-LOD0.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/consignment-LOD1.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/consignment-LOD2.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/consignment-LOD3.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/consignment-LOD4.obj",
+        "Assets/RecursiveIndustry/AbundanceCargo/consignment-albedo.png"
+      ],
+      "dependencies": [],
+      "sha256": "5196A7CA09743F5D5186550E5D0075CECD61736BFA51AC1BDFB6BA83B6C62ACC",
+      "size_bytes": 73212
+    },
+    "abundanceicons_be6a": {
+      "dependencies": [],
+      "icons": [
+        "Assets/RecursiveIndustry/AbundanceIcons/research_foundry.png",
+        "Assets/RecursiveIndustry/AbundanceIcons/industrial_harbor.png",
+        "Assets/RecursiveIndustry/AbundanceIcons/reclamation.png",
+        "Assets/RecursiveIndustry/AbundanceIcons/research_campus.png",
+        "Assets/RecursiveIndustry/AbundanceIcons/orbital_optics.png",
+        "Assets/RecursiveIndustry/AbundanceIcons/metropolis.png",
+        "Assets/RecursiveIndustry/AbundanceIcons/preventive_care.png",
+        "Assets/RecursiveIndustry/AbundanceIcons/learning_hall.png",
+        "Assets/RecursiveIndustry/AbundanceIcons/public_gardens.png",
+        "Assets/RecursiveIndustry/AbundanceIcons/consignment.png",
+        "Assets/RecursiveIndustry/AbundanceIcons/care_parcel.png",
+        "Assets/RecursiveIndustry/AbundanceIcons/collection.png"
+      ],
+      "sha256": "39CB85E60885EDD459AD16525A45DAC473A63B7637AB16C01DBF9B5FB965244B",
+      "size_bytes": 220905
+    },
+    "industrial_harbor_fec7": {
+      "dependencies": [
+        "buildings_cfa7"
+      ],
+      "key": "industrial_harbor",
+      "prefab": "Assets/RecursiveIndustry/Landmarks/industrial_harbor.prefab",
+      "sha256": "4AF2A7F3329D6BA0103576C48497DBDA4141C618BE665DB7262BC028C55DCC6F",
+      "size_bytes": 41097,
+      "triangles": [
+        1032,
+        360,
+        336
+      ]
+    },
+    "learning_hall_811f": {
+      "dependencies": [
+        "buildings_cfa7"
+      ],
+      "key": "learning_hall",
+      "prefab": "Assets/RecursiveIndustry/Landmarks/learning_hall.prefab",
+      "sha256": "70149521049BEBF480B3FB4F0B096950B01B74653D4F1A1455C74DFAB73294BC",
+      "size_bytes": 34163,
+      "triangles": [
+        708,
+        348,
+        288
+      ]
+    },
+    "metropolis_a3c4": {
+      "dependencies": [
+        "buildings_cfa7"
+      ],
+      "key": "metropolis",
+      "prefab": "Assets/RecursiveIndustry/Landmarks/metropolis.prefab",
+      "sha256": "9C21EFB5B7FAA0F30588721488A60F739DB1C00006232273A0DED44DE8BE0C15",
+      "size_bytes": 38180,
+      "triangles": [
+        768,
+        420,
+        220
+      ]
+    },
+    "orbital_optics_468b": {
+      "dependencies": [
+        "buildings_cfa7"
+      ],
+      "key": "orbital_optics",
+      "prefab": "Assets/RecursiveIndustry/Landmarks/orbital_optics.prefab",
+      "sha256": "212AA5E144624E1EED7C387700C30CC10AEE597D95C236175BB216C732F86C44",
+      "size_bytes": 52028,
+      "triangles": [
+        1116,
+        552,
+        300
+      ]
+    },
+    "preventive_care_8af7": {
+      "dependencies": [
+        "buildings_cfa7"
+      ],
+      "key": "preventive_care",
+      "prefab": "Assets/RecursiveIndustry/Landmarks/preventive_care.prefab",
+      "sha256": "FCE214C17DBB9A5719CCC76FCD690E5876DE0E3C0464E13288A2C165086C597B",
+      "size_bytes": 47671,
+      "triangles": [
+        1068,
+        468,
+        232
+      ]
+    },
+    "public_gardens_c2ac": {
+      "dependencies": [
+        "buildings_cfa7"
+      ],
+      "key": "public_gardens",
+      "prefab": "Assets/RecursiveIndustry/Landmarks/public_gardens.prefab",
+      "sha256": "F50AC3277FF1A04FCA648611E8298389A9C3D162AF7ED6B37E6E1FBE83268FBA",
+      "size_bytes": 82207,
+      "triangles": [
+        1788,
+        936,
+        432
+      ]
+    },
+    "reclamation_5d5b": {
+      "dependencies": [
+        "buildings_cfa7"
+      ],
+      "key": "reclamation",
+      "prefab": "Assets/RecursiveIndustry/Landmarks/reclamation.prefab",
+      "sha256": "C73DDD53C1FCB00B48709CBF13E4234B763E3C5432C07B19D98B767F5B87E2D7",
+      "size_bytes": 47158,
+      "triangles": [
+        972,
+        528,
+        292
+      ]
+    },
+    "research_campus_1a22": {
+      "dependencies": [
+        "buildings_cfa7"
+      ],
+      "key": "research_campus",
+      "prefab": "Assets/RecursiveIndustry/Landmarks/research_campus.prefab",
+      "sha256": "59C5125D2926A649F8A95623A5DD0F7F8BE8B4AD13A61F060CA2F283536B4C42",
+      "size_bytes": 50014,
+      "triangles": [
+        1212,
+        624,
+        332
+      ]
+    },
+    "research_foundry_fdc4": {
+      "dependencies": [
+        "buildings_cfa7"
+      ],
+      "key": "research_foundry",
+      "prefab": "Assets/RecursiveIndustry/Landmarks/research_foundry.prefab",
+      "sha256": "A731FC568CD57B459DFD6A27E67A5EB86E830FA89012651FA9C2E70A3732166C",
+      "size_bytes": 49819,
+      "triangles": [
+        1368,
+        588,
+        256
+      ]
+    }
+  },
+  "schema": 1,
+  "scope": "Authored meshes, binary round-trip and software preview only"
+}

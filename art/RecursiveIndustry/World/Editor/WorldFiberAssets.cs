@@ -1,11 +1,91 @@
 using System;
 using System.IO;
 using System.Linq;
+using Mafi.Unity.InstancedRendering;
+using Mafi.UnityEditor;
 using UnityEditor;
 using UnityEngine;
 
 public static partial class WorldAssets
 {
+    public static void BuildFiberPorts()
+    {
+        publicRoot=Environment.GetEnvironmentVariable("RI_PUBLIC_ROOT");
+        if(string.IsNullOrEmpty(publicRoot)) throw new InvalidOperationException("RI_PUBLIC_ROOT is required");
+        Catalog catalog=JsonUtility.FromJson<Catalog>(File.ReadAllText(Path.Combine(publicRoot,"data/world-art.json")));
+        string manifestPath=Path.Combine(publicRoot,"art/RecursiveIndustry/World/asset-manifest.json");
+        Manifest manifest=JsonUtility.FromJson<Manifest>(File.ReadAllText(manifestPath));
+        Spec[] ports=catalog.models.Where(spec=>spec.category=="fiber" && spec.family.StartsWith("port",StringComparison.Ordinal)).ToArray();
+        if(ports.Length!=4) throw new InvalidOperationException("Exactly four Fiber port models are required");
+        fiberParts=AssetDatabase.LoadAssetAtPath<Material>(Root+"/fiber_parts.mat");
+        if(fiberParts==null) throw new InvalidOperationException("Existing Fiber material is missing");
+        foreach(Spec spec in ports)
+        {
+            GameObject model=CreateModel(spec,out ModelRecord record);
+            UnityEngine.Object.DestroyImmediate(model);
+            manifest.models[Array.FindIndex(manifest.models,row=>row.key==spec.key)]=record;
+        }
+        AssetDatabase.SaveAssets();
+        if(!AssetBundlesHelpers.TryBuildAssetBundles("AssetBundles",string.Empty,BuildTarget.StandaloneWindows64,cleanBuild:false,
+            out var bundleManifest,out var bundleToDlc,out var error)) throw new InvalidOperationException("Fiber port bundles: "+error);
+        string[] names=manifest.bundles.Select(row=>Path.GetFileName(row.path)).ToArray();
+        string[] changed=ports.Select(spec=>names.Single(name=>name.Length==spec.key.Length+5 && name.StartsWith(spec.key+"_",StringComparison.Ordinal))).ToArray();
+        foreach(string name in names)
+        {
+            if(bundleManifest.GetAllDependencies(name).Any(dependency=>!names.Contains(dependency)))
+                throw new InvalidOperationException("Foreign Fiber dependency: "+name);
+            if(!changed.Contains(name) && !File.ReadAllBytes(Path.Combine("AssetBundles",name)).SequenceEqual(File.ReadAllBytes(Path.Combine(publicRoot,"mods/RecursiveIndustry/AssetBundles/"+name))))
+                throw new InvalidOperationException("Unrelated world bundle changed: "+name);
+        }
+        AssetBundle[] loaded=names.Select(name=>AssetBundle.LoadFromFile(Path.GetFullPath(Path.Combine("AssetBundles",name)))).ToArray();
+        try
+        {
+            if(loaded.Any(bundle=>bundle==null)) throw new InvalidOperationException("Fiber dependency bundle failed loading");
+            foreach(ModelRecord record in manifest.models.Where(row=>ports.Any(spec=>spec.key==row.key)))
+            {
+                GameObject prefab=loaded.Select(bundle=>bundle.LoadAsset<GameObject>(record.asset_path)).FirstOrDefault(asset=>asset!=null);
+                if(prefab==null || prefab.GetComponentsInChildren<MeshFilter>(true).Any(filter=>filter.sharedMesh==null || !filter.sharedMesh.isReadable))
+                    throw new InvalidOperationException("Unreadable final Fiber port: "+record.key);
+                ValidateFiber(prefab,record);
+                GameObject instance=UnityEngine.Object.Instantiate(prefab);
+                try { record.nonblank_pixels=Render(instance,Path.Combine(publicRoot,record.preview_path)); }
+                finally { UnityEngine.Object.DestroyImmediate(instance); }
+            }
+        }
+        finally { foreach(AssetBundle bundle in loaded.Reverse()) if(bundle!=null) bundle.Unload(true); }
+        foreach(string name in changed) File.Copy(Path.Combine("AssetBundles",name),Path.Combine(publicRoot,"mods/RecursiveIndustry/AssetBundles/"+name),true);
+        manifest.generators=Directory.GetFiles(Path.Combine(publicRoot,"art/RecursiveIndustry/World/Editor"),"*.cs").OrderBy(path=>path,StringComparer.Ordinal)
+            .Select(path=>Identity(path.Substring(publicRoot.Length+1).Replace('\\','/'))).ToArray();
+        manifest.bundles=manifest.bundles.Select(row=>Identity(row.path)).ToArray();
+        manifest.previews=manifest.previews.Select(row=>Identity(row.path)).ToArray();
+        File.WriteAllText(manifestPath,JsonUtility.ToJson(manifest,true)+"\n");
+        Debug.Log("RI_FIBER_PORT_ROOTS_COMPLETE models="+ports.Length+" preserved_world_bundles="+(names.Length-changed.Length));
+    }
+
+    private static void ValidateFiber(GameObject prefab,ModelRecord model)
+    {
+        if(model.family.StartsWith("port",StringComparison.Ordinal))
+        {
+            MeshFilter rootMesh=prefab.GetComponent<MeshFilter>();
+            MeshRenderer rootRenderer=prefab.GetComponent<MeshRenderer>();
+            if(rootMesh==null || rootMesh.sharedMesh==null || rootRenderer==null || rootRenderer.sharedMaterial==null)
+                throw new InvalidOperationException("Native Fiber port root extraction failed: "+model.key);
+            model.native_root_mesh_material_extraction=true;
+        }
+        for(int lod=0;lod<model.triangles_per_lod.Length;lod++)
+        {
+            GameObject node=prefab.GetComponent<LODGroup>().GetLODs()[lod].renderers.Single().gameObject;
+            if(!InstancingUtils.TryGetSharedMatMesh(node,true,out Mesh mesh,out Material material,out string extractionError))
+                throw new InvalidOperationException("Native Fiber extraction failed: "+model.key+" "+extractionError);
+            var copied=new Material(Shader.Find("Standard"));
+            InstancingUtils.CopyTextures(copied,material);
+            if(copied.GetTexture("_MainTex")==null || mesh.vertexCount==0)
+                throw new InvalidOperationException("Native Fiber texture/mesh contract missing: "+model.key);
+            UnityEngine.Object.DestroyImmediate(copied);
+        }
+        model.native_mesh_material_extraction=true;
+    }
+
     private static Geometry Fiber(Spec spec,int lod)
     {
         var geometry=new Geometry();

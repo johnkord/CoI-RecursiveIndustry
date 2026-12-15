@@ -13,9 +13,12 @@ def validate(policy: dict, manifest: dict) -> list[str]:
         errors.append("Release policy must declare a schema-1 candidate, not stable acceptance")
     if policy.get("candidate_version") != manifest.get("version"):
         errors.append("Release policy and manifest versions differ")
-    expected_game = {"minimum": "0.8.7a", "maximum_verified": "0.8.7a", "build": 614}
-    if policy.get("game") != expected_game or manifest.get("min_game_version") != "0.8.7a" or manifest.get("max_verified_game_version") != "0.8.7a":
-        errors.append("Release support must match the verified Build 614 target")
+    expected_game = {"minimum": "0.8.8d", "maximum_verified": None}
+    if policy.get("game") != expected_game or manifest.get("min_game_version") != "0.8.8d" or "max_verified_game_version" in manifest:
+        errors.append("Compatibility candidate must require 0.8.8d without advertising standalone acceptance")
+    expected_target = {"version": "0.8.8d", "steam_build": "26535502", "fresh_world_validation": "standalone_pending"}
+    if policy.get("compatibility_target") != expected_target:
+        errors.append("The 0.8.8d target must keep the standalone gate separate")
     if policy.get("retained_art_versions") != {"buildings": "0.26.0a", "world": "0.27.0a"}:
         errors.append("Release must preserve the verified building and world art lineage")
     expected_support = {"new_campaigns_only": True, "add_to_existing_saves": False, "remove_from_existing_saves": False, "pre_release_save_migration": False}
@@ -38,5 +41,5 @@ def audit(root: Path = ROOT) -> list[str]:
 
 if __name__ == "__main__":
     errors = audit()
-    print("Release policy: FAIL\n" + "\n".join(errors) if errors else "PASS: candidate version, Build 614 support, retained art, and unsupported migration policy")
+    print("Release policy: FAIL\n" + "\n".join(errors) if errors else "PASS: 0.8.8d candidate, retained art and unsupported migration policy")
     raise SystemExit(bool(errors))

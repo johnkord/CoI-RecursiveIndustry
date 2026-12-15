@@ -25,13 +25,13 @@ Validated Control Packages are not applied uniformly:
 
 ## Selected universal economy
 
-The 0.23.0a test candidate has:
+The 0.33.0a candidate, counting one of each specialist facility, has:
 
-- 25 specialist facilities and 231 Direct bindings.
+- 27 specialist facilities and 231 Direct bindings.
 - 3,392 total universal Computing, equivalent to 14 Rack III.
 - 1,024 commissioning Packages.
-- 142.5 MW of Direct process power before rack and support infrastructure.
-- 328.5 MW when every custom owner selects its most expensive row.
+- 149.5 MW of Direct process power before rack and support infrastructure.
+- 341.15 MW when every custom owner selects its most expensive row.
 - 88 retained workers.
 - 203 Maintenance I, 111 Maintenance II, and 168 Maintenance III per month.
 
@@ -43,12 +43,14 @@ network raises the composed boundaries to four and eight validators respectively
 
 ## Mode tradeoffs
 
-- **Direct:** four times the exact source binding quantities at the source duration.
-- **Integrated:** the declared terminal or chain-feed anchor with composed
-  inputs and outputs, transported intermediates cancelled, retained final
-  byproducts, and 60 Stream per active minute. Power is at least 110% of the
-  exact simultaneous source stages, rounded up to 0.5 MW. Elastomer retains an
-  additional anti-dominance premium.
+- **Direct:** four times the source batch. On 0.8.8d, 195 fixed-output rows
+  attain 4x, 34 are constrained by transport and two have only variable output.
+  Seventeen belt and pipe cycles now round up to the next game tick instead of
+  the next second. The other seventeen are already at a molten-channel ceiling.
+- **Integrated:** composed stages with 60 Stream per active minute. Most
+  intermediate handoffs disappear. Open Integration keeps an Electronics II
+  outlet at the cost of eight Electronics III per batch. Both outputs need sinks.
+  See [Operating envelopes](OPERATING_ENVELOPES.md) for per-process power.
 - **Precision:** seven source input batches become eight output batches over twice
   the source duration at 200% recipe power. Output rate matches Direct, physical
   feedstock per output falls 12.5%, and energy per output doubles. Precision is
@@ -56,7 +58,46 @@ network raises the composed boundaries to four and eight validators respectively
 
 Integrated modes should lose when intermediate flexibility or electricity is the
 binding constraint. Precision should win under feedstock pressure and lose when
-power is scarce.
+power is scarce. The separate Nexus Precision rows make 12.5% more parts per
+base bundle, but tie up more inventory and take longer than Surge.
+
+The five original terrestrial policy caps cost 598,500 Focus. The new separate
+Geological Inference choice adds 260,000 for +50% local mined yield. It does
+not stack with a second local boost from Planetary Extraction. A 625,000-Focus
+Center still replaces 25 fully boosted Office III buildings, but no longer
+covers all six terrestrial mod policies on its own.
+
+## Nexus and physical science
+
+The Nexus still costs one completed Frontier Expansion Project, 1,800 Construction
+Parts IV, 256 Electronics IV and 64 Packages. One Rack III covers its 256 Computing.
+At default settings, with component inputs and delivery capacity available:
+
+| Mode | Parts per batch | Construction IV Time / rate per 60 | Vehicle III Time / rate per 60 | Active MW |
+| --- | ---: | ---: | ---: | ---: |
+| Surge | 64 construction or 32 vehicle | 40 / 96 | 16 / 120 | 4 |
+| Precision | 216 | 480 / 27 | 384 / 33.75 | 2 |
+| Recovery | 64 construction or 32 vehicle | 160 / 24 | 64 / 30 | 2 |
+
+Both Precision batches use 384 of the preceding parts tier, 192 or 96 Electronics
+II respectively, and one Dossier. They keep their previous material yield and
+throughput. That is 7.5 or 9.375 Dossiers per 3,600 Time instead of 22.5 or
+56.25. One Pilot can support either by itself, not both. Recovery still replaces
+one quarter of both inputs with a physical Recyclables demand. The three modes
+cannot run simultaneously.
+
+The optional Foundry takes two Pilot cycles to deliver twelve trials. Its capital
+is 2,000 Construction Parts IV, 256 Electronics IV, 64 Packages and 16 Programs.
+Compared with six Pilots at equal output it releases 300 direct staff but adds
+2.4 MW and 208 Computing before racks. It saves no experiments, laboratory
+goods or titanium. The simulator reports both options separately at 60 Dossiers
+per 3,600 Time and keeps the smaller Pilot as the default supply assumption.
+
+The [National Research Campus](GREAT_WORKS.md) is a further, optional investment
+for a district that needs both results. It adds two Foundries' output and two
+validators' output at default settings. The earlier portfolio scenarios above
+and below exclude optional Great Works unless explicitly named. Do not add all
+six to the cost of finishing one Project.
 
 ## Adaptive Agrifood tradeoffs
 
@@ -129,23 +170,25 @@ CO2, Exhaust, Water, Fuel Gas, or Hydrogen residual.
 - Access Fiber carries 200 Stream per minute, enough for three continuously
   optimized facilities with 20 spare.
 - Backbone Fiber carries 450 per minute, enough for seven with 30 spare.
-- One local Gateway produces 210 per minute. Eleven owners demand 660, so the
+- One standard Gateway produces 210 per minute. Twelve owners demand 720, so the
   local-only comparison installs four Gateways and provides 840/minute.
 - Federated Deployment adds a 250%-power row producing 420 per minute from two
   Packages. Two Backbone-mode Gateways replace four local Gateways, provide the
   same 840/minute output over 900/minute of Fiber capacity, and preserve 210
   Stream per Package. They use 5 rather than 4 MW while reducing Gateway
   workers from 16 to 8 and Computing from 1,024 to 512.
-- Demand backpressure consumes $1320/7$, approximately 188.57, Packages per hour.
+- Demand backpressure consumes $1440/7$, approximately 205.71, Packages per hour.
   Both unconstrained topologies consume 240/hour. One standard validator is no
   longer enough; two close the live network with useful margin.
 
-The selected all-eleven local-Gateway model closes at 5,280 Computing, 21 Rack
+The twelve-owner standard-Gateway model closes at 5,280 Computing, 21 Rack
 III, 210 coolant, 360 workers, and 665 Maintenance III-equivalent depot workload
 per month before policy effects. The federated topology reduces those values to
 4,768 Computing, 19 Rack III, 190 coolant, 352 workers, and 625 Maintenance
 III-equivalent workload. Its Gateways spend 1 MW more, while two fewer racks make
-the complete topology use 2 MW less.
+the complete topology use 2 MW less (364.75 versus 366.75 MW). These scenarios
+select the most demanding controlled row on each active owner, not a mutually
+exclusive Precision or local row. The maximum-mode portfolio is a different case.
 The simulator also evaluates 105, 210, and 420 Stream per Package, 128 and 256
 Computing per Gateway, and 1 and 2 MW per Gateway.
 
@@ -155,9 +198,9 @@ The Deployment Assurance Campus converts 16 Model Archives, 32 Lab Equipment
 IV, and 32 Electronics III into 128 Packages every 720 seconds. Its 640/hour
 output equals four standard validators and preserves their exact material ratios.
 
-One Campus supplies 640 Packages/hour for the $4176/7$, approximately 596.57/hour,
+One Campus supplies 640 Packages/hour for the $4296/7$, approximately 613.71/hour,
 mature-core-plus-Control boundary. Two Campuses supply 1,280/hour for the
-$8656/7$, approximately 1,236.57/hour, Center boundary. Standard validators remain
+$8776/7$, approximately 1,253.71/hour, Center boundary. Standard validators remain
 the lower-capital bootstrap and incremental choice rather than a mandatory trim
 line. Each Campus uses 4 MW, 256 Computing, 16 Maintenance III/month, and 1,200
 Construction Parts IV plus additional endgame capital. It is a density choice,
@@ -182,12 +225,12 @@ maintenance, and Orbital Arrays.
 
 Two universal power boundaries are useful:
 
-- **Terrestrial grid:** universal Direct plus 14 Rack III is 163.5 MW; optimized
-  operation across every custom owner plus those racks is 349.5 MW.
+- **Terrestrial grid:** universal Direct plus 14 Rack III is 170.5 MW; optimized
+  operation across every custom owner plus those racks is 362.15 MW.
 - **Orbital self-sufficient:** closing Array and Dossier support raises those loads
-  to approximately 167.5 MW and 355.1 MW.
+  to approximately 174.5 MW and 367.75 MW.
 
-The deliberately unrealistic all-content stress case still requires 34 Rack III,
+The deliberately unrealistic core plus specialist stress case requires 31 Rack III,
 seven validators, and two Orbital Arrays. It is a support-explosion test,
 not a prescribed factory layout.
 
@@ -201,10 +244,11 @@ python tools/simulate_recursive_industry_economy.py --json
 
 ## Open judgment
 
-Runtime testing now targets registration, moved recipe ownership, toolbar
-legibility, and the practical distinction between 142.5 MW Direct and 328.5 MW
-maximum-mode operation. Standard Machine power, worker, and maintenance mechanics
-are inherited and do not need one proof session per facility.
+These are modeled loads, not a prescription to build every facility. The open
+question is whether a particular site justifies the support. At matched output,
+two open Fabs use 256 Computing and 120 Stream per 60 Time. Two integrated III
+Fabs plus a raw II facility at the same output need 512 Computing but only 100
+Stream per 60 on average. Partial demand and blocked outlets favor separate lines.
 
 ## Composition boundaries
 

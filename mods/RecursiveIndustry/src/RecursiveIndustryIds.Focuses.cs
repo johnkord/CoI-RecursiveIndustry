@@ -12,6 +12,9 @@ public static partial class RecursiveIndustryIds
         public static readonly Proto.ID PredictiveMaintenance =
             new("Focus_RecursiveIndustry_PredictiveMaintenance");
 
+        public static readonly Proto.ID GeologicalInference =
+            new("Focus_RecursiveIndustry_GeologicalInference");
+
         public static readonly Proto.ID PlanetaryExtraction =
             new("Focus_RecursiveIndustry_PlanetaryExtraction");
 

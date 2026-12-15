@@ -104,7 +104,8 @@ internal sealed class AdaptiveAgrifoodData : IModData
                 RecursiveIndustryIcons.SensorGuidedGreenhouse,
                 BuildingModelPaths.SensorGuidedGreenhouse),
             source.ConstructionDurationPerProduct));
-            LinkUpgrade(source, sensorGuidedGreenhouse, "Greenhouse II");
+        sensorGuidedGreenhouse.WithSoundsFrom(registrator, source.Id);
+        LinkUpgrade(source, sensorGuidedGreenhouse, "Greenhouse II");
     }
 
     private static void RegisterMonitoredPoultryFarm(
@@ -149,6 +150,7 @@ internal sealed class AdaptiveAgrifoodData : IModData
                 RecursiveIndustryIcons.MonitoredPoultryFarm,
                 BuildingModelPaths.MonitoredPoultryFarm)));
         LinkUpgrade(source, monitoredPoultryFarm, "Chicken Farm");
+        monitoredPoultryFarm.WithSoundsFrom(registrator, source.Id);
     }
 
     private static void LinkUpgrade<TProto>(
@@ -196,7 +198,7 @@ internal sealed class AdaptiveAgrifoodData : IModData
             prefabPath,
             source.CropPositions,
             source.SprinklerPrefabPath,
-            source.SprinklerSoundPath,
+            sprinklerSoundPath: Option<string>.None,
             source.PrefabOrigin,
             Option<string>.Some(iconPath),
             source.Color,

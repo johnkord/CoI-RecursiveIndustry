@@ -35,9 +35,8 @@ internal sealed class AcceleratorWorksData : IModData
             .SetLayout(layout)
             .SetPrefabPath(BuildingModelPaths.AcceleratorWorks)
             .SetCustomIconPath(RecursiveIndustryIcons.AcceleratorWorks)
-            .SetMachineSound("Assets/Base/Machines/Assembly/AssemblyT4/AssemblerSound.prefab")
             .AddSign()
-            .BuildAndAdd();
+            .BuildAndAdd().WithAssemblerSound(registrator);
 
         registrator.RecipeProtoBuilder
             .Start(RecursiveIndustryIds.Recipes.AcceleratorModule)

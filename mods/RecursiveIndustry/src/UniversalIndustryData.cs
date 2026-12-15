@@ -52,9 +52,12 @@ internal sealed class UniversalIndustryData : IModData
                 .Concat(economy)
                 .Where(recipe => recipe.MachineKey == facility.Key)
                 .ToArray();
+            ResolvedCustomRecipe sideDraw = custom.SingleOrDefault(recipe => recipe.Spec is UniversalIntegratedRecipeSpec spec
+                && spec.Id.Equals(RecursiveIndustryIds.Recipes.IntegratedElectronicsSideDraw));
             UniversalPortPlan ports = UniversalPortPlan.Create(
                 direct.Select(binding => RecipeVector.FromRecipe(binding.Recipe))
-                    .Concat(custom.Select(recipe => recipe.Vector)), facility.BodyColumns, facility.BodyRows);
+                    .Concat(custom.Where(recipe => recipe != sideDraw).Select(recipe => recipe.Vector)), facility.BodyColumns, facility.BodyRows,
+                addSideDraw: sideDraw != null, appendDataPort: facility.Key == "alloy_glass_works");
             MachineProto machine = BuildMachine(registrator, facility, direct, ports);
 
             foreach (ResolvedDirectBinding binding in direct)
@@ -149,6 +152,21 @@ internal sealed class UniversalIndustryData : IModData
         ProtosDb db)
     {
         RecipeVector materialVector = Compose(spec, directByRecipe, db);
+        if (spec.Id.Equals(RecursiveIndustryIds.Recipes.IntegratedSlagConcrete)
+            || spec.Id.Equals(RecursiveIndustryIds.Recipes.IntegratedTitaniumAlloyCasting))
+        {
+            var first = spec.Id.Equals(RecursiveIndustryIds.Recipes.IntegratedSlagConcrete)
+                ? Ids.Products.SlagCrushed : Ids.Products.MoltenTitanium;
+            materialVector = new RecipeVector(materialVector.Inputs.OrderByDescending(input => input.Product.Id.Equals(first)).ToArray(), materialVector.Outputs);
+        }
+        if (spec.Id.Equals(RecursiveIndustryIds.Recipes.IntegratedElectronicsSideDraw))
+        {
+            ProductAmount primary = materialVector.Outputs.Single(item => item.Product.Id.Equals(Ids.Products.Electronics3));
+            ProductAmount intermediate = materialVector.Outputs.Single(item => item.Product.Id.Equals(Ids.Products.Electronics2));
+            if (materialVector.Outputs.Length != 2 || primary.Quantity != 16 || intermediate.Quantity != 16)
+                throw new InvalidOperationException("Open Integration needs exactly 16 Electronics III and 16 Electronics II.");
+            materialVector = new RecipeVector(materialVector.Inputs, new[] { primary, intermediate });
+        }
         Duration effectiveDuration = ResolveEffectiveDuration(
             materialVector,
             spec.DurationSeconds.Seconds());
@@ -372,8 +390,7 @@ internal sealed class UniversalIndustryData : IModData
             machine = registrator.MachineProtoBuilder
                 .Start(spec.Name, spec.Id)
                 .Description(
-                    "A process-scaled AI facility with exact 4x Direct bindings and bounded "
-                    + "Integrated or Precision modes. Conventional source plants remain available.")
+                    "Direct rows handle four source batches at once. Port capacity can lengthen the cycle. Compare output in Reconstruction Planner.")
                 .SetCost(costs)
                 .SetElectricityConsumption(spec.PowerKw.Kw())
                 .SetComputingConsumption(Computing.FromTFlops(spec.Computing))
@@ -388,8 +405,7 @@ internal sealed class UniversalIndustryData : IModData
             machine = registrator.MachineProtoBuilder
                 .Start(spec.Name, spec.Id)
                 .Description(
-                    "A process-scaled AI facility with exact 4x Direct bindings and bounded "
-                    + "Integrated or Precision modes. Conventional source plants remain available.")
+                    "Direct rows handle four source batches at once. Port capacity can lengthen the cycle. Compare output in Reconstruction Planner.")
                 .SetCost(costs)
                 .SetElectricityConsumption(spec.PowerKw.Kw())
                 .SetComputingConsumption(Computing.FromTFlops(spec.Computing))
@@ -397,8 +413,7 @@ internal sealed class UniversalIndustryData : IModData
                 .SetLayout(new EntityLayoutParams(), ports.LayoutRows)
                 .SetPrefabPath(prefabPath)
                 .SetCustomIconPath(spec.IconPath)
-                .SetMachineSound(SystemsIntegrationLayout.SoundPath)
-                .BuildAndAdd();
+                .BuildAndAdd().WithAssemblerSound(registrator);
         }
         Log.Info(
             "RecursiveIndustry: Universal facility " + spec.Key
@@ -514,7 +529,8 @@ internal sealed class UniversalIndustryData : IModData
     {
         Duration materialTransportFloor = GetMaterialTransportDurationFloor(
             vector,
-            multiplier);
+            multiplier,
+            wholeSeconds: false);
         Duration dataTransportFloor = GetDataTransportDurationFloor(
             vector,
             multiplier);
@@ -538,32 +554,26 @@ internal sealed class UniversalIndustryData : IModData
 
     private static Duration GetMaterialTransportDurationFloor(
         RecipeVector vector,
-        int multiplier)
+        int multiplier,
+        bool wholeSeconds = true)
     {
-        int requiredSeconds = 0;
+        int ticksPerSecond = 1.Seconds().Ticks;
+        int resolution = wholeSeconds ? 1 : ticksPerSecond;
+        int minimum = 0;
         foreach (ProductAmount amount in vector.Inputs.Concat(vector.Outputs))
         {
-            int quantity = checked(amount.Quantity * multiplier);
-            int seconds;
-            if (amount.Product is CountableProductProto || amount.Product is LooseProductProto)
+            int capacity = amount.Product switch
             {
-                seconds = CeilDiv(checked(quantity * 2), 15);
-            }
-            else if (amount.Product is MoltenProductProto)
-            {
-                seconds = CeilDiv(quantity, 2);
-            }
-            else if (amount.Product is FluidProductProto)
-            {
-                seconds = CeilDiv(quantity, 15);
-            }
-            else
-            {
-                continue;
-            }
-            requiredSeconds = Math.Max(requiredSeconds, seconds);
+                CountableProductProto or LooseProductProto => 450,
+                MoltenProductProto => 120,
+                FluidProductProto => 900,
+                _ => 0,
+            };
+            if (capacity == 0) continue;
+            int demand = checked(amount.Quantity * multiplier * 60 * resolution);
+            minimum = Math.Max(minimum, CeilDiv(demand, capacity));
         }
-        return requiredSeconds.Seconds();
+        return wholeSeconds ? minimum.Seconds() : Duration.FromTicks(minimum);
     }
 
     private static Duration GetDataTransportDurationFloor(
@@ -733,14 +743,26 @@ internal sealed class UniversalIndustryData : IModData
             TopSideInputPorts = topSideInputPorts;
         }
 
-        public static UniversalPortPlan Create(IEnumerable<RecipeVector> vectors, int selectedColumns = 0, int selectedRows = 0)
+        public static UniversalPortPlan Create(IEnumerable<RecipeVector> vectors, int selectedColumns = 0, int selectedRows = 0,
+            bool addSideDraw = false, bool appendDataPort = false)
         {
             RecipeVector[] all = vectors.ToArray();
             Dictionary<char, int> inputCounts = MaxCounts(all.Select(vector => vector.Inputs));
             Dictionary<char, int> outputCounts = MaxCounts(all.Select(vector => vector.Outputs));
             int nextName = 0;
+            if (appendDataPort)
+            {
+                if (!inputCounts.TryGetValue(':', out int count) || count != 1)
+                    throw new InvalidOperationException("Alloy and Glass Works needs one dedicated control input.");
+                inputCounts.Remove(':');
+            }
             Dictionary<char, string[]> inputs = Allocate(inputCounts, ref nextName);
             Dictionary<char, string[]> outputs = Allocate(outputCounts, ref nextName);
+            if (appendDataPort)
+            {
+                if (nextName != 7) throw new InvalidOperationException("Alloy and Glass Works must retain ports A through G.");
+                inputs[':'] = new[] { Names[nextName++].ToString() };
+            }
             if (nextName > Names.Length)
             {
                 throw new InvalidOperationException(
@@ -749,7 +771,7 @@ internal sealed class UniversalIndustryData : IModData
 
             var flatInputs = Flatten(inputs);
             var flatOutputs = Flatten(outputs);
-            int rows = Math.Max(flatInputs.Count, flatOutputs.Count);
+            int rows = Math.Max(flatInputs.Count - (appendDataPort ? 1 : 0), flatOutputs.Count);
             bool useChemicalPlantBasis = rows > 5;
             int bodyRows = selectedRows > 0 ? selectedRows : useChemicalPlantBasis ? 7 : Math.Max(rows, 5);
             int bodyColumns = selectedColumns > 0 ? selectedColumns : useChemicalPlantBasis ? 7 : 6;
@@ -765,6 +787,14 @@ internal sealed class UniversalIndustryData : IModData
                 overflowInputs,
                 bodyRows - flatOutputs.Count);
             int topSideInputs = overflowInputs - rightSideInputs;
+            int sideDrawRow = -1;
+            if (addSideDraw && outputs['#'].Length < 2)
+            {
+                sideDrawRow = flatOutputs.Count + rightSideInputs;
+                if (outputs['#'].Length != 1 || sideDrawRow >= bodyRows || nextName >= Names.Length)
+                    throw new InvalidOperationException("Open Integration cannot add a second countable outlet without moving existing ports.");
+                outputs['#'] = new[] { outputs['#'][0], Names[nextName].ToString() };
+            }
             if (topSideInputs > bodyColumns)
             {
                 throw new InvalidOperationException(
@@ -794,6 +824,10 @@ internal sealed class UniversalIndustryData : IModData
                 if (index < flatOutputs.Count)
                 {
                     rightPort = ">" + flatOutputs[index].kind + flatOutputs[index].name;
+                }
+                else if (index == sideDrawRow)
+                {
+                    rightPort = ">#" + outputs['#'][1];
                 }
                 else
                 {

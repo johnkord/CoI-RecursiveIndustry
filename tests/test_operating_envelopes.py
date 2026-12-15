@@ -148,7 +148,24 @@ class OperatingEnvelopeTests(unittest.TestCase):
             power_by_key[key] * multiplier // 100
             for key, multiplier in maximums.items()
         )
-        self.assertEqual(maximum_power_kw, 333500)
+        self.assertEqual(maximum_power_kw, 341150)
+
+    def test_symbiosis_uses_only_the_intended_stage_substitutions(self) -> None:
+        rows = {row["key"]: row for row in self.catalog["integrated_recipes"]}
+        for new, old, stage, replacement, power in (
+            ("integrated_slag_concrete", "integrated_concrete", 1, "ConcreteMixingSlag", 100),
+            ("integrated_scrap_steel", "integrated_steel", 0, "IronSmeltingArcScrap", 70),
+        ):
+            sources = list(rows[old]["sources"])
+            sources[stage] = {**sources[stage], "recipe_id": replacement}
+            self.assertEqual(rows[new]["sources"], sources)
+            self.assertEqual(rows[new]["machine"], rows[old]["machine"])
+            self.assertEqual((rows[new]["duration_seconds"], rows[new]["batch_scale"], rows[new]["power_multiplier_percent"]), (120, 6, power))
+        alloy = rows["integrated_titanium_alloy_casting"]
+        self.assertEqual(alloy["sources"], [{"recipe_id": "TitaniumAlloyMixing", "multiplier": 2},
+                                           {"recipe_id": "TitaniumAlloyCastingT2", "multiplier": 9}])
+        self.assertEqual((alloy["batch_scale"], alloy["duration_seconds"], alloy["power_multiplier_percent"]), (2, 64, 270))
+        self.assertEqual(alloy["machine"], "alloy_glass_works")
 
     def test_non_universal_values_and_array_boundary_are_exact(self) -> None:
         source = ROOT / "mods" / "RecursiveIndustry" / "src"

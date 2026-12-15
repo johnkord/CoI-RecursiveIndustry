@@ -38,5 +38,11 @@ public static partial class RecursiveIndustryIds
     {
         public static readonly StaticEntityProto.ID KnowledgeCommons = new("RecursiveIndustry_KnowledgeCommons");
         public static readonly Proto.ID CivicKnowledgeNeed = new("RecursiveIndustry_CivicKnowledgeNeed");
+        public static readonly StaticEntityProto.ID PreventiveCareCenter = new("RecursiveIndustry_PreventiveCareCenter");
+        public static readonly Proto.ID PreventiveCareNeed = new("RecursiveIndustry_PreventiveCareNeed");
+        public static readonly StaticEntityProto.ID ArtsAndLearningHall = new("RecursiveIndustry_ArtsAndLearningHall");
+        public static readonly Proto.ID PublicLearningNeed = new("RecursiveIndustry_PublicLearningNeed");
+        public static readonly StaticEntityProto.ID PublicGardens = new("RecursiveIndustry_PublicGardens");
+        public static readonly Proto.ID UrbanGreeneryNeed = new("RecursiveIndustry_UrbanGreeneryNeed");
     }
 }

@@ -45,7 +45,8 @@ internal sealed class PlannerWork : IDisposable
                     request.Spare.ToDictionary(pair => pair.Key, pair => pair.Value), request.Transport.ToDictionary(pair => pair.Key, pair => pair.Value),
                     request.InstalledComputing, request.CommittedComputing, request.Reserve, request.RetiredComputing,
                     request.TemporaryComputing, request.SpareRackSlots, request.Rack, request.Shell,
-                    request.Stock.ToDictionary(pair => pair.Key, pair => pair.Value), request.CapitalRates.ToDictionary(pair => pair.Key, pair => pair.Value));
+                    request.Stock.ToDictionary(pair => pair.Key, pair => pair.Value), request.CapitalRates.ToDictionary(pair => pair.Key, pair => pair.Value),
+                    request.Split, combined && request.ShareOutputs);
                 PlannerResult quote = PlannerCalculator.Calculate(catalog.Processes, scenario, token,
                     Math.Max(0, milliseconds - (int)clock.Elapsed.TotalMilliseconds));
                 results.Add(new PlannerComparison(projects, quote));

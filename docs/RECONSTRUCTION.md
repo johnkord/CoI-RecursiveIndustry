@@ -1,14 +1,8 @@
 # Rebuilding an Industrial District
 
-The published 0.28.0a playtest makes industrial applications independent choices
-after Systems Integration, retaining their native source technologies. Civic
-Knowledge uses the shared Fiber infrastructure without requiring industrial
-control or Microchip consolidation. See [Progression](PROGRESSION.md).
-
-The unpublished 0.29.0a successor adds the in-game planner and selected choices
-below. Source compilation, offline arithmetic, final Unity bundles, and isolated
-native UI checks pass. Testing uses the separately supplied exact candidate archive;
-an arbitrary source build is not that artifact. Published 0.28.0a stays unchanged.
+These examples describe the unpublished 0.33.0a candidate at default settings.
+For the research path see [Progression](PROGRESSION.md). All quoted rates are
+capacity estimates, not measured deliveries to a customer.
 
 ## Choose What to Simplify
 
@@ -32,6 +26,70 @@ Integrated Construction Parts III similarly produces 64 per 80 Time versus the
 staged terminal row's 128. Its advantage is removing the lower-part handoffs,
 not doubling the terminal machine's output. Native and shared upstream suppliers
 must be counted before claiming a smaller total district.
+
+## Keep An Intermediate Customer
+
+Open Integration follows Advanced Manufacturing, Electronics Integration and
+Industrial Control Networks. On the Robotic Components Fab compare these rows:
+
+| Per 120 Time, both using 120 Stream | Microchips | Electronics III | Electronics II |
+| --- | ---: | ---: | ---: |
+| Existing integrated line | 24 | 24 | 0 |
+| Open line | 16 | 16 | 16 |
+
+Both use 108 Copper, 12 Glass, 24 Plastic, 24 Silicon (Poly) and 16 Rubber.
+The second stops four final assembly operations early. Electronics III stays
+on the first outlet; Electronics II leaves below the Fiber input. Both outputs
+must clear. Prefer separate plants when the customers run at different rates.
+
+Two open lines can supply the 32 Electronics II a Microchip Complex takes in
+120 Time at default settings. Of its 96 Microchips, the Fabs need 32 back.
+Seed the loop with chips or Electronics II, keep the other inputs supplied,
+and allow for 120 Stream per 60 Time. One Local Controller cannot supply both.
+
+### Two targets, one Fab
+
+In **Combined project**, add the row that makes 16 Electronics III and 16
+Electronics II twice, choosing one of each output. With **Share co-products**
+enabled, targets of 8 and 8 per 60 Time require one Fab, 128 Computing and 60
+Stream. Ask for 8 and 3 instead: it still takes one Fab, with 5 units of the
+second product to route elsewhere. Turn sharing off to price independent lines.
+
+Only the same recipe on the same machine type can share a run. Repeated requests
+for one product add up. The largest required batch rate determines production.
+Other selected suppliers share a run only when explicitly assigned to the same
+binding. A co-product is not automatically routed to an unrelated customer.
+Alternative scenarios stay independent. A shared run reports total power, not
+an arbitrary allocation of energy to each of its products.
+
+## Steel Into Construction
+
+Two integrated ore-based steel lines make 96 Steel and 72 Slag per 60 Time.
+Crush the Slag. One integrated concrete row with 144 Slag Crushed instead of
+144 Gravel takes all 72 per 60 and returns 96 Concrete Slabs per 60. Both
+concrete rows still need Limestone, Sand, Water, Fuel Gas and live control,
+and both produce Carbon Dioxide. Switching one steel line to the 192 Iron Scrap
+row keeps Steel output but halves the site's Slag. Use stored aggregate, a
+separate Gravel line, or a different supply plan. No recipe switches itself.
+
+| Dedicated processes at defaults | 48 Construction Parts IV /60 | 96 Construction Parts IV /60 |
+| --- | ---: | ---: |
+| Integrated ore steel | 6 | 12 |
+| Slag crushing on the Comminution Hub | 1 at 48% | 1 at 96% |
+| Integrated slag concrete | 3 | 6 |
+| Integrated Construction Parts III | 2 | 4 |
+| Construction Nexus, Surge | 1 at 50% | 1 at 100% |
+| Industrial Control Stream per 60 | 660 | 1,320 |
+
+The full district needs 22 working controlled installations, not one of each
+type. Budget for four Backbone-rate Gateways and four independently supplied
+Fiber branches for those consumers (seven per 420 source at most). Three
+450-capacity links alone do not increase source output. One full Nexus also
+needs 96 Electronics II per 60. These are steady-rate calculations, excluding
+power generation, control renewal, upstream mining and external suppliers. The
+full district still emits 1,152 Exhaust, 144 low-pressure Steam and 216 Carbon
+Dioxide per 60. Provide routes, buffers and independent outlets before retiring
+an old supplier.
 
 ## The First Deployment
 
@@ -97,19 +155,74 @@ Keeping a historical plant beside its successor is as valid as clearing the site
 
 ## Conversion Worksheet
 
-### In-Game Planner (0.29.0a Source)
+### In-Game Planner
+
+**Great Works** compares six investments and opens the actual recipes for the
+chosen host. Its Dossier budget uses configured rates. Change the Commons
+population, trial suppliers, type of Program factory or metropolitan demand.
+The inputs describe a hypothetical district, not necessarily your current one.
+See [Great Works](GREAT_WORKS.md) for an example and the two Harbor contracts.
+
+**Alternatives** compares complete results with the first matching target.
+Read changes in staff, occupied tiles, Computing, peak demand and external
+inputs before deciding which supplier to retire. Replacing one 48 Steel per
+60 ore line with scrap removes 36 Slag per 60. **Find replacement** lists
+producers; **Find customers** lists consumers of an unallocated product.
+These are exact product filters. They never promise a connection or change a
+recipe. Clear the product filter to restore the full catalog.
+
+One host starts at its transport-limited output, including fractions. Use
+**Same output** in the Catalog to find alternatives. Change the first target
+for a product to compare all its rows at that rate. **One host** resets the
+target to the chosen row. Combined projects keep independent requested quantities
+and can share the physical batches that supply them.
+
+For example, at four Modules per 60 Time, two new-production Works and four
+repair Reclaimers each need 48 direct staff. The repair row saves half the
+replacement components, but needs one Package, four spent boards and a Waste
+outlet per 60 Time, and draws 4 MW instead of 1 MW. Four boards in stock fund
+one repair batch, not a continuous supply.
+
+In **Added support**, choose Model Archives, a dedicated source and the second
+supplier for the remainder. The first rate limit applies once after guaranteed
+spare supply, not once per customer. At one Frontier Program per 720 Time,
+dedicated validation and terrestrial trials bring Model demand to seven. Cap the
+8 Dataset row at `1/4` per 60 and give the rest to the 16 Dataset row. Three
+hardware and four adaptation batches plus the Institute consume 96 Datasets,
+exactly one Curation Office at defaults. Leave margin for deliveries. These
+quotes do not schedule batches or ensure that two competing plants get fed.
+
+**References** includes a voluntary project: four Greenhouse II upgrades free
+64 workers. A Civic Model Center and a Commons take 52 before upstream support.
+The quote for 1,000 people adds a production target of 200 Civic Stream per 60,
+not the Commons or farm construction. Civic and industrial Fiber carry different
+products. No service, building or upgrade is ordered by the planner.
+
+### Before Disconnecting The Old Line
+
+Three active compositions demand 180 Stream per 60, within both a standard
+Gateway (210) and Access (200). A fourth needs 240. Widening the cable alone
+cannot increase the source, and adding a source alone cannot widen the cable.
+The per-link and per-source figures are bounds, not a route calculation.
+
+If both Electronics III and Lab Equipment IV rely on controlled production,
+running out of Packages may prevent making the next Package. The planner shows
+loops in the **selected suppliers**, not an outage diagnosis. Keep an independent
+supplier, a Package reserve or inputs for a separate validation batch: one Model,
+two Lab Equipment IV and two Electronics III make eight Packages at defaults.
+An external supplier is an assumption, not evidence of available stock.
 
 The native Reconstruction Planner has one global entry and an **Inspect current**
 action. It reads exact registered recipes, configured values, research state,
 and a simulation-synchronized selected-building snapshot. The searchable catalog
-covers every mod Machine binding and its declared native comparators, with 50
+covers mod Machine bindings and declared native comparators, with 50
 rows per page and up to eight selections. Farms, Offices, services, and generators
 are reference-only entries rather than invented Machine recipes.
 
 **Alternatives** are mutually exclusive choices against the same headroom.
 **Combined project** purchases shared support once across the selected consumers.
-Each process selects one target output and a rate per 60 simulation Time.
-Co-products remain simultaneous outputs needing sinks; they are not free credits.
+Each selection specifies one output and a rate per 60 simulation Time.
+Only explicitly requested outputs are allocated. Surplus still needs a sink.
 Different selected recipes require dedicated hosts, even on the same building type.
 
 The Process view separates requested output, transport capacity bounds, peak power,
@@ -128,8 +241,8 @@ island area, retirement recommendation, or payback is implied.
 The window sends no gameplay commands and saves no comparison state. Its worker
 uses detached exact values with a 25 ms budget and bounded graph expansion.
 Save/world changes, edits, close, and disposal invalidate pending generations.
-Isolated native rendering and form callbacks pass. Live game integration and
-player judgment remain the integrated author-test boundary.
+Variable mixed Recyclables remain a physical outlet but have no fixed quote.
+The revised window still needs standalone interaction and readability feedback.
 
 ### Offline Worksheet
 

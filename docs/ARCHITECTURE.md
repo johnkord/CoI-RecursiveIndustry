@@ -22,10 +22,10 @@ Registration is divided into small `IModData` classes under
 - Multi-product recipes declare explicit common input and output port mappings.
 - Universal Direct rows bind existing `RecipeProto` identities instead of cloning
   hundreds of recipes.
-- Twenty-one generated Integrated rows compose multiple source stages and cancel
+- Twenty-five generated Integrated rows compose multiple source stages and cancel
   at least one transported intermediate. Three earlier authored compositions on
   the Electronics Integration and Capital Fabrication facilities use the same
-  Stream contract, for twenty-four controlled recipes on eleven owners.
+  Stream contract, for twenty-eight controlled recipes on twelve owners.
 - Integrated power follows each exact simultaneous source composition. Effective
   targets range from 2 MW for broad crude fractionation to 144 MW for the full
   uranium front end. Elastomer retains an additional anti-dominance premium.
@@ -84,6 +84,18 @@ No custom service class, global worker modifier, command processor, serializer,
 or saved state participates. Circular Agrifood research explicitly unlocks both
 the module and the need.
 
+## Great Works
+
+Five standard Machine sites share one construction-cost policy, each spending
+exactly one completed Project. The existing Nexus remains a sixth independent
+option. Reclamation delivers native dumpable Dirt. The Harbor packs a countable
+industrial consignment for two reputation-gated `ContractProto` entries on
+Settlement 4. No map, ship or reputation state is rewritten. Orbit is a physical
+production campaign, not a custom launcher. Three attached settlement services
+use population needs and the game's Health and Unity categories. The new cargoes
+use their own icons, albedos and five mesh levels. They preserve their source
+mesh family, packing, size and orientation, with shared normal and smooth-metal maps.
+
 ## Data and Fiber
 
 `DataProductProto` is a direct `ProductProto` subclass with a distinct product
@@ -112,7 +124,7 @@ Data owner. Its 720-second batch compresses four ordinary Package validators whi
 preserving exact Model Archive, Lab Equipment IV, and Electronics III ratios.
 
 One owner consumes 60 Stream per active minute regardless of which controlled
-recipe it selects. The complete eleven-owner boundary therefore demands 660/min.
+recipe it selects. One of each of twelve owner types therefore demands 720/min.
 Two Backbone Gateway rows provide 840/min over two 450/min Fiber paths. Recipe
 count never substitutes for concurrent owner count in capacity calculations.
 
@@ -130,12 +142,15 @@ only collapses their upstream physical steel and assembly supply chain.
 `python tools/generate_recursive_industry_universal_source.py`, or regenerate with
 the `--write` flag. Registration
 fails closed if the catalog does not resolve exactly 27 facilities and 231 unique
-Direct bindings, 21 Integrated compositions, 10 Precision modes, four exact
+Direct bindings, 25 Integrated compositions, 10 Precision modes, four exact
 authored agrifood recipes, and two Economy treatment rows.
 
 At runtime, Direct binding quantities include the live source-machine multiplier.
 Transport duration is raised when necessary to keep each mapped highest-tier port
-within the game transport ceiling. Direct facility power normally meets 110% of the
+within the game transport ceiling. Direct material floors round up to the next
+native tick. Integrated rows round up to a whole second before billing one
+Stream per second. The 120-second nuclear front-end design consequently bills
+154 Stream in 154 seconds at default capacity. Direct facility power normally meets 110% of the
 four-source-machine equivalent, rounded up to 0.5 MW. Water Reclamation explicitly
 uses 100%, rounded to 0.25 MW, to preserve its selected 2.5 MW class. Each facility declares an
 explicit maintenance tier and depot-workload quantity.
@@ -143,8 +158,13 @@ explicit maintenance tier and depot-workload quantity.
 Port planning is facility-wide and type-aware. For each product kind, it takes
 the maximum simultaneous product count across every row, then sums those maxima.
 The seven-row Chemical Plant II shell carries up to seven inputs on its left edge.
-Overflow inputs first use right-edge rows not occupied by outputs. Precision
-Robotic Components uses two right inputs. General Manufacturing uses three right inputs
+Overflow inputs first use right-edge rows not occupied by outputs. On the Robotic
+Components Fab, the original Electronics III output I and Data input H stay put.
+Open Integration adds outlet J for Electronics II below H. It uses the same
+front end and eight final assembly operations instead of twelve. Alloy and Glass
+Works adds Data H on a free right-hand row after allocating the original A-G.
+This leaves its molten inputs and cast output in place.
+General Manufacturing uses three right inputs
 and one top Data input, whose `v` direction is already used by native-compatible
 Assembly layouts. Right-side outputs plus overflow inputs and top-edge capacity
 are audited separately.
@@ -169,14 +189,26 @@ effects remain reused by path. No game assets are redistributed.
 The native catalog detaches every mod Machine binding and declared native comparator
 using recipe-plus-host identity. It copies actual quantities, durations, power,
 typed physical port maps, research availability, costs, and reference data.
-The 0.29.0a default export contains 311 mod bindings and 240 native comparators.
+The 0.32.0b default export contains 325 mod bindings and 240 native comparators.
+The Great Works view computes the repeat-Project Dossier budget from detached
+recipe vectors. A global refresh snapshots only an explored partner's reputation
+during the simulation callback. Ordinary building inspections skip this lookup.
+No village reference crosses into the UI. The worker does not run on the map.
 
 The production coordinator captures only the inspector's entity ID on the UI side.
 Sync transfers requests, simulation/paused-idle callbacks resolve entities, and a
 later Sync publishes a matching detached generation. Save, project, unlock, close,
 and disposal boundaries invalidate old work. The worker never traverses prototypes
-or entities. It uses exact rational arithmetic, explicit supply edges, dedicated
-hosts, shared support before rounding, and separately closed cutover cooling.
+or entities. It uses exact rational arithmetic, explicit supply edges, shared
+support before rounding, and separately closed cutover cooling.
+
+With sharing enabled, a combined project groups by host and recipe, sums demand
+by product, then takes the maximum of demand divided by output per batch. It
+rounds host count only after applying the shared port limit. Ties use ordinal
+product identity. Residuals are output less committed demand per product and
+are never auto-assigned as supplies. Turning sharing off restores product-specific
+lines. Alternatives remain independent. The same grouping defines graph identity
+for cycle rejection, topological processing and cutover support.
 
 Limits are 50 catalog rows per page, eight selected comparisons, 128 graph nodes,
 depth 12, 150 ms debounce, and a 25 ms worker budget. Incomplete graphs and timed-out
@@ -185,8 +217,8 @@ in-game timing remains observational rather than a synthetic performance guarant
 
 Linked C# fixtures exercise arithmetic and the actual coordinator. An independent
 Python Fraction auditor checks native-exported quotes. These do not substitute for
-rendering and interaction in the game. Isolated native rendering at 1920x1080
-and 1366x768, readable-label bounds, and form callbacks pass under Unity 6000.3.19f1.
+rendering and interaction in the game. The 0.29.0a isolated Unity 6000.3.19f1
+render and form checks do not cover the new joint-output controls.
 
 ## Dependencies
 

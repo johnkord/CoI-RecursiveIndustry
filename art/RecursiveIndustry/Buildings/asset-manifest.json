@@ -4,531 +4,531 @@
     "total_building_count": 55,
     "catalog": {
         "path": "data/building-models.json",
-        "size_bytes": 8644,
-        "sha256": "045E7DCC5EB4840F58877689889C972C80210FB415519810DAA15843C0A82B79"
+        "size_bytes": 8663,
+        "sha256": "FDA8ACA94320B00B13EDFDA01DBCE75D29691096C3743A48B077BF14D9873A34"
     },
     "generator": {
-        "path": "art/RecursiveIndustry/Buildings/Editor/AllBuildingAssets.cs",
-        "size_bytes": 50357,
-        "sha256": "5C81EE3597F35FD623ACF9AFFA81EF86E4018C26D0450850CCF0642882F354AD"
+        "path": "tools/build_island_art.py",
+        "size_bytes": 7497,
+        "sha256": "33ABE6E757E32C388FC104165ED12B99A9CE66EBD7ABDBC5929B7E0369CAFEA7"
     },
     "bundles": [
         {
             "path": "mods/RecursiveIndustry/AssetBundles/buildings_cfa7",
-            "size_bytes": 1234358,
-            "sha256": "AEF44F8D80DED2AE7EA4F7E545297ABA3246A0F091B63DCDD0862290D2C075C2"
+            "size_bytes": 3404781,
+            "sha256": "2EA35195D1199ED608DB396189AE3D2C19B2BE7A428AC7BA1BCD3A2BD4E8B83B"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/accelerator_works_15b4",
-            "size_bytes": 4519,
-            "sha256": "CE954665D7585B5ED7F79A3501E05926D8409A29AB2182AAF8C5FAE3764DE130"
+            "size_bytes": 4566,
+            "sha256": "A6A4264BCE4BB46B1C3D7C43A75CFFAFD3137C4A5732590BF321E02D53246805"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/curation_office_9716",
-            "size_bytes": 4530,
-            "sha256": "4B0F744FD26C01261D5E1E4315A10EA7EDE6CB5896CA30BD780AD8BD8F836AAE"
+            "size_bytes": 4564,
+            "sha256": "E555D0B4F363DB96C2F5C588168FABD7F35E9267312693BBA08D4BF952198EE9"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/model_development_center_610a",
-            "size_bytes": 4558,
-            "sha256": "0451F5D0D2B3E9CF5ED47F8E5DCA653C10DCAC6A4EE0EBA434024F06358E9F8F"
+            "size_bytes": 4597,
+            "sha256": "8C16923A9BF16FD39AABB2FE79760928426C845BD886BBF14D9DD0E18F78D15B"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/ai_electronics_cell_0521",
-            "size_bytes": 4561,
-            "sha256": "137A93D3FB25549B427EE3EB0D7A1D930EA8388A3C666CD1062D7D6974AE556B"
+            "size_bytes": 4599,
+            "sha256": "11B486F8B62999F5594AA503A6C19929C6FE11F3858F56CE0947901F6C64B3A3"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/electronics_reclaimer_1a6d",
-            "size_bytes": 4536,
-            "sha256": "5E541076E807E5FC036EA3D14A4B197BDC5F08631278E2AA23C73C09CDD435A0"
+            "size_bytes": 4582,
+            "sha256": "2DF504AEF3E35F09E65335256D4A7AC2E4ADD5338AC29453C5C9B6BEB9D97C0C"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/ai_science_institute_6e35",
-            "size_bytes": 4548,
-            "sha256": "311AC20AC03F347408B501A57BE1378FB87C8BE76AD6EC9B18A9C043D0A3AADC"
+            "size_bytes": 4582,
+            "sha256": "823BAFC6765F93E72E7D2B429D436122466AF9584917A23EF7DDA71E6E81318F"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/pilot_science_complex_3b0b",
-            "size_bytes": 4545,
-            "sha256": "06266C5EE90F16A730C772E3E0AB08F52A3AE0A403843C435A16E21A5DE4714F"
+            "size_bytes": 4596,
+            "sha256": "0732F22DB2506AB3E6C8A45BC3FF19570C351AACFA4BBDB04695AA6901C7262B"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/systems_integration_complex_c466",
-            "size_bytes": 4535,
-            "sha256": "AC0F27F7D3658A224AC3886A10F1B4DB7E15364B1202F579D28AE626AD1E9911"
+            "size_bytes": 4578,
+            "sha256": "C2F885EF255334B1EFD4CBB220F8AD6CED247B1D171531208CF699CE81F3A912"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/control_deployment_gateway_47f5",
-            "size_bytes": 4416,
-            "sha256": "82CD9245D644D2876F11627D853E7735B84EE3C4975E1D8EEC5C50791B83FAA5"
+            "size_bytes": 4454,
+            "sha256": "E96D15F5239730F783616B09D3D2591D4C07A22C342BDA5AA6DCD7B9FEBC6CDC"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/local_deployment_controller_0899",
-            "size_bytes": 4419,
-            "sha256": "2DCDE2132A4D4BA575CC3F950BEE34D6B832E8B88F59F01E9373B837692B3904"
+            "size_bytes": 4461,
+            "sha256": "176EA840D8948881D56B4F6C2A211675B43B963250F1981E5A8E1A4FFCB750BD"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/deployment_assurance_campus_ffbf",
-            "size_bytes": 4416,
-            "sha256": "22207069F2D06B21E6E0921F26A5B9EA2C6BF46338C645B9D53C273F39226189"
+            "size_bytes": 4454,
+            "sha256": "5EC0EC853E9231CC4B56B429EE96814F77E977762DB8CF6B7DD0F7D774B5687E"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/autonomous_microchip_complex_f696",
-            "size_bytes": 4408,
-            "sha256": "E01DDBB7EECFD02F19162CCCC9CCE417F3E779A9C80E1C394A6F7554125F078B"
+            "size_bytes": 4453,
+            "sha256": "36C3B56001A7DA8E5F22F35C7CCC4EB5225A6ADE47449F01BB2DC71659B54593"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/capital_fabrication_matrix_6d59",
-            "size_bytes": 4542,
-            "sha256": "E21219969D1C22F4027BAD7B014F3634801E20BC4A6E26EC3BEB6D438173F4E6"
+            "size_bytes": 4582,
+            "sha256": "FE71A8D8755290DA4938ED7B1F3F2A98B43811C54296E05031993341E692CCC7"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/orbital_mission_complex_ed58",
-            "size_bytes": 4387,
-            "sha256": "C923C2AC6D13369E71A7D881CDA4E71EBEA06E40A604DD227F83D0D911FF0354"
+            "size_bytes": 4425,
+            "sha256": "86E34169BF4E686F76CB515D16ADB1BC2C1B91EAA2D625C22EE2012E0B1FF441"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/frontier_project_complex_7708",
-            "size_bytes": 4567,
-            "sha256": "C2411268D0E66C13361F6BA5B6EE551C9BC8E5D6114AEF3B74856950FB5FB9BB"
+            "size_bytes": 4605,
+            "sha256": "20FD80D97C6ACDC2DC718F5B3899F68301F94DCBECB1AFEA3FA9E66B7E0E7254"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/recursive_integration_array_9a08",
-            "size_bytes": 4518,
-            "sha256": "C1A9CECC1CB9C37E14E27269F24EFB41DD11176C64F5F24D6EDF5F7456A9E26E"
+            "size_bytes": 4563,
+            "sha256": "44462245B743FAA14EA00F7DB47DAA51456EC52546A4139A67C8566A28A59F48"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/autonomous_construction_nexus_1745",
-            "size_bytes": 4523,
-            "sha256": "A3A95C002C15453303F2A5C5C97BB0907496A69E4A1EF05A32B3AA59D58CD0FE"
+            "size_bytes": 4568,
+            "sha256": "C5E5A6FFCE338C0C31AE6E041DA41875123EAA9F59FEEB85284B68F7A4890983"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/ai_operations_i_9b8a",
-            "size_bytes": 4378,
-            "sha256": "7C03CA6A374ECB0EB0EAB90F9DB7BA57EF48642715E07DB48F25A1C236772123"
+            "size_bytes": 4414,
+            "sha256": "8EB4C6D41F5B6CE0AC3C87A56961039982222A211A0B4D06BC2A53B333A182EF"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/ai_operations_ii_f0db",
-            "size_bytes": 4391,
-            "sha256": "63537BA567E99E67AE46B2B77563C6B111857356E1906DE164EC5C347D86ADD3"
+            "size_bytes": 4430,
+            "sha256": "F81AFE07D53F3CB3CCCD358C3F46B930E024358E94E5B3E1271920966EFD5FE8"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/ai_operations_iii_0c45",
-            "size_bytes": 4395,
-            "sha256": "AC6C1804801655320C81860E74081015BAD98E70FC9FF43526F067318D0C08EE"
+            "size_bytes": 4439,
+            "sha256": "2FF07D801EBC872004FE45229C428106E6FB224823328EF4A07E297A6D47CFC3"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/orbital_power_array_699a",
-            "size_bytes": 4381,
-            "sha256": "A3BFE73B5B64573D99C3B85BE7F113E7EBB6B99D45A5F7C944C4232DFC310895"
+            "size_bytes": 4421,
+            "sha256": "434ED98C77792FB9B10A6713A9BFA008D54C67BCB3290CD8BB650C07BF788E34"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/companion_animal_center_8a8e",
-            "size_bytes": 4979,
-            "sha256": "DB8496D5A094334201DA279255BC995B39407BB50E8F5AEA8A388E4D1E7176BB"
+            "size_bytes": 5031,
+            "sha256": "93C1FE7DC99F05DA08F4634DD915CC22BA70DA86036DC679DD71D78F311005AB"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/sensor_guided_greenhouse_1b61",
-            "size_bytes": 4795,
-            "sha256": "712748BA34D33567D8D54D435ECDB92ABE376929B8F0CD8469CA55DCE1410F21"
+            "size_bytes": 4831,
+            "sha256": "A6EB5CA6087A4151A7C4B42D9B3B10FBE7288CC014B6BC4F7CDAF1C2673A29EF"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/monitored_poultry_farm_ee21",
-            "size_bytes": 4984,
-            "sha256": "89A613CC0C320B3C9C1BF5E88538BD55D8D09F80D74D82094C886AF738F5CCFC"
+            "size_bytes": 5026,
+            "sha256": "20085028DC01213B35BE9FE491259D074405DCC3A5CD954082EFDC4B4F164DCC"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/comminution_hub_e2b5",
-            "size_bytes": 4378,
-            "sha256": "B80EA7A6CC44FEE29BCBD2969197F58FE971D269218EA3D75CEEFD4C1FBCA6E1"
+            "size_bytes": 4418,
+            "sha256": "3A4D68095C04966473798010DE24A0E5AC4DBF3DDF29A0BFE01F18F8E3D9C1C6"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/mineral_products_works_3d1f",
-            "size_bytes": 4391,
-            "sha256": "BDDB1805A5E6857D2708456D4831E716F3A0FF7A81C5F90509EAEEDB10663A63"
+            "size_bytes": 4443,
+            "sha256": "2B05122E19F0CED7C87F32A1A7D0B678FE943F9F13D7802AC3B6CA0CD6079F38"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/primary_smelter_7b21",
-            "size_bytes": 4377,
-            "sha256": "A1BC5B850A054588800F2BBC70E1DEEF06158197016DF1B986EE95F3BB0EF725"
+            "size_bytes": 4422,
+            "sha256": "F44D00A65B550F241243521535FAE336B9BBD6934D87E208B1D92FAEEBFC651F"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/fuel_smelter_1c58",
-            "size_bytes": 4392,
-            "sha256": "8F2DB2340CA323A8C38D7A960D7FAAC14DC52DD9A45F273BF81DADF4198D4B51"
+            "size_bytes": 4435,
+            "sha256": "8F8E7CBB3045BF4B5867C73DC741834E0B468E9A625B1BF2AD7EB9D4DED3AB3F"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/precision_metals_works_e07a",
-            "size_bytes": 4402,
-            "sha256": "1AB345A232841351B7DBAD06687045395AE6B8D9D4B08A76C293DC255EDBC469"
+            "size_bytes": 4442,
+            "sha256": "15D9953F6E6567A33269F0175207FE5DA8FC36FE7E917D7649A3C24BF3E865C4"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/alloy_glass_works_c092",
-            "size_bytes": 4380,
-            "sha256": "986E80F77930A8239D8DC9FD687F97BDB004316C8384CE752A8688451A992B69"
+            "size_bytes": 4425,
+            "sha256": "16C31BAE63D88EC293674CB7DF2709CBB7CB7B19E82A41379146E8F0FA644AF2"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/casting_finishing_works_a0a4",
-            "size_bytes": 4393,
-            "sha256": "1E88ED7922874D8C852FB6AC61FCC0DDC6E2E4735526CFFAF6AF712DC5B11CE6"
+            "size_bytes": 4432,
+            "sha256": "088F85B8304676D7E9717E64ACFF02E9C2D948E7CAE9698A60E4763C4F3558E0"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/refinery_complex_4ffe",
-            "size_bytes": 4386,
-            "sha256": "0E9E516C541F75E7613CDD819A878A4C4C3D661569907211BA2948950640372F"
+            "size_bytes": 4418,
+            "sha256": "F0070B326CC36A0274C81D7D05F8996DDD1495184E8C5A7805820F2C08E1F776"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/gas_fertilizer_complex_a0eb",
-            "size_bytes": 4397,
-            "sha256": "48A5E4B042CCA081240B07EAE19DB1ABCC05D60AE18B16D5C4B45F5C448CA831"
+            "size_bytes": 4434,
+            "sha256": "F8800E12C75CB38DBE90035EAA37A100AD831CB76F6CAB0EDC53E2E450F98953"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/materials_chemistry_complex_1470",
-            "size_bytes": 4383,
-            "sha256": "67EEB6FB89A7B71E1D1B55CAE978D6EA24F83242B7634442292C2A552FEF735D"
+            "size_bytes": 4426,
+            "sha256": "B1719B2410F3AD1AF58697483726FB349D277DB78B45E56B69EE1F1E14E0B5FB"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/medical_chemistry_complex_f2d7",
-            "size_bytes": 4397,
-            "sha256": "A0C80D9A8B0B5AC12AC1978FDF2FB99A8DE7E4C3A5E7CE460122F04F75E93653"
+            "size_bytes": 4437,
+            "sha256": "823D35B0457AD66FA56CA4567693C78BB1BE1661C3AA55109BFC1B51D3479BFB"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/food_processing_campus_821f",
-            "size_bytes": 4393,
-            "sha256": "4F2F6A565B0438E1C1A43A5FAE8C0E7C0722FBBA6F05802161FDCAC7696FFC9F"
+            "size_bytes": 4430,
+            "sha256": "B8B3E625ADDD42DE2DB7026C4A2E9BCEEC48FB935AC9BF497E1AC9F08F212626"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/food_pack_campus_967c",
-            "size_bytes": 4386,
-            "sha256": "D73DB11BD1224D4D48715D1322ACEA47257DAC8ED5862C21D9A8D2C3BAA91AB9"
+            "size_bytes": 4431,
+            "sha256": "0FC065D1CA10E118A8D1A1AC0FB8B47D32AFA716E9F99F9E685116D64AD77819"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/crop_soil_bioprocessing_21df",
-            "size_bytes": 4406,
-            "sha256": "7443A5F9D950915D5DFC3AB03F0CC2435085BB9A5E512DD6347EF4073A34205C"
+            "size_bytes": 4452,
+            "sha256": "BDAEB0CC489431B1E97C681962187D8A4F012D06FADEB9C80F129F2FADA9075E"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/bioenergy_center_d5dd",
-            "size_bytes": 4378,
-            "sha256": "D24D4C5C3CA620A77457741CD60FF130FC72F932F2C9A08DC9B3D355A1B52D7E"
+            "size_bytes": 4422,
+            "sha256": "C842388F3C09245183B0AA96104DD35D26944AAD3E40097C0FB2364F673ED58A"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/water_utility_dfd0",
-            "size_bytes": 4382,
-            "sha256": "897D23EEED549687E81131EFCBC0BEF2BA8DC8138C87322147769A8F7450C01E"
+            "size_bytes": 4423,
+            "sha256": "FC52019089A5219167C2E8C47D9EC7F7EFE393641096B2328EB094C6F8FE20BB"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/process_water_chiller_4d95",
-            "size_bytes": 4392,
-            "sha256": "65BA20CF8145013BA731216A66C84B1F3823B01435870BD9B049A88833F4B041"
+            "size_bytes": 4431,
+            "sha256": "9D7E04137139A9CA8B338C2EF0FC027295583DD8105DE41BD5A7062C7A85B5DC"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/thermal_desalination_works_7f3b",
-            "size_bytes": 4407,
-            "sha256": "2EE8510C713C2436CF84B20EA213F16A92F6151B04E2555354A8EDDA6B1CF033"
+            "size_bytes": 4441,
+            "sha256": "BE08422038B0B99F6C645854A6EF063204A813C6C60B11BA33C06033FC5C160F"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/thermal_emissions_utility_7e01",
-            "size_bytes": 4388,
-            "sha256": "F1DF16BFECB1A362A4B2DBA5E321CC3F898A3983B97E92E5496B0B6E11C7A7EF"
+            "size_bytes": 4429,
+            "sha256": "4DFFA3FAE35B7946A1FA376F7B28829B1B85BEB5C1B800F0408F39F55D05ED12"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/materials_recovery_center_f85f",
-            "size_bytes": 4376,
-            "sha256": "C1B7ABADCC250A04971274E6895BD845C3C754F7267F1A28FCA4BA4147D96DDF"
+            "size_bytes": 4425,
+            "sha256": "043450622E98B54C1EB511A5A3D1C4836D8E087D888F5D5DE5FDFEDD1E2FD5CA"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/nuclear_fuel_complex_fcdd",
-            "size_bytes": 4393,
-            "sha256": "19725EE13EFDC7B277C3C0A257FFD455F5A31E5052EBE41C927A9D3BB670CA67"
+            "size_bytes": 4431,
+            "sha256": "2E38A6231FC84C43D336F515753FDAF8462F17F0AB5BD3DB29295E7C0FB8988F"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/nuclear_reprocessing_center_da69",
-            "size_bytes": 4398,
-            "sha256": "7F478BAF82A46BEBBAD1D808BD0B7BEA7767AC73BB71D4FFA91587B448C00372"
+            "size_bytes": 4435,
+            "sha256": "DC5298C31B56B0A4C2C73DC1D67E08ABA54850E89A58B7BE27E2A5CD4F01C527"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/nuclear_fuel_fabrication_cell_773d",
-            "size_bytes": 4404,
-            "sha256": "F475A902BDBCB5F58A2BEC02282235C9B009D9A4412E74A7C5D616403592BAE5"
+            "size_bytes": 4441,
+            "sha256": "4A508742EE028BEA3F943A32D6C54886D8A210FB21BA56FC513F25552F728AB6"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/precision_components_fab_2554",
-            "size_bytes": 4385,
-            "sha256": "26258B3A70A665B77C5FD3EBF2DAE8965D05218C608E72B6A9D414F98E17164B"
+            "size_bytes": 4429,
+            "sha256": "84834D8B956D227EA3D1F972D766167DF2FD4A89E804B577DA629040E0A4ECAB"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/robotic_components_fab_72b0",
-            "size_bytes": 4400,
-            "sha256": "5E7754C64AAF3AA4D1FE02818C64B320BE809C6FB7555E0A921AED52F2D4FF15"
+            "size_bytes": 4441,
+            "sha256": "EEE6DCAF2E715CE6EF3A24C2010B331C251A5F42AE9ECBC27D4CD9736A3C5D7E"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/general_manufacturing_fab_1e5e",
-            "size_bytes": 4391,
-            "sha256": "617B7CA78AE77839BE4EA8723DAA7CD8C756CB2BF95F8174D5EE8F0EF92E4DA4"
+            "size_bytes": 4430,
+            "sha256": "A503BF714B68625842429B59D0DE10EF5A327810E000C36594E7E5217FE3C9FB"
         },
         {
             "path": "mods/RecursiveIndustry/AssetBundles/orbital_fabrication_fab_1d73",
-            "size_bytes": 4383,
-            "sha256": "F4604D576CBB6820E2F266FA63FBE1191243A1A4059BBF780C3F0BF40E63073E"
+            "size_bytes": 4423,
+            "sha256": "235DA93E66C553D0BEEC9C2B6BB10B6783F191EA6BD78434575A54BE7E225873"
         }
     ],
     "previews": [
         {
             "path": "art/RecursiveIndustry/Buildings/previews/accelerator_works.png",
-            "size_bytes": 31967,
-            "sha256": "58FC23F20D65F9353611942842360522890FEA1049139AEE513CCAED9A447FFA"
+            "size_bytes": 197352,
+            "sha256": "C211C20452E8ADA7F1C2F5D981422447A922054930004A0A4F0C1C0895AD4BB8"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/curation_office.png",
-            "size_bytes": 28819,
-            "sha256": "334504F186D0D9915A63EDC789E5BE388E79A3403C513F3BEDF561F99DD87A3A"
+            "size_bytes": 195229,
+            "sha256": "1AB7D7E476027CDB41A514A4AEEED9983377C52791EDAA75E0CB51B2A7165FC1"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/model_development_center.png",
-            "size_bytes": 30659,
-            "sha256": "E7675F3D20B9F1371EBA88EFC43D980DA22EEE8A63B356D0A2929B90E72693D9"
+            "size_bytes": 194024,
+            "sha256": "66A7D150E689E4C603F0A58805683C5B5D00E1B5C38E6810D00657DB4C0381C2"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/ai_electronics_cell.png",
-            "size_bytes": 29359,
-            "sha256": "40BB10822F225CBDFC79E179178424652C7CBB174E2B08E705F818DC15727706"
+            "size_bytes": 157696,
+            "sha256": "5E3892AF88157119C70AB6C4545E422556802B6CB7D5D9757D0AE2EE64E9AD3E"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/electronics_reclaimer.png",
-            "size_bytes": 32509,
-            "sha256": "2620DC9F1E27321F991B388F8B5D6BA128298426F75A40D7347B93ADC2F1888C"
+            "size_bytes": 181480,
+            "sha256": "A7D7C333749016B7C45A33EC4725C3BBB5AF6ED3397E27435D8ACA22690B5FCC"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/ai_science_institute.png",
-            "size_bytes": 28229,
-            "sha256": "180730C873B76C398FFA7F0028A9F49122DAF522B62993D55B4BFF07653857B9"
+            "size_bytes": 162427,
+            "sha256": "C3FC3218F9E108EADA4D6A2D47C6C5F0BF33112DBF4C376FBBA9AEC106F7A909"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/pilot_science_complex.png",
-            "size_bytes": 29326,
-            "sha256": "BC2D98CDB0C176CC77B6ABFBF5F575EE287D53A0D9B986AA694A940D0D140C74"
+            "size_bytes": 159483,
+            "sha256": "214461EA719F3EBEC3CDD3E8FA0C7D9F58FCCC839340FEB6A07EB372C180804C"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/systems_integration_complex.png",
-            "size_bytes": 32780,
-            "sha256": "32E87C58CF1FEAC490C4D2242D4400A52C1427C9E2CA49B74D35E66FF67A7CDA"
+            "size_bytes": 182463,
+            "sha256": "0C65BD6482731110879BA9BB75EC4A3E9668577148FBE6A4866166042727BA91"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/control_deployment_gateway.png",
-            "size_bytes": 28702,
-            "sha256": "A2137D6EC0B5382606478F4E03A819A58911458A310F4D723048DB774A6A44DE"
+            "size_bytes": 124833,
+            "sha256": "F064737A26C9269DAEDB9B8065083714131C4ACF1DD5F6622F7194D1CA6624CB"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/local_deployment_controller.png",
-            "size_bytes": 23413,
-            "sha256": "CF9077545EA10981558192AD828BEFD35C5EDBE60F1C5F10FCF73DC78D67B455"
+            "size_bytes": 111911,
+            "sha256": "3371F0316DBAC2F9E481CB4CA6CA40FE32E276795937F1C472F44B3DA4572E26"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/deployment_assurance_campus.png",
-            "size_bytes": 27788,
-            "sha256": "201B1B82AC30616AB65D501C364BADF909156E317438A8C1046AE326EAC30357"
+            "size_bytes": 194674,
+            "sha256": "CD65168FCC24357F76916AB0428ECFD6169FA3A85930D5AFC7FD7E14B20A1238"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/autonomous_microchip_complex.png",
-            "size_bytes": 30096,
-            "sha256": "097676310B63252C06F9672687E2366F777EDB127B722F778758D167B7126413"
+            "size_bytes": 215428,
+            "sha256": "028D10A52948B9B715C256CB533693C03E4CAE4E94FE549443C097B44C2712FF"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/capital_fabrication_matrix.png",
-            "size_bytes": 29961,
-            "sha256": "23CDDB82AAF0E852971C6022334A02AC2C118EDE77FBF4B9A76DFA437B4CC675"
+            "size_bytes": 192811,
+            "sha256": "8A3EDB2FB2D47AE1CB5611CEC30D2E808B3A7480E3B985B69A2A827B9DC49349"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/orbital_mission_complex.png",
-            "size_bytes": 29185,
-            "sha256": "50472DF37339B737102873C4E0527C857A221AB4BCBBDB9ABF3CFC6D2C3D52A3"
+            "size_bytes": 191249,
+            "sha256": "4D23E1387F880F403D0A79AC9FD440BA7ABABAC973AA4D87E7E9EF95FA6C6075"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/frontier_project_complex.png",
-            "size_bytes": 33709,
-            "sha256": "E403B51FD72B048616E411159240937D61C8AFD82B10C7E0ABCE8A476F8391EC"
+            "size_bytes": 171887,
+            "sha256": "C2BF799B2A7B8DDB60AD323CF949A6FF1A37BC32A326A2E063058022BBAC8603"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/recursive_integration_array.png",
-            "size_bytes": 31574,
-            "sha256": "95DC7A8B8CFC7B809C9BE4946F23825ABC92556998D7F8F114105E6E59417818"
+            "size_bytes": 213823,
+            "sha256": "513039399A3708076D193DF852AC1F2694B7432371323DEF85F81A9601B8944C"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/autonomous_construction_nexus.png",
-            "size_bytes": 32887,
-            "sha256": "98D5B57918A704025E2D157D45C2D17BA2A06211BEB67915A09FE778756A4908"
+            "size_bytes": 128749,
+            "sha256": "D53B3C754171B86D0CE1DBDCAAB01823EC984846D9B7274568377A11D4E3E45F"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/ai_operations_i.png",
-            "size_bytes": 31265,
-            "sha256": "CAC2AF7E7A4FA1A86D42EC38E64B55399F08FCDEBE96710EB0E8DFBD85C39A88"
+            "size_bytes": 205461,
+            "sha256": "2A023CB43A0567DEF2B59BD0FB2ED1C9CD739C2076940EB97ABD6E5013D3390E"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/ai_operations_ii.png",
-            "size_bytes": 38121,
-            "sha256": "6274388FCEE5EBDF9959CFECE545FE32079F234C6FDB4886FA9B6169952102EC"
+            "size_bytes": 235908,
+            "sha256": "A875B940053A55501E5E1CE93D72DD0440CB15D23377A1DEC01DFC3A7DE9752F"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/ai_operations_iii.png",
-            "size_bytes": 42869,
-            "sha256": "F228908218C8D6016CEC41D78F10BC67EA3F289BC389FF4AD824A74728B8DBA2"
+            "size_bytes": 259762,
+            "sha256": "AD2DE91E9A3D88B163DD55373C5E1F21D16812D4962F06D76342285CA5C959BA"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/orbital_power_array.png",
-            "size_bytes": 29075,
-            "sha256": "D4894C5AD36677390E15FFDA13249A3157F9AEB605B80945E35E068B34A71590"
+            "size_bytes": 202823,
+            "sha256": "2358467E0EA7ABE5E79A70D4CBFA024CCAF6CEFE0272DE701AB9685D8874596A"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/companion_animal_center.png",
-            "size_bytes": 29355,
-            "sha256": "85BD0DC98D558FFCD1A8C11DCA531E1CA5EF39F860F111661E2334935304B8F3"
+            "size_bytes": 191728,
+            "sha256": "DFE676DF84B6E1CC048285E395174B5361F8113F08CE00309698DDAD0539832A"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/sensor_guided_greenhouse.png",
-            "size_bytes": 59539,
-            "sha256": "12F457AF2C6F6D0FB9C8CD6CF92A669262F6CEFA25A470E6EBA9F59D7A9D47D1"
+            "size_bytes": 301239,
+            "sha256": "B1EFA4E0C014C91FEF3D921304A703EA80DAC1C0398FF023E5E94AEE1525FB7A"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/monitored_poultry_farm.png",
-            "size_bytes": 33246,
-            "sha256": "D51735AA69876E06AAA97BCCD663C04DA5A8946D6CAE1EFEC95AD3E7B07B8BA5"
+            "size_bytes": 179431,
+            "sha256": "84C428CD7BD6C91474B00F740AB6BF1A06180BD43775EFA1BF7B6B865C075A3A"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/comminution_hub.png",
-            "size_bytes": 26334,
-            "sha256": "5EB6B4A05B86ABA344DFEB330E9CFECEBC66103A5589E278CFF55A5E1AE2CEB3"
+            "size_bytes": 165784,
+            "sha256": "7D2A6C7446A8C9B38466E329AC4677BD28D2620C63F8E267E08190A07C16E17E"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/mineral_products_works.png",
-            "size_bytes": 29181,
-            "sha256": "FEF0B8322F1C5A649C48F50CA8B756F223CE4ECF1194BD8DD85545151C752CFA"
+            "size_bytes": 199221,
+            "sha256": "3AD8E845204717D6C6617CD4BCF5A7E0F3A30DC0E594F852C98195D676B77D55"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/primary_smelter.png",
-            "size_bytes": 24831,
-            "sha256": "7CF3F8924C32D3AB2E32B7EEDE7B319019B5ADA769A6B365C125F64110427A62"
+            "size_bytes": 133099,
+            "sha256": "644AEDC773162845724A063CEEEA73D11A8D68B1E6B1232E200A0726488B4FC9"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/fuel_smelter.png",
-            "size_bytes": 25475,
-            "sha256": "4BC598E1659E83590E3DB6DAE4C6A2DC3E0C96A5F60A03557B50BDC5AB258956"
+            "size_bytes": 174429,
+            "sha256": "50A37FFEB6A660B6CC15FBBAC6337D21B8E1263251E4ED8000BC55FB5C5A0149"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/precision_metals_works.png",
-            "size_bytes": 37365,
-            "sha256": "9FEEBFD1931567FD8B4D2FC25DC7639A32F86D69EC28117D650F980510461917"
+            "size_bytes": 236563,
+            "sha256": "E425A2EFCDC22C63A41288CB0647F3398A23309218EF85BFD2FD2BDE2C4EE999"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/alloy_glass_works.png",
-            "size_bytes": 30636,
-            "sha256": "F2533F5AA0EAB137B0631F93D07D17A408AE2476D8F4B56053058A1483212A43"
+            "size_bytes": 163368,
+            "sha256": "C747155496824EBCEA7BC7237A0A4078300FB6186D9D9645B7795D56458DCDFA"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/casting_finishing_works.png",
-            "size_bytes": 29128,
-            "sha256": "2F199EFC85F3B94F60EF05041519847721F8B78162781A87DA9383FCA383031B"
+            "size_bytes": 196474,
+            "sha256": "E5B9339ED0CA3A8BAA3DB8427C04DB93E6651B78E1BE4BB7D8E8F2CAA1BD179B"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/refinery_complex.png",
-            "size_bytes": 41360,
-            "sha256": "01298D97B46C9F5E73EC0C0E003FDA7BE45D3BF8DEDE8CC2E0EAD803DF39E6E4"
+            "size_bytes": 206348,
+            "sha256": "F8B001CA47D7AC470A490CD8F0103DDD3F9C8BFDC6580F0782875FC822FEDACE"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/gas_fertilizer_complex.png",
-            "size_bytes": 39089,
-            "sha256": "951BF9148034DC5973033662A9BA2392A036D2BE8C00DB8EBF955E19C365C8B3"
+            "size_bytes": 207252,
+            "sha256": "206065F03F0B9FC671632308B0CFB8F692F93D1F2F24D2B62BEEF92C9F185120"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/materials_chemistry_complex.png",
-            "size_bytes": 40574,
-            "sha256": "BA2659FC4736DAD4EF838A4C862ABD358AED0085BBC4818A707CB1D39706F7A8"
+            "size_bytes": 195646,
+            "sha256": "704100C236748C5EBF42475D0C310A63E935EC0528794EDD99EA7BF49845B5EB"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/medical_chemistry_complex.png",
-            "size_bytes": 35165,
-            "sha256": "F27A37AA5363F28995B2CB26C4709E1977B7DBE7FDB953AC150A688B6D5F9D08"
+            "size_bytes": 187958,
+            "sha256": "5F2A25DEAE4005FDF68751AAC8120759A2E06613795B5A9AEFDA221ECC881A70"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/food_processing_campus.png",
-            "size_bytes": 34604,
-            "sha256": "8868C7B51BBD2E4FA8ADCD739686C530068D7B4BA1118F5FF3311FDC2FA276BF"
+            "size_bytes": 190996,
+            "sha256": "9F27BD424D1779E859AB536EAB76ACF5D5B593DAD1851F6FC21D09793D2A76BD"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/food_pack_campus.png",
-            "size_bytes": 36978,
-            "sha256": "74035F107EFD9D674D15C036AF92A677EBB14310663D7584CE7B7E745AECA015"
+            "size_bytes": 198720,
+            "sha256": "FB9E3716E2A8B9DA47EECC4EBC5A3EF88B9AE07DA476F6434A9379178901129B"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/crop_soil_bioprocessing.png",
-            "size_bytes": 30596,
-            "sha256": "553E7212119CB104C558A45B0862578BB20019825B887A3A21881655CFEB0968"
+            "size_bytes": 163086,
+            "sha256": "C356036A6CF4075D6E1944D672DD5D2DEACC25F5EDD294E90B1545C914CE8BB1"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/bioenergy_center.png",
-            "size_bytes": 29725,
-            "sha256": "1B85F1F9C35E3C50166A593572777C5E1177F1D09A3038665F30F992A65F2212"
+            "size_bytes": 147055,
+            "sha256": "97435A444D037A19F1C74B2F56AC18198FC810F700D70D7893F6EB0787CC0C98"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/water_utility.png",
-            "size_bytes": 29809,
-            "sha256": "2430B7B7CCCD84E8AEE86EB148D4D3BE8D3358A761575C2A5310F052DCA48E8B"
+            "size_bytes": 174998,
+            "sha256": "C7C0209C13359E530CA7C45E9E29C5203302A016B0B610EFD89F6199025DD39B"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/process_water_chiller.png",
-            "size_bytes": 42169,
-            "sha256": "9FC2C02BEFC24E75F9DC7728F441A16DF7FDB4726A32B6930B97180C8E3E5F7C"
+            "size_bytes": 229457,
+            "sha256": "6C3AB091A6A8E50BB0013312D48A0ED877DE9DAE878373ABB9F41225C87C4622"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/thermal_desalination_works.png",
-            "size_bytes": 30548,
-            "sha256": "61C2613F21DFED1FE2F41F2859C56175D399F6DE4AAFD854E0F831AE5D6C3480"
+            "size_bytes": 182506,
+            "sha256": "F5BB86F4A8C734116F52FFEB52F415644FA8AE4EAA3689E8C0B6143EE407E0A3"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/thermal_emissions_utility.png",
-            "size_bytes": 35024,
-            "sha256": "2990DB08665968E91BB0701D4C4270CB9136ACB99D43ABB59B466CCB06FB33E9"
+            "size_bytes": 181398,
+            "sha256": "638B332A5F23CA3DF236B76B51E9C5F373E62A394AE3B7AF6C116A4EC78FAB63"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/materials_recovery_center.png",
-            "size_bytes": 27916,
-            "sha256": "6B0FDA0C128771EE0416CF813EFE916A64E6C833DEDA67B45D3A2228C6909D06"
+            "size_bytes": 187158,
+            "sha256": "86A64DEA013390BDBECCE3D4115BB3A2CAB1635CABE6370F9CA67047B939D7DE"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/nuclear_fuel_complex.png",
-            "size_bytes": 28083,
-            "sha256": "9B62F9D738F8305339012E63DB537BB78A43B19275EA16A78A77A2652C4BAAE4"
+            "size_bytes": 220405,
+            "sha256": "B3973F274DD84C0D916819A1DB908D2F8A3EDD91DA303744120D11DD85798467"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/nuclear_reprocessing_center.png",
-            "size_bytes": 27220,
-            "sha256": "A1CE5F364E9B9A51E0B04EB5C34AA152B1CBC08C72E8299C3E4BB09ECB71A73C"
+            "size_bytes": 208168,
+            "sha256": "AF3D2B8A1FA1728D8D403CA34FCEE139E646E458AE365A03BD06285B34C6A8A2"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/nuclear_fuel_fabrication_cell.png",
-            "size_bytes": 25453,
-            "sha256": "F3DD38B0764A65499F60082DEFD4762F790299B9DA560C676579C7DDBA138D6C"
+            "size_bytes": 162133,
+            "sha256": "D1C02F9B51B73EAF0EFA017E9ADB08D6281CBCD564852CDBCA3528C4A0AF632A"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/precision_components_fab.png",
-            "size_bytes": 29106,
-            "sha256": "1A59FB3EC0530B3736B6172576CF0796AC2A023838E4687F3AC25211CAE54D51"
+            "size_bytes": 205281,
+            "sha256": "6FF2EDEC205ED568CCBFD3C5A79D0123DD75C24438349DB21EEC1FF94ED24AD7"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/robotic_components_fab.png",
-            "size_bytes": 30685,
-            "sha256": "D95118A3E971B45D141E4A4FBD927AC42FDEF29D18574D76667A861C2EC887EA"
+            "size_bytes": 205416,
+            "sha256": "7CA7A9392D38FEAEBFD9DF6D51F5A043740DDBC255D969061ADC5E96EB9243B0"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/general_manufacturing_fab.png",
-            "size_bytes": 30187,
-            "sha256": "019DE947F7F2D77FA91B7D22254A799CC51DFD5E728A3CDED9C39A9F8131234D"
+            "size_bytes": 195634,
+            "sha256": "81D8D2A6327D9ADB461B7977B4576009AA6DF35C2DCEA2A88417BAC4050C3EA9"
         },
         {
             "path": "art/RecursiveIndustry/Buildings/previews/orbital_fabrication_fab.png",
-            "size_bytes": 31099,
-            "sha256": "F468223CCECE9EC4D4C5C408403F37D82F350992475A6999A6FFD7560854802E"
+            "size_bytes": 171191,
+            "sha256": "08BF826FEF9952E1DDBEC2FFA17C5F6A38DB1424CC62252F95D8B5013B6319B2"
         }
     ],
     "dependencies": [
@@ -1244,18 +1244,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.9891998767852785,
+                3.4700000286102295,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                5.978399753570557,
-                8.835999488830567
+                11.75,
+                6.940000057220459,
+                9.75
             ],
             "triangles_per_lod": [
-                552,
-                282,
-                186
+                684,
+                384,
+                276
             ],
             "renderers_per_lod": [
                 3,
@@ -1267,9 +1267,9 @@
             "recipe_sign": true,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "88AA492DB446DF05595C3102A204F5D39F2E59442A4FDD83D9135467F8A683C2",
+            "geometry_sha256": "BB3B37DA816AA4CC17C070D823012252A1D3D6EB6B1C3FDA7CA0EE14C9E7F5A8",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/accelerator_works.png",
-            "nonblank_pixels": 118315
+            "nonblank_pixels": 211685
         },
         {
             "key": "curation_office",
@@ -1284,18 +1284,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.8387999534606935,
+                3.5999999046325684,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                5.677599906921387,
-                8.835999488830567
+                11.75,
+                7.199999809265137,
+                9.75
             ],
             "triangles_per_lod": [
-                264,
-                204,
-                144
+                996,
+                648,
+                264
             ],
             "renderers_per_lod": [
                 3,
@@ -1307,9 +1307,9 @@
             "recipe_sign": true,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "D4228131D02989DE5777911EEAFD20F1E8587A1133E463A96243F9176FAD6BCD",
+            "geometry_sha256": "B6DB2827B2432F9DF982408AE93C1716915CD28E2C4CBC7F677D60DB7AD339A3",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/curation_office.png",
-            "nonblank_pixels": 121472
+            "nonblank_pixels": 215345
         },
         {
             "key": "model_development_center",
@@ -1324,18 +1324,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.744800090789795,
+                3.755000114440918,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                5.48960018157959,
-                8.835999488830567
+                11.75,
+                7.510000228881836,
+                9.75
             ],
             "triangles_per_lod": [
-                252,
-                228,
-                96
+                1568,
+                828,
+                412
             ],
             "renderers_per_lod": [
                 3,
@@ -1347,9 +1347,9 @@
             "recipe_sign": true,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "2A40E353F5F65EA52E8BC693AFA5E9D8265B1E71264443EA323A4FB317AE59DD",
+            "geometry_sha256": "0A5F92E98BE7114F28FF640FFC0C8B9BAD8234B4D4E9E4D2058DB2D2BEFF49A2",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/model_development_center.png",
-            "nonblank_pixels": 126836
+            "nonblank_pixels": 223875
         },
         {
             "key": "ai_electronics_cell",
@@ -1364,18 +1364,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.9891998767852785,
+                3.180000066757202,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                5.978399753570557,
-                8.835999488830567
+                11.75,
+                6.360000133514404,
+                9.75
             ],
             "triangles_per_lod": [
-                444,
-                240,
-                156
+                672,
+                420,
+                276
             ],
             "renderers_per_lod": [
                 3,
@@ -1387,9 +1387,9 @@
             "recipe_sign": true,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "DBF6F070B0A85D62ED7804C198660B723653C2D17D7926E6671AA79E59ED4185",
+            "geometry_sha256": "E073F6BF436EBA0EEE3AF1BFEB5A5B1C1EA1C0D110146E924274712179BD9F3B",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/ai_electronics_cell.png",
-            "nonblank_pixels": 117835
+            "nonblank_pixels": 173716
         },
         {
             "key": "electronics_reclaimer",
@@ -1404,18 +1404,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.857600212097168,
+                3.0350000858306885,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                5.715200424194336,
-                8.835999488830567
+                11.75,
+                6.070000171661377,
+                9.75
             ],
             "triangles_per_lod": [
-                360,
-                282,
-                204
+                1376,
+                804,
+                420
             ],
             "renderers_per_lod": [
                 3,
@@ -1427,9 +1427,9 @@
             "recipe_sign": true,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "92A7479665D85C07566E80E5D56D113F809B976A44925FED01B1669A170A8890",
+            "geometry_sha256": "9CCE4780ADC14D97013CD6F36D743B79354F43806772007B9FAA9D7B22D76443",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/electronics_reclaimer.png",
-            "nonblank_pixels": 104066
+            "nonblank_pixels": 211807
         },
         {
             "key": "ai_science_institute",
@@ -1444,18 +1444,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.8387999534606935,
+                3.680000066757202,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                5.677599906921387,
-                8.835999488830567
+                11.75,
+                7.360000133514404,
+                9.75
             ],
             "triangles_per_lod": [
-                240,
-                198,
-                126
+                1080,
+                588,
+                312
             ],
             "renderers_per_lod": [
                 3,
@@ -1467,9 +1467,9 @@
             "recipe_sign": true,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "BA4A80BC10F219702D89E195744BAD3AFCC91C6D7AECFDB8541E0468014BDB29",
+            "geometry_sha256": "AE3CD393CF93F4A8366BA82D3B71B8BF94EC6A9E2F166327C7FE8A309182762F",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/ai_science_institute.png",
-            "nonblank_pixels": 122083
+            "nonblank_pixels": 209808
         },
         {
             "key": "pilot_science_complex",
@@ -1484,18 +1484,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.89520001411438,
+                3.315000057220459,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                5.79040002822876,
-                8.835999488830567
+                11.75,
+                6.630000114440918,
+                9.75
             ],
             "triangles_per_lod": [
-                336,
-                246,
-                126
+                876,
+                492,
+                280
             ],
             "renderers_per_lod": [
                 3,
@@ -1507,9 +1507,9 @@
             "recipe_sign": true,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "91B5AB52B3A565F4C06DD02B5B4EA84282F0C5131A28F642DB952EE2151BFB54",
+            "geometry_sha256": "8399F05F9CD2D2EA85141F53A0C83F6AE6223B0A8AC3C40C4321688B2E98D4CA",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/pilot_science_complex.png",
-            "nonblank_pixels": 107091
+            "nonblank_pixels": 190970
         },
         {
             "key": "systems_integration_complex",
@@ -1524,18 +1524,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.2899999618530275,
+                3.440000057220459,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                6.579999923706055,
-                8.835999488830567
+                11.75,
+                6.880000114440918,
+                9.75
             ],
             "triangles_per_lod": [
-                288,
-                264,
-                132
+                744,
+                408,
+                264
             ],
             "renderers_per_lod": [
                 3,
@@ -1547,9 +1547,9 @@
             "recipe_sign": true,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "95617C52833510B5DF9BBF345CB5DC15C3007E1DB1E1227F2D607AE0D324B863",
+            "geometry_sha256": "D1E797D0DDBAE9E418E391F298D5045E46BF58EA364196EB3479A20CF311ECD2",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/systems_integration_complex.png",
-            "nonblank_pixels": 127682
+            "nonblank_pixels": 232444
         },
         {
             "key": "control_deployment_gateway",
@@ -1564,18 +1564,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.120800018310547,
+                3.7799999713897705,
                 0.0
             ],
             "bounds_size": [
-                7.372799873352051,
-                6.241600036621094,
-                7.06879997253418
+                7.75,
+                7.559999942779541,
+                7.75
             ],
             "triangles_per_lod": [
-                312,
-                276,
-                120
+                600,
+                324,
+                204
             ],
             "renderers_per_lod": [
                 2,
@@ -1587,9 +1587,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "BBD439BFDA6E09BA23482F54A067508932E882DB53EFEC20A6FCD9778E55B11D",
+            "geometry_sha256": "FE02151D24B6943E25AB4109CF03E6090E43570B2C1D0117A4EDAA3E1AFD3808",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/control_deployment_gateway.png",
-            "nonblank_pixels": 93749
+            "nonblank_pixels": 167794
         },
         {
             "key": "local_deployment_controller",
@@ -1604,18 +1604,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.143199920654297,
+                2.9600000381469727,
                 0.0
             ],
             "bounds_size": [
-                5.529599666595459,
-                4.286399841308594,
-                5.301599979400635
+                5.75,
+                5.920000076293945,
+                5.75
             ],
             "triangles_per_lod": [
-                180,
-                150,
-                90
+                576,
+                312,
+                160
             ],
             "renderers_per_lod": [
                 2,
@@ -1627,9 +1627,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "6F19B6AE99B734786C768CCE3BF20EA679383D4AA56901488C6E97060421E773",
+            "geometry_sha256": "567C2D92C8AF3085B1786BE7DC4B3D5D2B728DD6E8646BD29E15E3D7DD680118",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/local_deployment_controller.png",
-            "nonblank_pixels": 96786
+            "nonblank_pixels": 172075
         },
         {
             "key": "deployment_assurance_campus",
@@ -1644,18 +1644,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.8387999534606935,
+                3.7300000190734863,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                5.677599906921387,
-                8.835999488830567
+                11.75,
+                7.460000038146973,
+                9.75
             ],
             "triangles_per_lod": [
-                192,
-                168,
-                108
+                1140,
+                600,
+                336
             ],
             "renderers_per_lod": [
                 2,
@@ -1667,9 +1667,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "44A781A1B247B2482739484EAE1A85A895620983FE602CCA32A1C136B21B3838",
+            "geometry_sha256": "662C2CA56BC24D1CDF6B643E2851F14AABE0920E292ABCE7E543006B0320B876",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/deployment_assurance_campus.png",
-            "nonblank_pixels": 121969
+            "nonblank_pixels": 174362
         },
         {
             "key": "autonomous_microchip_complex",
@@ -1684,18 +1684,18 @@
             ],
             "bounds_center": [
                 0.0,
-                1.503999948501587,
+                1.534999966621399,
                 0.0
             ],
             "bounds_size": [
-                12.902399063110352,
-                3.007999897003174,
-                7.06879997253418
+                13.75,
+                3.069999933242798,
+                7.75
             ],
             "triangles_per_lod": [
-                624,
-                336,
-                204
+                984,
+                612,
+                284
             ],
             "renderers_per_lod": [
                 2,
@@ -1707,9 +1707,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "A91147BBD5657EF17EBE7E71262C9561E06F81AEF9BACAF7B29CD2E2D35494E1",
+            "geometry_sha256": "29199A591615979712F13D884F5D072B34B8F738FEFCE4EA3521C16383280B48",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/autonomous_microchip_complex.png",
-            "nonblank_pixels": 66703
+            "nonblank_pixels": 200296
         },
         {
             "key": "capital_fabrication_matrix",
@@ -1724,18 +1724,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.1489999294281008,
+                3.559999942779541,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                6.297999858856201,
-                8.835999488830567
+                11.75,
+                7.119999885559082,
+                9.75
             ],
             "triangles_per_lod": [
-                288,
-                216,
-                144
+                852,
+                528,
+                408
             ],
             "renderers_per_lod": [
                 3,
@@ -1747,9 +1747,9 @@
             "recipe_sign": true,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "56132AB3A1A23D57EBAE085484CB951754576A7777CE3881189F5B918D60F607",
+            "geometry_sha256": "BBF4DFF317869649E31900CA8D374C27443CC63DF7F6D8DC1568D258ABD7225C",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/capital_fabrication_matrix.png",
-            "nonblank_pixels": 119690
+            "nonblank_pixels": 194980
         },
         {
             "key": "orbital_mission_complex",
@@ -1764,18 +1764,18 @@
             ],
             "bounds_center": [
                 0.0,
-                1.8423999547958375,
+                1.9800000190734863,
                 0.0
             ],
             "bounds_size": [
-                12.902399063110352,
-                3.684799909591675,
-                7.06879997253418
+                13.75,
+                3.9600000381469727,
+                7.75
             ],
             "triangles_per_lod": [
-                680,
-                404,
-                168
+                1116,
+                600,
+                248
             ],
             "renderers_per_lod": [
                 2,
@@ -1787,9 +1787,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "B87E88F5AAF9EC27D7963B9570CB90619C6F734192791B0B7868B6BE7BD1A4F0",
+            "geometry_sha256": "21D6B00399DD69DB83DA892CED6AA45BBAB6E0979D5C6952108CD73948C924FB",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/orbital_mission_complex.png",
-            "nonblank_pixels": 62197
+            "nonblank_pixels": 198098
         },
         {
             "key": "frontier_project_complex",
@@ -1804,18 +1804,18 @@
             ],
             "bounds_center": [
                 0.0,
-                4.077249526977539,
+                4.699999809265137,
                 0.0
             ],
             "bounds_size": [
-                12.902399063110352,
-                8.154499053955079,
-                12.370399475097657
+                13.75,
+                9.399999618530273,
+                13.75
             ],
             "triangles_per_lod": [
-                444,
-                288,
-                192
+                984,
+                648,
+                352
             ],
             "renderers_per_lod": [
                 3,
@@ -1827,9 +1827,9 @@
             "recipe_sign": true,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "057A7BB0FCE005056249E0B7171DBF28825411AB5635069ED45AF908ABEC3CFD",
+            "geometry_sha256": "B1368D5EB202BC6F393B5FBB7A2E6600B4950EB9B051DD94108DC6CD3A6C4C08",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/frontier_project_complex.png",
-            "nonblank_pixels": 141803
+            "nonblank_pixels": 175664
         },
         {
             "key": "recursive_integration_array",
@@ -1844,18 +1844,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.744800090789795,
+                3.765000104904175,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                5.48960018157959,
-                8.835999488830567
+                11.75,
+                7.53000020980835,
+                9.75
             ],
             "triangles_per_lod": [
-                264,
-                240,
-                108
+                1620,
+                888,
+                384
             ],
             "renderers_per_lod": [
                 3,
@@ -1867,9 +1867,9 @@
             "recipe_sign": true,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "5BAEC3440EB3D1E28E80C1D242FCB15B3B8D5AF75C4C72759BD7E0E2A4E1C329",
+            "geometry_sha256": "B027248A37A7EEAD5CE4C53CFB620139E7CA3DBC232A647DBEC4A2E13B92923B",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/recursive_integration_array.png",
-            "nonblank_pixels": 128849
+            "nonblank_pixels": 209997
         },
         {
             "key": "autonomous_construction_nexus",
@@ -1884,18 +1884,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.1772000789642336,
+                3.6575591564178467,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                6.354400157928467,
-                8.835999488830567
+                11.75,
+                7.315118312835693,
+                9.75
             ],
             "triangles_per_lod": [
-                336,
-                252,
-                174
+                760,
+                456,
+                312
             ],
             "renderers_per_lod": [
                 3,
@@ -1907,9 +1907,9 @@
             "recipe_sign": true,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "EAC80ECDCD9189E350A4FC10040D1D4BC475CC1E2213CA9892B6F4038D3062B9",
+            "geometry_sha256": "32D96B020FEEBA7FE5E2288D5A9476A831BD16DB1A7EC5A86BBCB950392E4519",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/autonomous_construction_nexus.png",
-            "nonblank_pixels": 119688
+            "nonblank_pixels": 221926
         },
         {
             "key": "ai_operations_i",
@@ -1924,18 +1924,18 @@
             ],
             "bounds_center": [
                 0.0,
-                4.934999942779541,
-                -0.35249900817871096
+                7.400000095367432,
+                0.0
             ],
             "bounds_size": [
-                66.39360046386719,
-                9.869999885559082,
-                26.930999755859376
+                75.75,
+                14.800000190734863,
+                29.75
             ],
             "triangles_per_lod": [
-                1008,
-                360,
-                120
+                2208,
+                1452,
+                396
             ],
             "renderers_per_lod": [
                 2,
@@ -1947,9 +1947,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "846AE82A461B9AAEC0259A2DE0002EB0ED013E937CF2207A7BF3DE5C4F5FC15A",
+            "geometry_sha256": "BE6EA8ABAF8C8592AC1291E67789C61CDD747835D8C264FB4CE497DEE2AEA539",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/ai_operations_i.png",
-            "nonblank_pixels": 44563
+            "nonblank_pixels": 164529
         },
         {
             "key": "ai_operations_ii",
@@ -1964,18 +1964,18 @@
             ],
             "bounds_center": [
                 0.0,
-                9.982799530029297,
-                -0.35249900817871096
+                11.369999885559082,
+                0.0
             ],
             "bounds_size": [
-                66.39360046386719,
-                19.965599060058595,
-                26.930999755859376
+                75.75,
+                22.739999771118164,
+                29.75
             ],
             "triangles_per_lod": [
-                2220,
-                756,
-                144
+                2340,
+                1596,
+                468
             ],
             "renderers_per_lod": [
                 2,
@@ -1987,9 +1987,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "70E0751296515C7878B0CDA8AFE88DCC0C9E645FE36359515F5B230140552EBB",
+            "geometry_sha256": "415CD054E83F4FD731F53DC87C88D9D3C4376A48F7059F8522F5452615593553",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/ai_operations_ii.png",
-            "nonblank_pixels": 57339
+            "nonblank_pixels": 192951
         },
         {
             "key": "ai_operations_iii",
@@ -2004,18 +2004,18 @@
             ],
             "bounds_center": [
                 0.0,
-                12.967299461364746,
-                -0.35249900817871096
+                15.449999809265137,
+                0.0
             ],
             "bounds_size": [
-                66.39360046386719,
-                25.934598922729493,
-                26.930999755859376
+                75.75,
+                30.899999618530273,
+                29.75
             ],
             "triangles_per_lod": [
-                3480,
-                1200,
-                168
+                2712,
+                1872,
+                636
             ],
             "renderers_per_lod": [
                 2,
@@ -2027,9 +2027,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "E014209E6C00FA464B29BBC673137061993690F87949E66E703D814000421AEB",
+            "geometry_sha256": "D258276D471C46CE8F28AE32FFE62766A030737FD50ACB69C92BE96EF4AAFDB6",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/ai_operations_iii.png",
-            "nonblank_pixels": 69011
+            "nonblank_pixels": 208361
         },
         {
             "key": "orbital_power_array",
@@ -2044,18 +2044,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.196000099182129,
+                3.815000057220459,
                 0.0
             ],
             "bounds_size": [
-                18.43199920654297,
-                6.392000198364258,
-                14.13759994506836
+                19.75,
+                7.630000114440918,
+                15.75
             ],
             "triangles_per_lod": [
-                392,
-                260,
-                108
+                2440,
+                1488,
+                744
             ],
             "renderers_per_lod": [
                 2,
@@ -2067,9 +2067,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "592C3AA07A94620AA2174453AEF137E41E7FDD38B3809A13069808D9BE5A66DA",
+            "geometry_sha256": "C23527881AE35CB95A91D75C83A5F5C1DFAFF599BC0C89391A72DDB8E723A276",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/orbital_power_array.png",
-            "nonblank_pixels": 85777
+            "nonblank_pixels": 213649
         },
         {
             "key": "companion_animal_center",
@@ -2084,18 +2084,18 @@
             ],
             "bounds_center": [
                 0.0,
-                1.9449999332427979,
+                2.5899999141693115,
                 0.0
             ],
             "bounds_size": [
-                20.06399917602539,
-                3.8899998664855959,
-                12.238800048828125
+                21.75,
+                5.179999828338623,
+                13.75
             ],
             "triangles_per_lod": [
-                348,
-                264,
-                108
+                2180,
+                1200,
+                536
             ],
             "renderers_per_lod": [
                 3,
@@ -2107,9 +2107,9 @@
             "recipe_sign": false,
             "native_animation": true,
             "sampled_animation_motion": true,
-            "geometry_sha256": "E5C88D060C4F89B86099CA632F894C6F4F8535294C7AAA534868F6F917B7FD5A",
+            "geometry_sha256": "339FF2FE9A2C4EC81D16859DE37C7A727153BB35BE2BA4E2FA9987FCDDE2F718",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/companion_animal_center.png",
-            "nonblank_pixels": 74294
+            "nonblank_pixels": 205162
         },
         {
             "key": "sensor_guided_greenhouse",
@@ -2124,18 +2124,18 @@
             ],
             "bounds_center": [
                 0.0,
-                4.801501750946045,
-                -0.038539886474609378
+                5.574999809265137,
+                0.0
             ],
             "bounds_size": [
-                116.65151977539063,
-                9.60300350189209,
-                76.84876251220703
+                117.44999694824219,
+                11.149999618530273,
+                77.6500015258789
             ],
             "triangles_per_lod": [
-                3476,
+                3992,
                 2180,
-                1376
+                1208
             ],
             "renderers_per_lod": [
                 3,
@@ -2147,9 +2147,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "8975A151D9F57BD4EA0704608FB2659D84EDF600C7212061C01F5E1A674501B6",
+            "geometry_sha256": "E9865EB08E3AF05DA0BD307686A882D4BA70EF5A3CEF16FC461B9B0F20FF14D1",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/sensor_guided_greenhouse.png",
-            "nonblank_pixels": 27211
+            "nonblank_pixels": 78264
         },
         {
             "key": "monitored_poultry_farm",
@@ -2164,18 +2164,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.6050000190734865,
-                -2.062040328979492
+                2.865000009536743,
+                -2.0
             ],
             "bounds_size": [
-                29.491199493408204,
-                5.210000038146973,
-                20.14232063293457
+                31.75,
+                5.730000019073486,
+                21.75
             ],
             "triangles_per_lod": [
-                648,
-                402,
-                162
+                2672,
+                1200,
+                520
             ],
             "renderers_per_lod": [
                 3,
@@ -2187,9 +2187,9 @@
             "recipe_sign": false,
             "native_animation": true,
             "sampled_animation_motion": true,
-            "geometry_sha256": "AC236C6C13A601AA4469F1F6591C4C20F86114E9A21AC388EBC474932E1098C9",
+            "geometry_sha256": "139368702B38CA2301083F967939BD335532747DABB580E681CFB7BB728190B3",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/monitored_poultry_farm.png",
-            "nonblank_pixels": 60593
+            "nonblank_pixels": 193934
         },
         {
             "key": "comminution_hub",
@@ -2204,18 +2204,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.1114001274108888,
+                3.4600000381469727,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                6.222800254821777,
-                8.835999488830567
+                11.75,
+                6.920000076293945,
+                9.75
             ],
             "triangles_per_lod": [
-                144,
-                132,
-                72
+                976,
+                552,
+                304
             ],
             "renderers_per_lod": [
                 2,
@@ -2227,9 +2227,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "DC60C4F348017507494C05F9E6C9FCA0DC1487230A7A2C96E70618A08F338F04",
+            "geometry_sha256": "0A323E572C626339BA1D349E13EA7699D3CE76DA08FBF28E3B0774BB80E948FA",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/comminution_hub.png",
-            "nonblank_pixels": 107165
+            "nonblank_pixels": 193101
         },
         {
             "key": "mineral_products_works",
@@ -2244,18 +2244,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.7599997520446779,
+                4.525000095367432,
                 0.0
             ],
             "bounds_size": [
-                12.902399063110352,
-                7.5199995040893559,
-                12.370399475097657
+                13.75,
+                9.050000190734863,
+                13.75
             ],
             "triangles_per_lod": [
-                228,
-                156,
-                102
+                2208,
+                1008,
+                432
             ],
             "renderers_per_lod": [
                 2,
@@ -2267,9 +2267,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "F43BD7BC0FBB2CFB41743A4DD93351BD0529A3F4096A73A156C474A2F9886A87",
+            "geometry_sha256": "BCDDB2DEB8BC3742768F29847ECF21EC20AAB38C49D3C86277E2168DF50489C8",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/mineral_products_works.png",
-            "nonblank_pixels": 102834
+            "nonblank_pixels": 212514
         },
         {
             "key": "primary_smelter",
@@ -2284,18 +2284,18 @@
             ],
             "bounds_center": [
                 0.0,
-                4.265249729156494,
+                4.635000228881836,
                 0.0
             ],
             "bounds_size": [
-                12.902399063110352,
-                8.530499458312989,
-                12.370399475097657
+                13.75,
+                9.270000457763672,
+                13.75
             ],
             "triangles_per_lod": [
-                348,
-                246,
-                126
+                1568,
+                924,
+                532
             ],
             "renderers_per_lod": [
                 2,
@@ -2307,9 +2307,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "2264E5998B72A783F62EBBC48403F0AD01927099BA3F2C5D7801208C2DB03A03",
+            "geometry_sha256": "D66FC6F6051BB8183156E47E18B4B2974882C28376899F7189DAFC87F521E3E6",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/primary_smelter.png",
-            "nonblank_pixels": 100940
+            "nonblank_pixels": 151837
         },
         {
             "key": "fuel_smelter",
@@ -2324,18 +2324,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.4121999740600588,
+                3.7950000762939453,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                6.824399948120117,
-                8.835999488830567
+                11.75,
+                7.590000152587891,
+                9.75
             ],
             "triangles_per_lod": [
-                288,
-                210,
-                108
+                1140,
+                672,
+                376
             ],
             "renderers_per_lod": [
                 2,
@@ -2347,9 +2347,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "82824832197535E31D54FB5C3F0084F85817B192D31AB5D1CEF143F6B979AA7C",
+            "geometry_sha256": "D0556507A453865038BD3EB8C5A2ACE279CC645AD83882E6A0F68632F691BC5A",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/fuel_smelter.png",
-            "nonblank_pixels": 101798
+            "nonblank_pixels": 249149
         },
         {
             "key": "precision_metals_works",
@@ -2364,18 +2364,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.8106000423431398,
+                3.7149999141693115,
                 0.0
             ],
             "bounds_size": [
-                14.745599746704102,
-                5.621200084686279,
-                10.60319995880127
+                15.75,
+                7.429999828338623,
+                11.75
             ],
             "triangles_per_lod": [
-                420,
-                156,
-                144
+                1344,
+                840,
+                468
             ],
             "renderers_per_lod": [
                 2,
@@ -2387,9 +2387,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "FC89F179EB19032EA5D4EF6A52E47CF5FD2358479B85DAA465AE479E874CCB91",
+            "geometry_sha256": "162139EDBDAC72AD4A99AFE7683ED5FF71541E3CBBD27DD51384F0F553E1506D",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/precision_metals_works.png",
-            "nonblank_pixels": 84641
+            "nonblank_pixels": 231677
         },
         {
             "key": "alloy_glass_works",
@@ -2404,18 +2404,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.083200216293335,
+                3.629149913787842,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                6.16640043258667,
-                8.835999488830567
+                11.75,
+                7.258299827575684,
+                9.75
             ],
             "triangles_per_lod": [
-                300,
-                204,
-                132
+                1088,
+                588,
+                332
             ],
             "renderers_per_lod": [
                 2,
@@ -2427,9 +2427,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "D8359BE0D4DD6C24853F840D0BEE778D5776FE82F0129FD4D4F7E62BB41445ED",
+            "geometry_sha256": "F6554431D873C384CBCD0B3B488CC1A2BE58590B273D05B370A25818894D34DA",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/alloy_glass_works.png",
-            "nonblank_pixels": 103556
+            "nonblank_pixels": 199120
         },
         {
             "key": "casting_finishing_works",
@@ -2444,18 +2444,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.0738000869750978,
+                3.25,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                6.147600173950195,
-                8.835999488830567
+                11.75,
+                6.5,
+                9.75
             ],
             "triangles_per_lod": [
-                192,
-                150,
-                120
+                1092,
+                624,
+                352
             ],
             "renderers_per_lod": [
                 2,
@@ -2467,9 +2467,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "1E1671663D0DAD084B5F96015E7955342A4D15AE65E748EF2D6A740C7D1D42D1",
+            "geometry_sha256": "2AC82CD7A3F41082714A671684C54576E76CC131E519915BFEB88ADAAABA5624",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/casting_finishing_works.png",
-            "nonblank_pixels": 101818
+            "nonblank_pixels": 229579
         },
         {
             "key": "refinery_complex",
@@ -2484,18 +2484,18 @@
             ],
             "bounds_center": [
                 0.0,
-                4.13599967956543,
+                4.900000095367432,
                 0.0
             ],
             "bounds_size": [
-                14.745599746704102,
-                8.27199935913086,
-                14.13759994506836
+                15.75,
+                9.800000190734863,
+                15.75
             ],
             "triangles_per_lod": [
-                660,
-                420,
-                108
+                3288,
+                1656,
+                552
             ],
             "renderers_per_lod": [
                 2,
@@ -2507,9 +2507,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "4F495E2C4DDDF8A03D7CFBF5AF0E34D8184E4ABE9D3B660878BEEE697D1338F7",
+            "geometry_sha256": "A08876F7BBC7CDEA4234BD0B2451680F76F0306DC5B07AD57D6E96E1C9097EE9",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/refinery_complex.png",
-            "nonblank_pixels": 108641
+            "nonblank_pixels": 176604
         },
         {
             "key": "gas_fertilizer_complex",
@@ -2524,18 +2524,18 @@
             ],
             "bounds_center": [
                 0.0,
-                4.13599967956543,
+                4.404049873352051,
                 0.0
             ],
             "bounds_size": [
-                12.902399063110352,
-                8.27199935913086,
-                12.370399475097657
+                13.75,
+                8.808099746704102,
+                13.75
             ],
             "triangles_per_lod": [
-                696,
-                444,
-                126
+                1800,
+                876,
+                392
             ],
             "renderers_per_lod": [
                 2,
@@ -2547,9 +2547,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "3A2D2B0E5BE59BA546B4092A9CABF6930F34069E02BDBD2967896D906E2DED7B",
+            "geometry_sha256": "D5B285095F6BDAEB65C98DD94F06F800D3B3C566E29E46A9BA930BB3F98756CA",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/gas_fertilizer_complex.png",
-            "nonblank_pixels": 103351
+            "nonblank_pixels": 199146
         },
         {
             "key": "materials_chemistry_complex",
@@ -2564,18 +2564,18 @@
             ],
             "bounds_center": [
                 0.0,
-                4.13599967956543,
+                4.699999809265137,
                 0.0
             ],
             "bounds_size": [
-                12.902399063110352,
-                8.27199935913086,
-                12.370399475097657
+                13.75,
+                9.399999618530273,
+                13.75
             ],
             "triangles_per_lod": [
-                852,
-                540,
-                126
+                1992,
+                1056,
+                420
             ],
             "renderers_per_lod": [
                 2,
@@ -2587,9 +2587,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "C23B2DA399F4738F54CAF87F58725B0E33C7BCA835F9F412E786F01B2B6BDBD1",
+            "geometry_sha256": "9E7A380E4E4586E583C1F18020BBE24C6FC0B28E73CC842E85F7021078B3D7C3",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/materials_chemistry_complex.png",
-            "nonblank_pixels": 105096
+            "nonblank_pixels": 204796
         },
         {
             "key": "medical_chemistry_complex",
@@ -2604,18 +2604,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.1959996223449709,
+                3.7100000381469727,
                 0.0
             ],
             "bounds_size": [
-                12.902399063110352,
-                6.391999244689941,
-                12.370399475097657
+                13.75,
+                7.420000076293945,
+                13.75
             ],
             "triangles_per_lod": [
-                492,
-                258,
-                162
+                2040,
+                984,
+                376
             ],
             "renderers_per_lod": [
                 2,
@@ -2627,9 +2627,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "6F1C09B9F16F87A6DE713289FBE8AB8A6C5B37FB8FC21D833AD889487DB0C093",
+            "geometry_sha256": "20C1E65101E5B349F5A8280EFD550E40840E54995AB62B5C96A356407BBBF57F",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/medical_chemistry_complex.png",
-            "nonblank_pixels": 137924
+            "nonblank_pixels": 249330
         },
         {
             "key": "food_processing_campus",
@@ -2644,18 +2644,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.759999990463257,
+                4.162149906158447,
                 0.0
             ],
             "bounds_size": [
-                12.902399063110352,
-                7.519999980926514,
-                12.370399475097657
+                13.75,
+                8.324299812316895,
+                13.75
             ],
             "triangles_per_lod": [
-                588,
-                318,
-                198
+                1860,
+                924,
+                420
             ],
             "renderers_per_lod": [
                 2,
@@ -2667,9 +2667,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "51635DA826436EC581C5893F474B87E332D83A9694F33B9577C80E016676CE46",
+            "geometry_sha256": "75297AC82239EB723B58703DB0C673E5C9D7F00F14F6FAE39DCF579BE1CAF27F",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/food_processing_campus.png",
-            "nonblank_pixels": 134865
+            "nonblank_pixels": 224202
         },
         {
             "key": "food_pack_campus",
@@ -2684,18 +2684,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.8199996948242189,
+                3.259999990463257,
                 0.0
             ],
             "bounds_size": [
-                12.902399063110352,
-                5.6399993896484379,
-                12.370399475097657
+                13.75,
+                6.519999980926514,
+                13.75
             ],
             "triangles_per_lod": [
-                528,
-                294,
-                198
+                1092,
+                672,
+                384
             ],
             "renderers_per_lod": [
                 2,
@@ -2707,9 +2707,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "E91FF2093BB48D05BFCCB489A7BF87B66230884FEB1FAE64176D71B182772B6A",
+            "geometry_sha256": "0721CD3085C886DB91C38ECD7BC97BEAC77834FABDF7D55F846986039B1E2798",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/food_pack_campus.png",
-            "nonblank_pixels": 127685
+            "nonblank_pixels": 191139
         },
         {
             "key": "crop_soil_bioprocessing",
@@ -2724,18 +2724,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.970399856567383,
+                3.56754994392395,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                5.940799713134766,
-                8.835999488830567
+                11.75,
+                7.1350998878479,
+                9.75
             ],
             "triangles_per_lod": [
-                324,
-                210,
-                144
+                1304,
+                744,
+                392
             ],
             "renderers_per_lod": [
                 2,
@@ -2747,9 +2747,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "1A2A240411972EAC5B0DBA5B06BD565FF66A0E2C7A61AF2805A8D046922A98EF",
+            "geometry_sha256": "913549D0F8E64C101A76DE1793B5E5244B2E8A8791EFFAAF2773A8003B157C3C",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/crop_soil_bioprocessing.png",
-            "nonblank_pixels": 92935
+            "nonblank_pixels": 187965
         },
         {
             "key": "bioenergy_center",
@@ -2764,18 +2764,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.293599843978882,
+                3.7149999141693115,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                4.587199687957764,
-                8.835999488830567
+                11.75,
+                7.429999828338623,
+                9.75
             ],
             "triangles_per_lod": [
-                276,
-                180,
-                126
+                1224,
+                660,
+                300
             ],
             "renderers_per_lod": [
                 2,
@@ -2787,9 +2787,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "7EDA8B7A50B855DE8C62B8C684637D80C5DC808A4851511CA42C8DCA9F92CB20",
+            "geometry_sha256": "8A4379D5C24C036E4B782A8A7D2253052B81377C19ADBB37B9B237B8F05CBCE3",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/bioenergy_center.png",
-            "nonblank_pixels": 91618
+            "nonblank_pixels": 242772
         },
         {
             "key": "water_utility",
@@ -2804,18 +2804,18 @@
             ],
             "bounds_center": [
                 0.0,
-                1.992799997329712,
+                2.9700000286102295,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                3.985599994659424,
-                8.835999488830567
+                11.75,
+                5.940000057220459,
+                9.75
             ],
             "triangles_per_lod": [
-                480,
-                264,
-                168
+                1412,
+                744,
+                392
             ],
             "renderers_per_lod": [
                 2,
@@ -2827,9 +2827,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "0CEAFA30B0162192750125E12DE129213D356C583619F7958508AB7881A40B57",
+            "geometry_sha256": "27AC8BB203B5EB6256800219B585C770FEA02C3C75791DC789A28E9ABA5A3395",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/water_utility.png",
-            "nonblank_pixels": 88782
+            "nonblank_pixels": 228019
         },
         {
             "key": "process_water_chiller",
@@ -2844,18 +2844,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.368800163269043,
+                2.3299999237060547,
                 0.0
             ],
             "bounds_size": [
-                7.372799873352051,
-                4.737600326538086,
-                7.06879997253418
+                7.75,
+                4.659999847412109,
+                7.75
             ],
             "triangles_per_lod": [
-                480,
-                372,
-                168
+                1708,
+                1056,
+                572
             ],
             "renderers_per_lod": [
                 2,
@@ -2867,9 +2867,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "B5326DB03FB22A45816F62374B36F7BD17A01F8685F4DE154401117E0C13D104",
+            "geometry_sha256": "5C772B563AE187D8AFF9AFC3EE184B0C43654C8F9A2FE1E122CD265744422793",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/process_water_chiller.png",
-            "nonblank_pixels": 136500
+            "nonblank_pixels": 216530
         },
         {
             "key": "thermal_desalination_works",
@@ -2884,18 +2884,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.368800163269043,
+                3.877150058746338,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                4.737600326538086,
-                8.835999488830567
+                11.75,
+                7.754300117492676,
+                9.75
             ],
             "triangles_per_lod": [
-                180,
-                132,
-                114
+                864,
+                588,
+                348
             ],
             "renderers_per_lod": [
                 2,
@@ -2907,9 +2907,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "0F95CD3DA9D8E6B109CEFFFD882680EBF9D9322AD1B9C9CF73C846CA9F2F268A",
+            "geometry_sha256": "7CFCE30324C026C77703C0900030E7C49B28D470E82643FC3FC56290012F5B3E",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/thermal_desalination_works.png",
-            "nonblank_pixels": 92442
+            "nonblank_pixels": 264727
         },
         {
             "key": "thermal_emissions_utility",
@@ -2924,18 +2924,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.3087997436523439,
+                3.7899999618530273,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                6.6175994873046879,
-                8.835999488830567
+                11.75,
+                7.579999923706055,
+                9.75
             ],
             "triangles_per_lod": [
-                708,
-                450,
-                126
+                2472,
+                1464,
+                744
             ],
             "renderers_per_lod": [
                 2,
@@ -2947,9 +2947,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "773667DB828E20F206E3ED50F808F25964354FD90231CBAE8A49DEC66B4FA811",
+            "geometry_sha256": "DC072B493F20DF0EF9138BA34845C5F6C1B1F364BA226242F6C5B2CFDD47E753",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/thermal_emissions_utility.png",
-            "nonblank_pixels": 95541
+            "nonblank_pixels": 204079
         },
         {
             "key": "materials_recovery_center",
@@ -2964,18 +2964,18 @@
             ],
             "bounds_center": [
                 0.0,
-                1.823599934577942,
+                3.200000047683716,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                3.647199869155884,
-                8.835999488830567
+                11.75,
+                6.400000095367432,
+                9.75
             ],
             "triangles_per_lod": [
-                204,
-                156,
-                96
+                916,
+                552,
+                316
             ],
             "renderers_per_lod": [
                 2,
@@ -2987,9 +2987,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "5297AE34FDFF9DA371867ED060A9525388977C8D5A53A2E7EEBE0B213A82D672",
+            "geometry_sha256": "67D709E178BA4B91AA9802C9BE91F7DFCABF83BBD7E79BA98FAC86AA7F91FB00",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/materials_recovery_center.png",
-            "nonblank_pixels": 92779
+            "nonblank_pixels": 228037
         },
         {
             "key": "nuclear_fuel_complex",
@@ -3004,18 +3004,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.806999921798706,
+                4.744999885559082,
                 0.0
             ],
             "bounds_size": [
-                14.745599746704102,
-                7.613999843597412,
-                14.13759994506836
+                15.75,
+                9.489999771118164,
+                15.75
             ],
             "triangles_per_lod": [
-                456,
-                300,
-                114
+                3148,
+                1536,
+                632
             ],
             "renderers_per_lod": [
                 2,
@@ -3027,9 +3027,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "39828F92625EDA401DCED11260885159C3682B78E119F72BEE792CFC9BA5C7F0",
+            "geometry_sha256": "1AFDAD436AD9FFC2E894A24CC2CED13D1C6D6DCDC9A419F66E7D544E3BC98EB6",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/nuclear_fuel_complex.png",
-            "nonblank_pixels": 127638
+            "nonblank_pixels": 232035
         },
         {
             "key": "nuclear_reprocessing_center",
@@ -3044,18 +3044,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.23360013961792,
+                3.444999933242798,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                6.46720027923584,
-                8.835999488830567
+                11.75,
+                6.889999866485596,
+                9.75
             ],
             "triangles_per_lod": [
-                204,
-                162,
-                90
+                744,
+                432,
+                240
             ],
             "renderers_per_lod": [
                 2,
@@ -3067,9 +3067,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "3BAB57AC456D3AFBAB33F43FA39D283FD79C3AA99C1116FA8768055E95EBDF66",
+            "geometry_sha256": "C872730097ACFE0C1939766174E8E51DD45EBCDC015AD7D964AE6922D62B0E75",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/nuclear_reprocessing_center.png",
-            "nonblank_pixels": 128819
+            "nonblank_pixels": 202361
         },
         {
             "key": "nuclear_fuel_fabrication_cell",
@@ -3084,18 +3084,18 @@
             ],
             "bounds_center": [
                 0.0,
-                2.744800090789795,
+                3.325900077819824,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                5.48960018157959,
-                8.835999488830567
+                11.75,
+                6.651800155639648,
+                9.75
             ],
             "triangles_per_lod": [
-                180,
-                156,
-                96
+                1008,
+                576,
+                352
             ],
             "renderers_per_lod": [
                 2,
@@ -3107,9 +3107,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "9AD6F295204C542A40B3DB208782CB0794084745E46FE89F91BEBD1AFB1CD9E5",
+            "geometry_sha256": "310D4436395044DF912769B9CBECD6AEE40B1510ABB7124D137D28D6CAAD9C4E",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/nuclear_fuel_fabrication_cell.png",
-            "nonblank_pixels": 116870
+            "nonblank_pixels": 181492
         },
         {
             "key": "precision_components_fab",
@@ -3124,18 +3124,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.158400058746338,
+                2.930000066757202,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                6.316800117492676,
-                8.835999488830567
+                11.75,
+                5.860000133514404,
+                9.75
             ],
             "triangles_per_lod": [
-                360,
-                264,
-                150
+                1172,
+                624,
+                368
             ],
             "renderers_per_lod": [
                 2,
@@ -3147,9 +3147,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "1506B1B231B9A94F5E2805FF70416580F72D697EEC5673122FC748172C05AD41",
+            "geometry_sha256": "DE7E9A94321A772A05DB6E9873CEACC67F26DEDABC016B8A5345B4E7941D8B71",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/precision_components_fab.png",
-            "nonblank_pixels": 103446
+            "nonblank_pixels": 237496
         },
         {
             "key": "robotic_components_fab",
@@ -3164,18 +3164,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.9362499713897707,
+                3.3299999237060547,
                 0.0
             ],
             "bounds_size": [
-                12.902399063110352,
-                7.872499942779541,
-                12.370399475097657
+                13.75,
+                6.659999847412109,
+                13.75
             ],
             "triangles_per_lod": [
-                288,
-                204,
-                132
+                1344,
+                744,
+                476
             ],
             "renderers_per_lod": [
                 2,
@@ -3187,9 +3187,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "70A1F2F4F6BF4A0CBD42C2735A9FEB50B1147089A66DBFBC81698FE37C569DAF",
+            "geometry_sha256": "3E9FBC558DF0562283E15DCE1C80126F1D70B22F9131FD9E4987C1F175EF107F",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/robotic_components_fab.png",
-            "nonblank_pixels": 138838
+            "nonblank_pixels": 210696
         },
         {
             "key": "general_manufacturing_fab",
@@ -3204,18 +3204,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.7365000247955324,
+                2.9100000858306885,
                 0.0
             ],
             "bounds_size": [
-                12.902399063110352,
-                7.4730000495910648,
-                12.370399475097657
+                13.75,
+                5.820000171661377,
+                13.75
             ],
             "triangles_per_lod": [
-                444,
-                228,
-                144
+                708,
+                420,
+                324
             ],
             "renderers_per_lod": [
                 2,
@@ -3227,9 +3227,9 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "ADF4638F48B9069214C8113AD5D445855809F4A97012DD6E7C2C7C6AEDC8809F",
+            "geometry_sha256": "C1454E6468C7B472E4271BBB25712F3DDCB4438E4BA473B749C98DB4366136BE",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/general_manufacturing_fab.png",
-            "nonblank_pixels": 138595
+            "nonblank_pixels": 239273
         },
         {
             "key": "orbital_fabrication_fab",
@@ -3244,18 +3244,18 @@
             ],
             "bounds_center": [
                 0.0,
-                3.684799909591675,
+                3.3550000190734863,
                 0.0
             ],
             "bounds_size": [
-                11.059199333190918,
-                7.36959981918335,
-                8.835999488830567
+                11.75,
+                6.710000038146973,
+                9.75
             ],
             "triangles_per_lod": [
-                680,
-                404,
-                168
+                768,
+                420,
+                284
             ],
             "renderers_per_lod": [
                 2,
@@ -3267,10 +3267,43 @@
             "recipe_sign": false,
             "native_animation": false,
             "sampled_animation_motion": false,
-            "geometry_sha256": "BB8DD169D0AAE28997D9B5875FE1FA3A8615C9F3CF7DA500F4E54BEAD4CE5597",
+            "geometry_sha256": "A55B16EE50D2DE707B0C8F67A27A70CECC8E8EA0881A5F05C325D50AF523FF9C",
             "preview_path": "art/RecursiveIndustry/Buildings/previews/orbital_fabrication_fab.png",
-            "nonblank_pixels": 98646
+            "nonblank_pixels": 203701
         }
     ],
-    "provenance": "Original procedural building geometry, shaders and materials; no redistributed game artwork."
+    "provenance": "Island Works. Original models on the retained mod-owned Unity prefab, shader and animation scaffolds. Software previews of decoded mesh buffers. Native motion evidence inherited only for unchanged rotors and clips.",
+    "gallery": {
+        "path": "art/RecursiveIndustry/Buildings/gallery.png",
+        "size_bytes": 2575935,
+        "sha256": "A93C836DBF463E19256294246F4A81BEE1F7B4164354E9B3D561EE9C13393167"
+    },
+    "art_sources": [
+        {
+            "path": "tools/island_architecture.py",
+            "size_bytes": 26778,
+            "sha256": "68BECD8BD679DC5AF965912357D4E480D87621A1A347642276BAD58D32E89E46"
+        },
+        {
+            "path": "tools/island_industry.py",
+            "size_bytes": 16480,
+            "sha256": "4912F183FD477326834BE49A72B71B10E76F5B91E744AD57F60B868C5EAB2F6F"
+        },
+        {
+            "path": "tools/island_icons.py",
+            "size_bytes": 32098,
+            "sha256": "3828E0C98F80C1B36A5C423DEF3D4A9D95FF4E7DBD440DB24061540786AE4A81"
+        },
+        {
+            "path": "tools/island_bundles.py",
+            "size_bytes": 15213,
+            "sha256": "E64509280AC3B9127E4B5E3D746551AB68C8535723BF318FFB764F3151D63D03"
+        },
+        {
+            "path": "tools/island_sheets.py",
+            "size_bytes": 7228,
+            "sha256": "4880021511757EFB67A5F031DB694A9E152FE35E5811768F806A21597B049246"
+        }
+    ],
+    "art_version": "0.33.0a"
 }

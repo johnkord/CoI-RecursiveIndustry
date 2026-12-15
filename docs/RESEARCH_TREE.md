@@ -1,12 +1,12 @@
 # Research Tree
 
-Candidate: 0.29.0a. New campaigns only.
+Candidate: 0.33.0a. New campaigns only.
 
 The shared foundation is accelerator hardware, curated Models, and validated deployment. Research and physical validation lead to Systems Integration; applications then branch independently.
 
 Rack II/III and Office II/III are optional density investments. They do not gate ordinary industrial conversions, Civic Knowledge, or orbital projects. The Planetary Center and Recursive Integration Array are the explicit scale-up exceptions.
 
-The Array opens after 32 lifetime Programs and costs 32 Programs to commission. Its eight-Program recipe is available while major construction demand remains. The Nexus still requires an Expansion Project. Beamed power is optional for Frontier Megaprojects; terrestrial nuclear processing requires neither Calibration nor Space Research.
+The Array opens after 32 lifetime Programs but costs only 16 Programs to commission. Research one of six Great Works during the first Project. Each installation costs one finished Expansion Project. The choices are parallel, not a sequence. Beamed power is optional for Frontier Megaprojects; terrestrial nuclear processing requires neither Calibration nor Space Research.
 
 Costs below are research months before efficiency modifiers, not wall-clock waiting times. Listed parents are mod branches. Native source technologies, capital products, logistics, and supplied power/Computing remain required. Direct recipes retain their native research locks.
 
@@ -33,12 +33,14 @@ Costs below are research months before efficiency modifiers, not wall-clock wait
 | Applied AI Science | 216 | Validated Deployment |
 | Physical Validation | 288 | Applied AI Science |
 | Systems Integration | 288 | Physical Validation |
+| Industrial Trials | 300 | Systems Integration |
 
 ## Mobility
 
 | Research | Months | Mod Parents |
 | --- | ---: | --- |
-| Autonomous Road Freight | 216 | Validated Deployment |
+| Operations Planning | 72 | Validated Deployment |
+| Autonomous Road Freight | 144 | Operations Planning |
 | Autonomous Heavy Freight and Mining | 240 | Autonomous Road Freight |
 | Autonomous Amphibious Equipment | 216 | Autonomous Road Freight |
 | Autonomous Forestry | 144 | Autonomous Road Freight |
@@ -66,6 +68,7 @@ Costs below are research months before efficiency modifiers, not wall-clock wait
 | Autonomous Microelectronics | 288 | Systems Integration |
 | Electronics Integration | 300 | Systems Integration |
 | Capital Fabrication | 360 | Systems Integration |
+| Open Integration | 240 | Autonomous Advanced Manufacturing, Electronics Integration, Industrial Control Networks |
 | Autonomous Advanced Manufacturing | 480 | Systems Integration |
 
 ## Materials
@@ -112,7 +115,17 @@ Costs below are research months before efficiency modifiers, not wall-clock wait
 | Orbital Industry | 480 | Systems Integration |
 | Orbital Beamed Power | 216 | Orbital Industry |
 | Frontier Megaprojects | 600 | Orbital Industry |
+
+## Great Works
+
+| Research | Months | Mod Parents |
+| --- | ---: | --- |
+| Return Precision Optics | 216 | Frontier Megaprojects |
 | Frontier Construction Mandate | 216 | Frontier Megaprojects |
+| Harbor Compact | 216 | Frontier Megaprojects |
+| Reclaim Building Land | 216 | Frontier Megaprojects |
+| Consolidate Research | 216 | Frontier Megaprojects |
+| Invest in Public Life | 216 | Frontier Megaprojects, Civic Knowledge Systems |
 
 ## Rail
 

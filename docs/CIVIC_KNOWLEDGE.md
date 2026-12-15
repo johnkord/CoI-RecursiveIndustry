@@ -58,6 +58,20 @@ with four lifetime Dossiers and sixteen lifetime Models. It is optional for all
 other applications and does not require a Planetary Center, Industrial Control
 Gateway, or Microchip consolidation.
 
+## Public life
+
+The Knowledge Commons figures above describe that service alone. Public Gardens
+are a separate option on the same research. They consume Dirt and return Compost.
+Invest in Public Life adds the Preventive Care Center, Arts and Learning Hall and
+their producer. At 1,000 residents, full arts service requires 8 Public Collections
+per month and adds 100 Civic Stream per 60 to the producer's demand. The combined
+300 for arts and Commons exceeds both one Civic Model Center and one Access link.
+A wider link alone does not fix undersupply. The arts service returns one Dataset
+Archive per month at that population. It is not a free credit against supplies.
+
+See [Great Works](GREAT_WORKS.md) for each input, outlet, utility and effect.
+The original Commons does not require any new service.
+
 ## Sources
 
 - [Civic declarations](../mods/RecursiveIndustry/src/CivicKnowledgeData.cs).

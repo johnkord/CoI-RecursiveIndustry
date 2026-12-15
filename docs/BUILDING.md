@@ -35,12 +35,14 @@ python -m unittest discover -s tests -p "test_*.py"
 
 This check requires no game installation and runs in public CI.
 
-After changing UI icon declarations or the generator, run
-`tools/generate_recursive_industry_ui_icons.ps1`, rebuild `uiicons_5287` with
-Unity 6000.0.66f1, then freeze the checked bundle metadata:
+For changes to the earlier buildings and icons, use the optional authoring
+environment in [Building Artwork](BUILDING_ART.md). The historical PowerShell
+icon generators do not produce the current symbols.
 
 ```powershell
-python tools/freeze_recursive_industry_ui_icons.py --generated-date YYYY-MM-DD
+python tools/build_island_art.py --write
+python tools/build_island_art.py
+python tools/build_abundance_assets.py
 python tools/validate_public_repo.py
 ```
 

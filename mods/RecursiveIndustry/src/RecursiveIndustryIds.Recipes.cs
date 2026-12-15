@@ -58,6 +58,33 @@ public static partial class RecursiveIndustryIds
         public static readonly RecipeID ValidatePhysicalExperiment =
             Ids.Recipes.CreateId("RecursiveIndustry_ValidatePhysicalExperiment");
 
+        public static readonly RecipeID ValidateIndustrialTrials =
+            Ids.Recipes.CreateId("RecursiveIndustry_ValidateIndustrialTrials");
+
+        public static readonly RecipeID PackHarborConsignments =
+            Ids.Recipes.CreateId("RecursiveIndustry_PackHarborConsignments");
+
+        public static readonly RecipeID ReclaimTopsoil =
+            Ids.Recipes.CreateId("RecursiveIndustry_ReclaimTopsoil");
+
+        public static readonly RecipeID ReclaimTopsoilAndGravel =
+            Ids.Recipes.CreateId("RecursiveIndustry_ReclaimTopsoilAndGravel");
+
+        public static readonly RecipeID JointResearchCampaign =
+            Ids.Recipes.CreateId("RecursiveIndustry_JointResearchCampaign");
+
+        public static readonly RecipeID ReturnOrbitalOptics =
+            Ids.Recipes.CreateId("RecursiveIndustry_ReturnOrbitalOptics");
+
+        public static readonly RecipeID PreparePreventiveCare =
+            Ids.Recipes.CreateId("RecursiveIndustry_PreparePreventiveCare");
+
+        public static readonly RecipeID PreparePublicCollections =
+            Ids.Recipes.CreateId("RecursiveIndustry_PreparePublicCollections");
+
+        public static readonly RecipeID SupplyMetropolis =
+            Ids.Recipes.CreateId("RecursiveIndustry_SupplyMetropolis");
+
         public static readonly RecipeID ProduceFrontierProgram =
             Ids.Recipes.CreateId("RecursiveIndustry_ProduceFrontierProgram");
 
@@ -94,6 +121,9 @@ public static partial class RecursiveIndustryIds
 
         public static readonly RecipeID RunOrbitalScienceCampaign =
             Ids.Recipes.CreateId("RecursiveIndustry_RunOrbitalScienceCampaign");
+
+        public static readonly RecipeID RunOrbitalObservation =
+            Ids.Recipes.CreateId("RecursiveIndustry_RunOrbitalObservation");
 
         public static readonly RecipeID AssembleFrontierExpansionProject =
             Ids.Recipes.CreateId("RecursiveIndustry_AssembleFrontierExpansionProject");
